@@ -1,0 +1,721 @@
+id,text,is_ambiguous,project_type,is_synthetic,template_group
+1,"I need a modern website for my business as soon as possible.",1,website,true,website_amb_1
+2,"I need a modern website for my business as soon as possible. Thanks!",1,website,true,website_amb_1
+3,"I need a modern website for my business as soon as possible. Please let us know.",1,website,true,website_amb_1
+4,"I need a modern website for my business as soon as possible. We are ready to start.",1,website,true,website_amb_1
+5,"I need a modern website for my business as soon as possible. Please confirm availability.",1,website,true,website_amb_1
+6,"I need a modern website for my business as soon as possible. Let me know next steps.",1,website,true,website_amb_1
+7,"Make the landing page look attractive, clean, and user-friendly.",1,website,true,website_amb_2
+8,"Make the landing page look attractive, clean, and user-friendly. Thanks!",1,website,true,website_amb_2
+9,"Make the landing page look attractive, clean, and user-friendly. Please let us know.",1,website,true,website_amb_2
+10,"Make the landing page look attractive, clean, and user-friendly. We are ready to start.",1,website,true,website_amb_2
+11,"Make the landing page look attractive, clean, and user-friendly. Please confirm availability.",1,website,true,website_amb_2
+12,"Make the landing page look attractive, clean, and user-friendly. Let me know next steps.",1,website,true,website_amb_2
+13,"We want an affordable WordPress site that feels professional and fast.",1,website,true,website_amb_3
+14,"We want an affordable WordPress site that feels professional and fast. Thanks!",1,website,true,website_amb_3
+15,"We want an affordable WordPress site that feels professional and fast. Please let us know.",1,website,true,website_amb_3
+16,"We want an affordable WordPress site that feels professional and fast. We are ready to start.",1,website,true,website_amb_3
+17,"We want an affordable WordPress site that feels professional and fast. Please confirm availability.",1,website,true,website_amb_3
+18,"We want an affordable WordPress site that feels professional and fast. Let me know next steps.",1,website,true,website_amb_3
+19,"The homepage should be sleek, engaging, and easy to manage.",1,website,true,website_amb_4
+20,"The homepage should be sleek, engaging, and easy to manage. Thanks!",1,website,true,website_amb_4
+21,"The homepage should be sleek, engaging, and easy to manage. Please let us know.",1,website,true,website_amb_4
+22,"The homepage should be sleek, engaging, and easy to manage. We are ready to start.",1,website,true,website_amb_4
+23,"The homepage should be sleek, engaging, and easy to manage. Please confirm availability.",1,website,true,website_amb_4
+24,"The homepage should be sleek, engaging, and easy to manage. Let me know next steps.",1,website,true,website_amb_4
+25,"Build a simple website with a nice design and etc.",1,website,true,website_amb_5
+26,"Build a simple website with a nice design and etc. Thanks!",1,website,true,website_amb_5
+27,"Build a simple website with a nice design and etc. Please let us know.",1,website,true,website_amb_5
+28,"Build a simple website with a nice design and etc. We are ready to start.",1,website,true,website_amb_5
+29,"Build a simple website with a nice design and etc. Please confirm availability.",1,website,true,website_amb_5
+30,"Build a simple website with a nice design and etc. Let me know next steps.",1,website,true,website_amb_5
+31,"Our web app needs to be scalable, secure, and ready soon.",1,website,true,website_amb_6
+32,"Our web app needs to be scalable, secure, and ready soon. Thanks!",1,website,true,website_amb_6
+33,"Our web app needs to be scalable, secure, and ready soon. Please let us know.",1,website,true,website_amb_6
+34,"Our web app needs to be scalable, secure, and ready soon. We are ready to start.",1,website,true,website_amb_6
+35,"Our web app needs to be scalable, secure, and ready soon. Please confirm availability.",1,website,true,website_amb_6
+36,"Our web app needs to be scalable, secure, and ready soon. Let me know next steps.",1,website,true,website_amb_6
+37,"Need a modern website for my bakery completed ASAP within an affordable budget.",1,website,true,website_amb_7
+38,"Need a modern website for my bakery completed ASAP within an affordable budget. Thanks!",1,website,true,website_amb_7
+39,"Need a modern website for my bakery completed ASAP within an affordable budget. Please let us know.",1,website,true,website_amb_7
+40,"Need a modern website for my bakery completed ASAP within an affordable budget. We are ready to start.",1,website,true,website_amb_7
+41,"Need a modern website for my bakery completed ASAP within an affordable budget. Please confirm availability.",1,website,true,website_amb_7
+42,"Need a modern website for my bakery completed ASAP within an affordable budget. Let me know next steps.",1,website,true,website_amb_7
+43,"Can you create a clean, responsive company portal quickly?",1,website,true,website_amb_8
+44,"Can you create a clean, responsive company portal quickly? Thanks!",1,website,true,website_amb_8
+45,"Can you create a clean, responsive company portal quickly? Please let us know.",1,website,true,website_amb_8
+46,"Can you create a clean, responsive company portal quickly? We are ready to start.",1,website,true,website_amb_8
+47,"Can you create a clean, responsive company portal quickly? Please confirm availability.",1,website,true,website_amb_8
+48,"Can you create a clean, responsive company portal quickly? Let me know next steps.",1,website,true,website_amb_8
+49,"Looking for a basic storefront that looks good and is easy to use.",1,website,true,website_amb_9
+50,"Looking for a basic storefront that looks good and is easy to use. Thanks!",1,website,true,website_amb_9
+51,"Looking for a basic storefront that looks good and is easy to use. Please let us know.",1,website,true,website_amb_9
+52,"Looking for a basic storefront that looks good and is easy to use. We are ready to start.",1,website,true,website_amb_9
+53,"Looking for a basic storefront that looks good and is easy to use. Please confirm availability.",1,website,true,website_amb_9
+54,"Looking for a basic storefront that looks good and is easy to use. Let me know next steps.",1,website,true,website_amb_9
+55,"We want an innovative marketing site with seamless transitions and more.",1,website,true,website_amb_10
+56,"We want an innovative marketing site with seamless transitions and more. Thanks!",1,website,true,website_amb_10
+57,"We want an innovative marketing site with seamless transitions and more. Please let us know.",1,website,true,website_amb_10
+58,"We want an innovative marketing site with seamless transitions and more. We are ready to start.",1,website,true,website_amb_10
+59,"We want an innovative marketing site with seamless transitions and more. Please confirm availability.",1,website,true,website_amb_10
+60,"We want an innovative marketing site with seamless transitions and more. Let me know next steps.",1,website,true,website_amb_10
+61,"Refresh our outdated webpage so it feels sleek and professional.",1,website,true,website_amb_11
+62,"Refresh our outdated webpage so it feels sleek and professional. Thanks!",1,website,true,website_amb_11
+63,"Refresh our outdated webpage so it feels sleek and professional. Please let us know.",1,website,true,website_amb_11
+64,"Refresh our outdated webpage so it feels sleek and professional. We are ready to start.",1,website,true,website_amb_11
+65,"Refresh our outdated webpage so it feels sleek and professional. Please confirm availability.",1,website,true,website_amb_11
+66,"Refresh our outdated webpage so it feels sleek and professional. Let me know next steps.",1,website,true,website_amb_11
+67,"Build a flexible web presence that loads fast and looks nice.",1,website,true,website_amb_12
+68,"Build a flexible web presence that loads fast and looks nice. Thanks!",1,website,true,website_amb_12
+69,"Build a flexible web presence that loads fast and looks nice. Please let us know.",1,website,true,website_amb_12
+70,"Build a flexible web presence that loads fast and looks nice. We are ready to start.",1,website,true,website_amb_12
+71,"Build a flexible web presence that loads fast and looks nice. Please confirm availability.",1,website,true,website_amb_12
+72,"Build a flexible web presence that loads fast and looks nice. Let me know next steps.",1,website,true,website_amb_12
+73,"Build a 5-page marketing website in Next.js deployed on Vercel by May 10, 2026.",0,website,true,website_con_13
+74,"Build a 5-page marketing website in Next.js deployed on Vercel by May 10, 2026. Thanks!",0,website,true,website_con_13
+75,"Build a 5-page marketing website in Next.js deployed on Vercel by May 10, 2026. Please let us know.",0,website,true,website_con_13
+76,"Build a 5-page marketing website in Next.js deployed on Vercel by May 10, 2026. We are ready to start.",0,website,true,website_con_13
+77,"Build a 5-page marketing website in Next.js deployed on Vercel by May 10, 2026. Please confirm availability.",0,website,true,website_con_13
+78,"Build a 5-page marketing website in Next.js deployed on Vercel by May 10, 2026. Let me know next steps.",0,website,true,website_con_13
+79,"Include a HubSpot contact form and Stripe checkout for our $49/mo web plan.",0,website,true,website_con_14
+80,"Include a HubSpot contact form and Stripe checkout for our $49/mo web plan. Thanks!",0,website,true,website_con_14
+81,"Include a HubSpot contact form and Stripe checkout for our $49/mo web plan. Please let us know.",0,website,true,website_con_14
+82,"Include a HubSpot contact form and Stripe checkout for our $49/mo web plan. We are ready to start.",0,website,true,website_con_14
+83,"Include a HubSpot contact form and Stripe checkout for our $49/mo web plan. Please confirm availability.",0,website,true,website_con_14
+84,"Include a HubSpot contact form and Stripe checkout for our $49/mo web plan. Let me know next steps.",0,website,true,website_con_14
+85,"Client will provide all website copy and brand photography by April 15, 2026.",0,website,true,website_con_15
+86,"Client will provide all website copy and brand photography by April 15, 2026. Thanks!",0,website,true,website_con_15
+87,"Client will provide all website copy and brand photography by April 15, 2026. Please let us know.",0,website,true,website_con_15
+88,"Client will provide all website copy and brand photography by April 15, 2026. We are ready to start.",0,website,true,website_con_15
+89,"Client will provide all website copy and brand photography by April 15, 2026. Please confirm availability.",0,website,true,website_con_15
+90,"Client will provide all website copy and brand photography by April 15, 2026. Let me know next steps.",0,website,true,website_con_15
+91,"Budget for the Shopify storefront website is $3,500 with 2 revision rounds.",0,website,true,website_con_16
+92,"Budget for the Shopify storefront website is $3,500 with 2 revision rounds. Thanks!",0,website,true,website_con_16
+93,"Budget for the Shopify storefront website is $3,500 with 2 revision rounds. Please let us know.",0,website,true,website_con_16
+94,"Budget for the Shopify storefront website is $3,500 with 2 revision rounds. We are ready to start.",0,website,true,website_con_16
+95,"Budget for the Shopify storefront website is $3,500 with 2 revision rounds. Please confirm availability.",0,website,true,website_con_16
+96,"Budget for the Shopify storefront website is $3,500 with 2 revision rounds. Let me know next steps.",0,website,true,website_con_16
+97,"We already own the website domain and AWS web hosting account.",0,website,true,website_con_17
+98,"We already own the website domain and AWS web hosting account. Thanks!",0,website,true,website_con_17
+99,"We already own the website domain and AWS web hosting account. Please let us know.",0,website,true,website_con_17
+100,"We already own the website domain and AWS web hosting account. We are ready to start.",0,website,true,website_con_17
+101,"We already own the website domain and AWS web hosting account. Please confirm availability.",0,website,true,website_con_17
+102,"We already own the website domain and AWS web hosting account. Let me know next steps.",0,website,true,website_con_17
+103,"Website pages required: Home, About, Services, Pricing, Blog, and Contact.",0,website,true,website_con_18
+104,"Website pages required: Home, About, Services, Pricing, Blog, and Contact. Thanks!",0,website,true,website_con_18
+105,"Website pages required: Home, About, Services, Pricing, Blog, and Contact. Please let us know.",0,website,true,website_con_18
+106,"Website pages required: Home, About, Services, Pricing, Blog, and Contact. We are ready to start.",0,website,true,website_con_18
+107,"Website pages required: Home, About, Services, Pricing, Blog, and Contact. Please confirm availability.",0,website,true,website_con_18
+108,"Website pages required: Home, About, Services, Pricing, Blog, and Contact. Let me know next steps.",0,website,true,website_con_18
+109,"Deliver a 4-page clinic website with an online enquiry form by June 1, 2026.",0,website,true,website_con_19
+110,"Deliver a 4-page clinic website with an online enquiry form by June 1, 2026. Thanks!",0,website,true,website_con_19
+111,"Deliver a 4-page clinic website with an online enquiry form by June 1, 2026. Please let us know.",0,website,true,website_con_19
+112,"Deliver a 4-page clinic website with an online enquiry form by June 1, 2026. We are ready to start.",0,website,true,website_con_19
+113,"Deliver a 4-page clinic website with an online enquiry form by June 1, 2026. Please confirm availability.",0,website,true,website_con_19
+114,"Deliver a 4-page clinic website with an online enquiry form by June 1, 2026. Let me know next steps.",0,website,true,website_con_19
+115,"Website includes a product catalogue and Mailchimp signup for $2,200.",0,website,true,website_con_20
+116,"Website includes a product catalogue and Mailchimp signup for $2,200. Thanks!",0,website,true,website_con_20
+117,"Website includes a product catalogue and Mailchimp signup for $2,200. Please let us know.",0,website,true,website_con_20
+118,"Website includes a product catalogue and Mailchimp signup for $2,200. We are ready to start.",0,website,true,website_con_20
+119,"Website includes a product catalogue and Mailchimp signup for $2,200. Please confirm availability.",0,website,true,website_con_20
+120,"Website includes a product catalogue and Mailchimp signup for $2,200. Let me know next steps.",0,website,true,website_con_20
+121,"Deploy static landing page on Netlify with Google Analytics by July 10, 2026.",0,website,true,website_con_21
+122,"Deploy static landing page on Netlify with Google Analytics by July 10, 2026. Thanks!",0,website,true,website_con_21
+123,"Deploy static landing page on Netlify with Google Analytics by July 10, 2026. Please let us know.",0,website,true,website_con_21
+124,"Deploy static landing page on Netlify with Google Analytics by July 10, 2026. We are ready to start.",0,website,true,website_con_21
+125,"Deploy static landing page on Netlify with Google Analytics by July 10, 2026. Please confirm availability.",0,website,true,website_con_21
+126,"Deploy static landing page on Netlify with Google Analytics by July 10, 2026. Let me know next steps.",0,website,true,website_con_21
+127,"Include 3 web pages (Home, Menu, Contact) and 2 revision cycles within $1,400.",0,website,true,website_con_22
+128,"Include 3 web pages (Home, Menu, Contact) and 2 revision cycles within $1,400. Thanks!",0,website,true,website_con_22
+129,"Include 3 web pages (Home, Menu, Contact) and 2 revision cycles within $1,400. Please let us know.",0,website,true,website_con_22
+130,"Include 3 web pages (Home, Menu, Contact) and 2 revision cycles within $1,400. We are ready to start.",0,website,true,website_con_22
+131,"Include 3 web pages (Home, Menu, Contact) and 2 revision cycles within $1,400. Please confirm availability.",0,website,true,website_con_22
+132,"Include 3 web pages (Home, Menu, Contact) and 2 revision cycles within $1,400. Let me know next steps.",0,website,true,website_con_22
+133,"We will supply all website SVG illustrations and written copy before May 5, 2026.",0,website,true,website_con_23
+134,"We will supply all website SVG illustrations and written copy before May 5, 2026. Thanks!",0,website,true,website_con_23
+135,"We will supply all website SVG illustrations and written copy before May 5, 2026. Please let us know.",0,website,true,website_con_23
+136,"We will supply all website SVG illustrations and written copy before May 5, 2026. We are ready to start.",0,website,true,website_con_23
+137,"We will supply all website SVG illustrations and written copy before May 5, 2026. Please confirm availability.",0,website,true,website_con_23
+138,"We will supply all website SVG illustrations and written copy before May 5, 2026. Let me know next steps.",0,website,true,website_con_23
+139,"Build a Webflow website with CMS blog editing and GDPR cookie banner for $2,800.",0,website,true,website_con_24
+140,"Build a Webflow website with CMS blog editing and GDPR cookie banner for $2,800. Thanks!",0,website,true,website_con_24
+141,"Build a Webflow website with CMS blog editing and GDPR cookie banner for $2,800. Please let us know.",0,website,true,website_con_24
+142,"Build a Webflow website with CMS blog editing and GDPR cookie banner for $2,800. We are ready to start.",0,website,true,website_con_24
+143,"Build a Webflow website with CMS blog editing and GDPR cookie banner for $2,800. Please confirm availability.",0,website,true,website_con_24
+144,"Build a Webflow website with CMS blog editing and GDPR cookie banner for $2,800. Let me know next steps.",0,website,true,website_con_24
+145,"We want an engaging, fast mobile app for iOS and Android ASAP.",1,mobile_app,true,mobile_app_amb_25
+146,"We want an engaging, fast mobile app for iOS and Android ASAP. Thanks!",1,mobile_app,true,mobile_app_amb_25
+147,"We want an engaging, fast mobile app for iOS and Android ASAP. Please let us know.",1,mobile_app,true,mobile_app_amb_25
+148,"We want an engaging, fast mobile app for iOS and Android ASAP. We are ready to start.",1,mobile_app,true,mobile_app_amb_25
+149,"We want an engaging, fast mobile app for iOS and Android ASAP. Please confirm availability.",1,mobile_app,true,mobile_app_amb_25
+150,"We want an engaging, fast mobile app for iOS and Android ASAP. Let me know next steps.",1,mobile_app,true,mobile_app_amb_25
+151,"The app must be super intuitive, modern, and user-friendly.",1,mobile_app,true,mobile_app_amb_26
+152,"The app must be super intuitive, modern, and user-friendly. Thanks!",1,mobile_app,true,mobile_app_amb_26
+153,"The app must be super intuitive, modern, and user-friendly. Please let us know.",1,mobile_app,true,mobile_app_amb_26
+154,"The app must be super intuitive, modern, and user-friendly. We are ready to start.",1,mobile_app,true,mobile_app_amb_26
+155,"The app must be super intuitive, modern, and user-friendly. Please confirm availability.",1,mobile_app,true,mobile_app_amb_26
+156,"The app must be super intuitive, modern, and user-friendly. Let me know next steps.",1,mobile_app,true,mobile_app_amb_26
+157,"Looking for an affordable cross-platform mobile app built quick.",1,mobile_app,true,mobile_app_amb_27
+158,"Looking for an affordable cross-platform mobile app built quick. Thanks!",1,mobile_app,true,mobile_app_amb_27
+159,"Looking for an affordable cross-platform mobile app built quick. Please let us know.",1,mobile_app,true,mobile_app_amb_27
+160,"Looking for an affordable cross-platform mobile app built quick. We are ready to start.",1,mobile_app,true,mobile_app_amb_27
+161,"Looking for an affordable cross-platform mobile app built quick. Please confirm availability.",1,mobile_app,true,mobile_app_amb_27
+162,"Looking for an affordable cross-platform mobile app built quick. Let me know next steps.",1,mobile_app,true,mobile_app_amb_27
+163,"Make the onboarding flow seamless, clean, and innovative.",1,mobile_app,true,mobile_app_amb_28
+164,"Make the onboarding flow seamless, clean, and innovative. Thanks!",1,mobile_app,true,mobile_app_amb_28
+165,"Make the onboarding flow seamless, clean, and innovative. Please let us know.",1,mobile_app,true,mobile_app_amb_28
+166,"Make the onboarding flow seamless, clean, and innovative. We are ready to start.",1,mobile_app,true,mobile_app_amb_28
+167,"Make the onboarding flow seamless, clean, and innovative. Please confirm availability.",1,mobile_app,true,mobile_app_amb_28
+168,"Make the onboarding flow seamless, clean, and innovative. Let me know next steps.",1,mobile_app,true,mobile_app_amb_28
+169,"Build a basic mobile app that feels sleek and professional.",1,mobile_app,true,mobile_app_amb_29
+170,"Build a basic mobile app that feels sleek and professional. Thanks!",1,mobile_app,true,mobile_app_amb_29
+171,"Build a basic mobile app that feels sleek and professional. Please let us know.",1,mobile_app,true,mobile_app_amb_29
+172,"Build a basic mobile app that feels sleek and professional. We are ready to start.",1,mobile_app,true,mobile_app_amb_29
+173,"Build a basic mobile app that feels sleek and professional. Please confirm availability.",1,mobile_app,true,mobile_app_amb_29
+174,"Build a basic mobile app that feels sleek and professional. Let me know next steps.",1,mobile_app,true,mobile_app_amb_29
+175,"Need a scalable mobile application ready as soon as possible.",1,mobile_app,true,mobile_app_amb_30
+176,"Need a scalable mobile application ready as soon as possible. Thanks!",1,mobile_app,true,mobile_app_amb_30
+177,"Need a scalable mobile application ready as soon as possible. Please let us know.",1,mobile_app,true,mobile_app_amb_30
+178,"Need a scalable mobile application ready as soon as possible. We are ready to start.",1,mobile_app,true,mobile_app_amb_30
+179,"Need a scalable mobile application ready as soon as possible. Please confirm availability.",1,mobile_app,true,mobile_app_amb_30
+180,"Need a scalable mobile application ready as soon as possible. Let me know next steps.",1,mobile_app,true,mobile_app_amb_30
+181,"Create a simple fitness tracker phone app that looks attractive.",1,mobile_app,true,mobile_app_amb_31
+182,"Create a simple fitness tracker phone app that looks attractive. Thanks!",1,mobile_app,true,mobile_app_amb_31
+183,"Create a simple fitness tracker phone app that looks attractive. Please let us know.",1,mobile_app,true,mobile_app_amb_31
+184,"Create a simple fitness tracker phone app that looks attractive. We are ready to start.",1,mobile_app,true,mobile_app_amb_31
+185,"Create a simple fitness tracker phone app that looks attractive. Please confirm availability.",1,mobile_app,true,mobile_app_amb_31
+186,"Create a simple fitness tracker phone app that looks attractive. Let me know next steps.",1,mobile_app,true,mobile_app_amb_31
+187,"We need a flexible mobile companion app with notifications and more.",1,mobile_app,true,mobile_app_amb_32
+188,"We need a flexible mobile companion app with notifications and more. Thanks!",1,mobile_app,true,mobile_app_amb_32
+189,"We need a flexible mobile companion app with notifications and more. Please let us know.",1,mobile_app,true,mobile_app_amb_32
+190,"We need a flexible mobile companion app with notifications and more. We are ready to start.",1,mobile_app,true,mobile_app_amb_32
+191,"We need a flexible mobile companion app with notifications and more. Please confirm availability.",1,mobile_app,true,mobile_app_amb_32
+192,"We need a flexible mobile companion app with notifications and more. Let me know next steps.",1,mobile_app,true,mobile_app_amb_32
+193,"Want a high quality iPhone app delivered soon at a cheap price.",1,mobile_app,true,mobile_app_amb_33
+194,"Want a high quality iPhone app delivered soon at a cheap price. Thanks!",1,mobile_app,true,mobile_app_amb_33
+195,"Want a high quality iPhone app delivered soon at a cheap price. Please let us know.",1,mobile_app,true,mobile_app_amb_33
+196,"Want a high quality iPhone app delivered soon at a cheap price. We are ready to start.",1,mobile_app,true,mobile_app_amb_33
+197,"Want a high quality iPhone app delivered soon at a cheap price. Please confirm availability.",1,mobile_app,true,mobile_app_amb_33
+198,"Want a high quality iPhone app delivered soon at a cheap price. Let me know next steps.",1,mobile_app,true,mobile_app_amb_33
+199,"Build a good mobile ordering app that is easy to manage.",1,mobile_app,true,mobile_app_amb_34
+200,"Build a good mobile ordering app that is easy to manage. Thanks!",1,mobile_app,true,mobile_app_amb_34
+201,"Build a good mobile ordering app that is easy to manage. Please let us know.",1,mobile_app,true,mobile_app_amb_34
+202,"Build a good mobile ordering app that is easy to manage. We are ready to start.",1,mobile_app,true,mobile_app_amb_34
+203,"Build a good mobile ordering app that is easy to manage. Please confirm availability.",1,mobile_app,true,mobile_app_amb_34
+204,"Build a good mobile ordering app that is easy to manage. Let me know next steps.",1,mobile_app,true,mobile_app_amb_34
+205,"Design a responsive Android app with nice charts etc.",1,mobile_app,true,mobile_app_amb_35
+206,"Design a responsive Android app with nice charts etc. Thanks!",1,mobile_app,true,mobile_app_amb_35
+207,"Design a responsive Android app with nice charts etc. Please let us know.",1,mobile_app,true,mobile_app_amb_35
+208,"Design a responsive Android app with nice charts etc. We are ready to start.",1,mobile_app,true,mobile_app_amb_35
+209,"Design a responsive Android app with nice charts etc. Please confirm availability.",1,mobile_app,true,mobile_app_amb_35
+210,"Design a responsive Android app with nice charts etc. Let me know next steps.",1,mobile_app,true,mobile_app_amb_35
+211,"Our startup needs a secure mobile MVP launched quickly.",1,mobile_app,true,mobile_app_amb_36
+212,"Our startup needs a secure mobile MVP launched quickly. Thanks!",1,mobile_app,true,mobile_app_amb_36
+213,"Our startup needs a secure mobile MVP launched quickly. Please let us know.",1,mobile_app,true,mobile_app_amb_36
+214,"Our startup needs a secure mobile MVP launched quickly. We are ready to start.",1,mobile_app,true,mobile_app_amb_36
+215,"Our startup needs a secure mobile MVP launched quickly. Please confirm availability.",1,mobile_app,true,mobile_app_amb_36
+216,"Our startup needs a secure mobile MVP launched quickly. Let me know next steps.",1,mobile_app,true,mobile_app_amb_36
+217,"Develop an iOS and Android mobile app in Flutter with email and Google sign-in.",0,mobile_app,true,mobile_app_con_37
+218,"Develop an iOS and Android mobile app in Flutter with email and Google sign-in. Thanks!",0,mobile_app,true,mobile_app_con_37
+219,"Develop an iOS and Android mobile app in Flutter with email and Google sign-in. Please let us know.",0,mobile_app,true,mobile_app_con_37
+220,"Develop an iOS and Android mobile app in Flutter with email and Google sign-in. We are ready to start.",0,mobile_app,true,mobile_app_con_37
+221,"Develop an iOS and Android mobile app in Flutter with email and Google sign-in. Please confirm availability.",0,mobile_app,true,mobile_app_con_37
+222,"Develop an iOS and Android mobile app in Flutter with email and Google sign-in. Let me know next steps.",0,mobile_app,true,mobile_app_con_37
+223,"Mobile app requires push notifications and offline SQLite storage sync.",0,mobile_app,true,mobile_app_con_38
+224,"Mobile app requires push notifications and offline SQLite storage sync. Thanks!",0,mobile_app,true,mobile_app_con_38
+225,"Mobile app requires push notifications and offline SQLite storage sync. Please let us know.",0,mobile_app,true,mobile_app_con_38
+226,"Mobile app requires push notifications and offline SQLite storage sync. We are ready to start.",0,mobile_app,true,mobile_app_con_38
+227,"Mobile app requires push notifications and offline SQLite storage sync. Please confirm availability.",0,mobile_app,true,mobile_app_con_38
+228,"Mobile app requires push notifications and offline SQLite storage sync. Let me know next steps.",0,mobile_app,true,mobile_app_con_38
+229,"Target TestFlight iOS beta build by August 1, 2026 with a $9,000 app budget.",0,mobile_app,true,mobile_app_con_39
+230,"Target TestFlight iOS beta build by August 1, 2026 with a $9,000 app budget. Thanks!",0,mobile_app,true,mobile_app_con_39
+231,"Target TestFlight iOS beta build by August 1, 2026 with a $9,000 app budget. Please let us know.",0,mobile_app,true,mobile_app_con_39
+232,"Target TestFlight iOS beta build by August 1, 2026 with a $9,000 app budget. We are ready to start.",0,mobile_app,true,mobile_app_con_39
+233,"Target TestFlight iOS beta build by August 1, 2026 with a $9,000 app budget. Please confirm availability.",0,mobile_app,true,mobile_app_con_39
+234,"Target TestFlight iOS beta build by August 1, 2026 with a $9,000 app budget. Let me know next steps.",0,mobile_app,true,mobile_app_con_39
+235,"Client owns both Apple Developer and Google Play mobile publisher accounts.",0,mobile_app,true,mobile_app_con_40
+236,"Client owns both Apple Developer and Google Play mobile publisher accounts. Thanks!",0,mobile_app,true,mobile_app_con_40
+237,"Client owns both Apple Developer and Google Play mobile publisher accounts. Please let us know.",0,mobile_app,true,mobile_app_con_40
+238,"Client owns both Apple Developer and Google Play mobile publisher accounts. We are ready to start.",0,mobile_app,true,mobile_app_con_40
+239,"Client owns both Apple Developer and Google Play mobile publisher accounts. Please confirm availability.",0,mobile_app,true,mobile_app_con_40
+240,"Client owns both Apple Developer and Google Play mobile publisher accounts. Let me know next steps.",0,mobile_app,true,mobile_app_con_40
+241,"Mobile application includes monthly Stripe subscription and 4 core screens.",0,mobile_app,true,mobile_app_con_41
+242,"Mobile application includes monthly Stripe subscription and 4 core screens. Thanks!",0,mobile_app,true,mobile_app_con_41
+243,"Mobile application includes monthly Stripe subscription and 4 core screens. Please let us know.",0,mobile_app,true,mobile_app_con_41
+244,"Mobile application includes monthly Stripe subscription and 4 core screens. We are ready to start.",0,mobile_app,true,mobile_app_con_41
+245,"Mobile application includes monthly Stripe subscription and 4 core screens. Please confirm availability.",0,mobile_app,true,mobile_app_con_41
+246,"Mobile application includes monthly Stripe subscription and 4 core screens. Let me know next steps.",0,mobile_app,true,mobile_app_con_41
+247,"Android-only mobile barcode scanner app connecting to our REST API.",0,mobile_app,true,mobile_app_con_42
+248,"Android-only mobile barcode scanner app connecting to our REST API. Thanks!",0,mobile_app,true,mobile_app_con_42
+249,"Android-only mobile barcode scanner app connecting to our REST API. Please let us know.",0,mobile_app,true,mobile_app_con_42
+250,"Android-only mobile barcode scanner app connecting to our REST API. We are ready to start.",0,mobile_app,true,mobile_app_con_42
+251,"Android-only mobile barcode scanner app connecting to our REST API. Please confirm availability.",0,mobile_app,true,mobile_app_con_42
+252,"Android-only mobile barcode scanner app connecting to our REST API. Let me know next steps.",0,mobile_app,true,mobile_app_con_42
+253,"Build an iOS React Native app with Apple Sign-In and 6 screens by July 15, 2026.",0,mobile_app,true,mobile_app_con_43
+254,"Build an iOS React Native app with Apple Sign-In and 6 screens by July 15, 2026. Thanks!",0,mobile_app,true,mobile_app_con_43
+255,"Build an iOS React Native app with Apple Sign-In and 6 screens by July 15, 2026. Please let us know.",0,mobile_app,true,mobile_app_con_43
+256,"Build an iOS React Native app with Apple Sign-In and 6 screens by July 15, 2026. We are ready to start.",0,mobile_app,true,mobile_app_con_43
+257,"Build an iOS React Native app with Apple Sign-In and 6 screens by July 15, 2026. Please confirm availability.",0,mobile_app,true,mobile_app_con_43
+258,"Build an iOS React Native app with Apple Sign-In and 6 screens by July 15, 2026. Let me know next steps.",0,mobile_app,true,mobile_app_con_43
+259,"Mobile app budget is $6,500 for 2 milestone phases covering auth and logs.",0,mobile_app,true,mobile_app_con_44
+260,"Mobile app budget is $6,500 for 2 milestone phases covering auth and logs. Thanks!",0,mobile_app,true,mobile_app_con_44
+261,"Mobile app budget is $6,500 for 2 milestone phases covering auth and logs. Please let us know.",0,mobile_app,true,mobile_app_con_44
+262,"Mobile app budget is $6,500 for 2 milestone phases covering auth and logs. We are ready to start.",0,mobile_app,true,mobile_app_con_44
+263,"Mobile app budget is $6,500 for 2 milestone phases covering auth and logs. Please confirm availability.",0,mobile_app,true,mobile_app_con_44
+264,"Mobile app budget is $6,500 for 2 milestone phases covering auth and logs. Let me know next steps.",0,mobile_app,true,mobile_app_con_44
+265,"Deliver signed Android APK and App Store Connect build by June 20, 2026.",0,mobile_app,true,mobile_app_con_45
+266,"Deliver signed Android APK and App Store Connect build by June 20, 2026. Thanks!",0,mobile_app,true,mobile_app_con_45
+267,"Deliver signed Android APK and App Store Connect build by June 20, 2026. Please let us know.",0,mobile_app,true,mobile_app_con_45
+268,"Deliver signed Android APK and App Store Connect build by June 20, 2026. We are ready to start.",0,mobile_app,true,mobile_app_con_45
+269,"Deliver signed Android APK and App Store Connect build by June 20, 2026. Please confirm availability.",0,mobile_app,true,mobile_app_con_45
+270,"Deliver signed Android APK and App Store Connect build by June 20, 2026. Let me know next steps.",0,mobile_app,true,mobile_app_con_45
+271,"Mobile client syncs records via Supabase Auth and push alerts on iOS and Android.",0,mobile_app,true,mobile_app_con_46
+272,"Mobile client syncs records via Supabase Auth and push alerts on iOS and Android. Thanks!",0,mobile_app,true,mobile_app_con_46
+273,"Mobile client syncs records via Supabase Auth and push alerts on iOS and Android. Please let us know.",0,mobile_app,true,mobile_app_con_46
+274,"Mobile client syncs records via Supabase Auth and push alerts on iOS and Android. We are ready to start.",0,mobile_app,true,mobile_app_con_46
+275,"Mobile client syncs records via Supabase Auth and push alerts on iOS and Android. Please confirm availability.",0,mobile_app,true,mobile_app_con_46
+276,"Mobile client syncs records via Supabase Auth and push alerts on iOS and Android. Let me know next steps.",0,mobile_app,true,mobile_app_con_46
+277,"Mobile app includes QR ticket scanning and offline cache for $5,200.",0,mobile_app,true,mobile_app_con_47
+278,"Mobile app includes QR ticket scanning and offline cache for $5,200. Thanks!",0,mobile_app,true,mobile_app_con_47
+279,"Mobile app includes QR ticket scanning and offline cache for $5,200. Please let us know.",0,mobile_app,true,mobile_app_con_47
+280,"Mobile app includes QR ticket scanning and offline cache for $5,200. We are ready to start.",0,mobile_app,true,mobile_app_con_47
+281,"Mobile app includes QR ticket scanning and offline cache for $5,200. Please confirm availability.",0,mobile_app,true,mobile_app_con_47
+282,"Mobile app includes QR ticket scanning and offline cache for $5,200. Let me know next steps.",0,mobile_app,true,mobile_app_con_47
+283,"Target Google Play Store release on September 5, 2026 with client app icons.",0,mobile_app,true,mobile_app_con_48
+284,"Target Google Play Store release on September 5, 2026 with client app icons. Thanks!",0,mobile_app,true,mobile_app_con_48
+285,"Target Google Play Store release on September 5, 2026 with client app icons. Please let us know.",0,mobile_app,true,mobile_app_con_48
+286,"Target Google Play Store release on September 5, 2026 with client app icons. We are ready to start.",0,mobile_app,true,mobile_app_con_48
+287,"Target Google Play Store release on September 5, 2026 with client app icons. Please confirm availability.",0,mobile_app,true,mobile_app_con_48
+288,"Target Google Play Store release on September 5, 2026 with client app icons. Let me know next steps.",0,mobile_app,true,mobile_app_con_48
+289,"Design a modern, attractive logo for our startup as soon as possible.",1,logo,true,logo_amb_49
+290,"Design a modern, attractive logo for our startup as soon as possible. Thanks!",1,logo,true,logo_amb_49
+291,"Design a modern, attractive logo for our startup as soon as possible. Please let us know.",1,logo,true,logo_amb_49
+292,"Design a modern, attractive logo for our startup as soon as possible. We are ready to start.",1,logo,true,logo_amb_49
+293,"Design a modern, attractive logo for our startup as soon as possible. Please confirm availability.",1,logo,true,logo_amb_49
+294,"Design a modern, attractive logo for our startup as soon as possible. Let me know next steps.",1,logo,true,logo_amb_49
+295,"We need a clean, simple, high quality brand identity.",1,logo,true,logo_amb_50
+296,"We need a clean, simple, high quality brand identity. Thanks!",1,logo,true,logo_amb_50
+297,"We need a clean, simple, high quality brand identity. Please let us know.",1,logo,true,logo_amb_50
+298,"We need a clean, simple, high quality brand identity. We are ready to start.",1,logo,true,logo_amb_50
+299,"We need a clean, simple, high quality brand identity. Please confirm availability.",1,logo,true,logo_amb_50
+300,"We need a clean, simple, high quality brand identity. Let me know next steps.",1,logo,true,logo_amb_50
+301,"Make the wordmark look professional, sleek, and affordable.",1,logo,true,logo_amb_51
+302,"Make the wordmark look professional, sleek, and affordable. Thanks!",1,logo,true,logo_amb_51
+303,"Make the wordmark look professional, sleek, and affordable. Please let us know.",1,logo,true,logo_amb_51
+304,"Make the wordmark look professional, sleek, and affordable. We are ready to start.",1,logo,true,logo_amb_51
+305,"Make the wordmark look professional, sleek, and affordable. Please confirm availability.",1,logo,true,logo_amb_51
+306,"Make the wordmark look professional, sleek, and affordable. Let me know next steps.",1,logo,true,logo_amb_51
+307,"Looking for a nice emblem logo delivered quick.",1,logo,true,logo_amb_52
+308,"Looking for a nice emblem logo delivered quick. Thanks!",1,logo,true,logo_amb_52
+309,"Looking for a nice emblem logo delivered quick. Please let us know.",1,logo,true,logo_amb_52
+310,"Looking for a nice emblem logo delivered quick. We are ready to start.",1,logo,true,logo_amb_52
+311,"Looking for a nice emblem logo delivered quick. Please confirm availability.",1,logo,true,logo_amb_52
+312,"Looking for a nice emblem logo delivered quick. Let me know next steps.",1,logo,true,logo_amb_52
+313,"Create an innovative logo refresh that feels engaging and modern.",1,logo,true,logo_amb_53
+314,"Create an innovative logo refresh that feels engaging and modern. Thanks!",1,logo,true,logo_amb_53
+315,"Create an innovative logo refresh that feels engaging and modern. Please let us know.",1,logo,true,logo_amb_53
+316,"Create an innovative logo refresh that feels engaging and modern. We are ready to start.",1,logo,true,logo_amb_53
+317,"Create an innovative logo refresh that feels engaging and modern. Please confirm availability.",1,logo,true,logo_amb_53
+318,"Create an innovative logo refresh that feels engaging and modern. Let me know next steps.",1,logo,true,logo_amb_53
+319,"Want a basic logo package that is good and cheap.",1,logo,true,logo_amb_54
+320,"Want a basic logo package that is good and cheap. Thanks!",1,logo,true,logo_amb_54
+321,"Want a basic logo package that is good and cheap. Please let us know.",1,logo,true,logo_amb_54
+322,"Want a basic logo package that is good and cheap. We are ready to start.",1,logo,true,logo_amb_54
+323,"Want a basic logo package that is good and cheap. Please confirm availability.",1,logo,true,logo_amb_54
+324,"Want a basic logo package that is good and cheap. Let me know next steps.",1,logo,true,logo_amb_54
+325,"Need a flexible brand mark for web and print ready soon.",1,logo,true,logo_amb_55
+326,"Need a flexible brand mark for web and print ready soon. Thanks!",1,logo,true,logo_amb_55
+327,"Need a flexible brand mark for web and print ready soon. Please let us know.",1,logo,true,logo_amb_55
+328,"Need a flexible brand mark for web and print ready soon. We are ready to start.",1,logo,true,logo_amb_55
+329,"Need a flexible brand mark for web and print ready soon. Please confirm availability.",1,logo,true,logo_amb_55
+330,"Need a flexible brand mark for web and print ready soon. Let me know next steps.",1,logo,true,logo_amb_55
+331,"Design a user-friendly visual identity with icons and more.",1,logo,true,logo_amb_56
+332,"Design a user-friendly visual identity with icons and more. Thanks!",1,logo,true,logo_amb_56
+333,"Design a user-friendly visual identity with icons and more. Please let us know.",1,logo,true,logo_amb_56
+334,"Design a user-friendly visual identity with icons and more. We are ready to start.",1,logo,true,logo_amb_56
+335,"Design a user-friendly visual identity with icons and more. Please confirm availability.",1,logo,true,logo_amb_56
+336,"Design a user-friendly visual identity with icons and more. Let me know next steps.",1,logo,true,logo_amb_56
+337,"Our bakery needs a clean, memorable logo ASAP.",1,logo,true,logo_amb_57
+338,"Our bakery needs a clean, memorable logo ASAP. Thanks!",1,logo,true,logo_amb_57
+339,"Our bakery needs a clean, memorable logo ASAP. Please let us know.",1,logo,true,logo_amb_57
+340,"Our bakery needs a clean, memorable logo ASAP. We are ready to start.",1,logo,true,logo_amb_57
+341,"Our bakery needs a clean, memorable logo ASAP. Please confirm availability.",1,logo,true,logo_amb_57
+342,"Our bakery needs a clean, memorable logo ASAP. Let me know next steps.",1,logo,true,logo_amb_57
+343,"Create a sleek monogram that looks professional etc.",1,logo,true,logo_amb_58
+344,"Create a sleek monogram that looks professional etc. Thanks!",1,logo,true,logo_amb_58
+345,"Create a sleek monogram that looks professional etc. Please let us know.",1,logo,true,logo_amb_58
+346,"Create a sleek monogram that looks professional etc. We are ready to start.",1,logo,true,logo_amb_58
+347,"Create a sleek monogram that looks professional etc. Please confirm availability.",1,logo,true,logo_amb_58
+348,"Create a sleek monogram that looks professional etc. Let me know next steps.",1,logo,true,logo_amb_58
+349,"We want a simple brand refresh completed quickly on an affordable budget.",1,logo,true,logo_amb_59
+350,"We want a simple brand refresh completed quickly on an affordable budget. Thanks!",1,logo,true,logo_amb_59
+351,"We want a simple brand refresh completed quickly on an affordable budget. Please let us know.",1,logo,true,logo_amb_59
+352,"We want a simple brand refresh completed quickly on an affordable budget. We are ready to start.",1,logo,true,logo_amb_59
+353,"We want a simple brand refresh completed quickly on an affordable budget. Please confirm availability.",1,logo,true,logo_amb_59
+354,"We want a simple brand refresh completed quickly on an affordable budget. Let me know next steps.",1,logo,true,logo_amb_59
+355,"Build an attractive studio crest that feels modern and clean.",1,logo,true,logo_amb_60
+356,"Build an attractive studio crest that feels modern and clean. Thanks!",1,logo,true,logo_amb_60
+357,"Build an attractive studio crest that feels modern and clean. Please let us know.",1,logo,true,logo_amb_60
+358,"Build an attractive studio crest that feels modern and clean. We are ready to start.",1,logo,true,logo_amb_60
+359,"Build an attractive studio crest that feels modern and clean. Please confirm availability.",1,logo,true,logo_amb_60
+360,"Build an attractive studio crest that feels modern and clean. Let me know next steps.",1,logo,true,logo_amb_60
+361,"Deliver a minimalist wordmark logo in SVG, EPS, and transparent PNG formats.",0,logo,true,logo_con_61
+362,"Deliver a minimalist wordmark logo in SVG, EPS, and transparent PNG formats. Thanks!",0,logo,true,logo_con_61
+363,"Deliver a minimalist wordmark logo in SVG, EPS, and transparent PNG formats. Please let us know.",0,logo,true,logo_con_61
+364,"Deliver a minimalist wordmark logo in SVG, EPS, and transparent PNG formats. We are ready to start.",0,logo,true,logo_con_61
+365,"Deliver a minimalist wordmark logo in SVG, EPS, and transparent PNG formats. Please confirm availability.",0,logo,true,logo_con_61
+366,"Deliver a minimalist wordmark logo in SVG, EPS, and transparent PNG formats. Let me know next steps.",0,logo,true,logo_con_61
+367,"Provide 3 initial logo concepts and 2 logo revision rounds by June 5, 2026.",0,logo,true,logo_con_62
+368,"Provide 3 initial logo concepts and 2 logo revision rounds by June 5, 2026. Thanks!",0,logo,true,logo_con_62
+369,"Provide 3 initial logo concepts and 2 logo revision rounds by June 5, 2026. Please let us know.",0,logo,true,logo_con_62
+370,"Provide 3 initial logo concepts and 2 logo revision rounds by June 5, 2026. We are ready to start.",0,logo,true,logo_con_62
+371,"Provide 3 initial logo concepts and 2 logo revision rounds by June 5, 2026. Please confirm availability.",0,logo,true,logo_con_62
+372,"Provide 3 initial logo concepts and 2 logo revision rounds by June 5, 2026. Let me know next steps.",0,logo,true,logo_con_62
+373,"Include light and dark monochrome logo color variations for web and print.",0,logo,true,logo_con_63
+374,"Include light and dark monochrome logo color variations for web and print. Thanks!",0,logo,true,logo_con_63
+375,"Include light and dark monochrome logo color variations for web and print. Please let us know.",0,logo,true,logo_con_63
+376,"Include light and dark monochrome logo color variations for web and print. We are ready to start.",0,logo,true,logo_con_63
+377,"Include light and dark monochrome logo color variations for web and print. Please confirm availability.",0,logo,true,logo_con_63
+378,"Include light and dark monochrome logo color variations for web and print. Let me know next steps.",0,logo,true,logo_con_63
+379,"Budget for the Fintech monogram logo rebrand is $1,200.",0,logo,true,logo_con_64
+380,"Budget for the Fintech monogram logo rebrand is $1,200. Thanks!",0,logo,true,logo_con_64
+381,"Budget for the Fintech monogram logo rebrand is $1,200. Please let us know.",0,logo,true,logo_con_64
+382,"Budget for the Fintech monogram logo rebrand is $1,200. We are ready to start.",0,logo,true,logo_con_64
+383,"Budget for the Fintech monogram logo rebrand is $1,200. Please confirm availability.",0,logo,true,logo_con_64
+384,"Budget for the Fintech monogram logo rebrand is $1,200. Let me know next steps.",0,logo,true,logo_con_64
+385,"Logo will be used on website headers, favicons, and product packaging.",0,logo,true,logo_con_65
+386,"Logo will be used on website headers, favicons, and product packaging. Thanks!",0,logo,true,logo_con_65
+387,"Logo will be used on website headers, favicons, and product packaging. Please let us know.",0,logo,true,logo_con_65
+388,"Logo will be used on website headers, favicons, and product packaging. We are ready to start.",0,logo,true,logo_con_65
+389,"Logo will be used on website headers, favicons, and product packaging. Please confirm availability.",0,logo,true,logo_con_65
+390,"Logo will be used on website headers, favicons, and product packaging. Let me know next steps.",0,logo,true,logo_con_65
+391,"Final vector logo source files (.ai and .svg) due May 20, 2026.",0,logo,true,logo_con_66
+392,"Final vector logo source files (.ai and .svg) due May 20, 2026. Thanks!",0,logo,true,logo_con_66
+393,"Final vector logo source files (.ai and .svg) due May 20, 2026. Please let us know.",0,logo,true,logo_con_66
+394,"Final vector logo source files (.ai and .svg) due May 20, 2026. We are ready to start.",0,logo,true,logo_con_66
+395,"Final vector logo source files (.ai and .svg) due May 20, 2026. Please confirm availability.",0,logo,true,logo_con_66
+396,"Final vector logo source files (.ai and .svg) due May 20, 2026. Let me know next steps.",0,logo,true,logo_con_66
+397,"Deliver 2 emblem logo directions and CMYK print PDF files for $850.",0,logo,true,logo_con_67
+398,"Deliver 2 emblem logo directions and CMYK print PDF files for $850. Thanks!",0,logo,true,logo_con_67
+399,"Deliver 2 emblem logo directions and CMYK print PDF files for $850. Please let us know.",0,logo,true,logo_con_67
+400,"Deliver 2 emblem logo directions and CMYK print PDF files for $850. We are ready to start.",0,logo,true,logo_con_67
+401,"Deliver 2 emblem logo directions and CMYK print PDF files for $850. Please confirm availability.",0,logo,true,logo_con_67
+402,"Deliver 2 emblem logo directions and CMYK print PDF files for $850. Let me know next steps.",0,logo,true,logo_con_67
+403,"Provide primary brand icon mark, horizontal logo lockup, and favicon PNG by May 14, 2026.",0,logo,true,logo_con_68
+404,"Provide primary brand icon mark, horizontal logo lockup, and favicon PNG by May 14, 2026. Thanks!",0,logo,true,logo_con_68
+405,"Provide primary brand icon mark, horizontal logo lockup, and favicon PNG by May 14, 2026. Please let us know.",0,logo,true,logo_con_68
+406,"Provide primary brand icon mark, horizontal logo lockup, and favicon PNG by May 14, 2026. We are ready to start.",0,logo,true,logo_con_68
+407,"Provide primary brand icon mark, horizontal logo lockup, and favicon PNG by May 14, 2026. Please confirm availability.",0,logo,true,logo_con_68
+408,"Provide primary brand icon mark, horizontal logo lockup, and favicon PNG by May 14, 2026. Let me know next steps.",0,logo,true,logo_con_68
+409,"Client will supply brand name spelling and Pantone palette for the logo by April 22, 2026.",0,logo,true,logo_con_69
+410,"Client will supply brand name spelling and Pantone palette for the logo by April 22, 2026. Thanks!",0,logo,true,logo_con_69
+411,"Client will supply brand name spelling and Pantone palette for the logo by April 22, 2026. Please let us know.",0,logo,true,logo_con_69
+412,"Client will supply brand name spelling and Pantone palette for the logo by April 22, 2026. We are ready to start.",0,logo,true,logo_con_69
+413,"Client will supply brand name spelling and Pantone palette for the logo by April 22, 2026. Please confirm availability.",0,logo,true,logo_con_69
+414,"Client will supply brand name spelling and Pantone palette for the logo by April 22, 2026. Let me know next steps.",0,logo,true,logo_con_69
+415,"Include 3 logo revision cycles and font license list within $1,500 budget.",0,logo,true,logo_con_70
+416,"Include 3 logo revision cycles and font license list within $1,500 budget. Thanks!",0,logo,true,logo_con_70
+417,"Include 3 logo revision cycles and font license list within $1,500 budget. Please let us know.",0,logo,true,logo_con_70
+418,"Include 3 logo revision cycles and font license list within $1,500 budget. We are ready to start.",0,logo,true,logo_con_70
+419,"Include 3 logo revision cycles and font license list within $1,500 budget. Please confirm availability.",0,logo,true,logo_con_70
+420,"Include 3 logo revision cycles and font license list within $1,500 budget. Let me know next steps.",0,logo,true,logo_con_70
+421,"Export transparent logo PNGs at 512px and 1024px plus vector SVG master.",0,logo,true,logo_con_71
+422,"Export transparent logo PNGs at 512px and 1024px plus vector SVG master. Thanks!",0,logo,true,logo_con_71
+423,"Export transparent logo PNGs at 512px and 1024px plus vector SVG master. Please let us know.",0,logo,true,logo_con_71
+424,"Export transparent logo PNGs at 512px and 1024px plus vector SVG master. We are ready to start.",0,logo,true,logo_con_71
+425,"Export transparent logo PNGs at 512px and 1024px plus vector SVG master. Please confirm availability.",0,logo,true,logo_con_71
+426,"Export transparent logo PNGs at 512px and 1024px plus vector SVG master. Let me know next steps.",0,logo,true,logo_con_71
+427,"Target delivery date for logo and brand mark handoff is June 18, 2026.",0,logo,true,logo_con_72
+428,"Target delivery date for logo and brand mark handoff is June 18, 2026. Thanks!",0,logo,true,logo_con_72
+429,"Target delivery date for logo and brand mark handoff is June 18, 2026. Please let us know.",0,logo,true,logo_con_72
+430,"Target delivery date for logo and brand mark handoff is June 18, 2026. We are ready to start.",0,logo,true,logo_con_72
+431,"Target delivery date for logo and brand mark handoff is June 18, 2026. Please confirm availability.",0,logo,true,logo_con_72
+432,"Target delivery date for logo and brand mark handoff is June 18, 2026. Let me know next steps.",0,logo,true,logo_con_72
+433,"We need an engaging, sleek explainer video ready ASAP.",1,video,true,video_amb_73
+434,"We need an engaging, sleek explainer video ready ASAP. Thanks!",1,video,true,video_amb_73
+435,"We need an engaging, sleek explainer video ready ASAP. Please let us know.",1,video,true,video_amb_73
+436,"We need an engaging, sleek explainer video ready ASAP. We are ready to start.",1,video,true,video_amb_73
+437,"We need an engaging, sleek explainer video ready ASAP. Please confirm availability.",1,video,true,video_amb_73
+438,"We need an engaging, sleek explainer video ready ASAP. Let me know next steps.",1,video,true,video_amb_73
+439,"Edit our social reels so they look modern, fast, and professional.",1,video,true,video_amb_74
+440,"Edit our social reels so they look modern, fast, and professional. Thanks!",1,video,true,video_amb_74
+441,"Edit our social reels so they look modern, fast, and professional. Please let us know.",1,video,true,video_amb_74
+442,"Edit our social reels so they look modern, fast, and professional. We are ready to start.",1,video,true,video_amb_74
+443,"Edit our social reels so they look modern, fast, and professional. Please confirm availability.",1,video,true,video_amb_74
+444,"Edit our social reels so they look modern, fast, and professional. Let me know next steps.",1,video,true,video_amb_74
+445,"Looking for high quality product videos at an affordable price.",1,video,true,video_amb_75
+446,"Looking for high quality product videos at an affordable price. Thanks!",1,video,true,video_amb_75
+447,"Looking for high quality product videos at an affordable price. Please let us know.",1,video,true,video_amb_75
+448,"Looking for high quality product videos at an affordable price. We are ready to start.",1,video,true,video_amb_75
+449,"Looking for high quality product videos at an affordable price. Please confirm availability.",1,video,true,video_amb_75
+450,"Looking for high quality product videos at an affordable price. Let me know next steps.",1,video,true,video_amb_75
+451,"Make a simple, attractive launch video delivered soon.",1,video,true,video_amb_76
+452,"Make a simple, attractive launch video delivered soon. Thanks!",1,video,true,video_amb_76
+453,"Make a simple, attractive launch video delivered soon. Please let us know.",1,video,true,video_amb_76
+454,"Make a simple, attractive launch video delivered soon. We are ready to start.",1,video,true,video_amb_76
+455,"Make a simple, attractive launch video delivered soon. Please confirm availability.",1,video,true,video_amb_76
+456,"Make a simple, attractive launch video delivered soon. Let me know next steps.",1,video,true,video_amb_76
+457,"Need innovative motion graphics and clean cuts quickly.",1,video,true,video_amb_77
+458,"Need innovative motion graphics and clean cuts quickly. Thanks!",1,video,true,video_amb_77
+459,"Need innovative motion graphics and clean cuts quickly. Please let us know.",1,video,true,video_amb_77
+460,"Need innovative motion graphics and clean cuts quickly. We are ready to start.",1,video,true,video_amb_77
+461,"Need innovative motion graphics and clean cuts quickly. Please confirm availability.",1,video,true,video_amb_77
+462,"Need innovative motion graphics and clean cuts quickly. Let me know next steps.",1,video,true,video_amb_77
+463,"Create a nice promotional video with captions and more.",1,video,true,video_amb_78
+464,"Create a nice promotional video with captions and more. Thanks!",1,video,true,video_amb_78
+465,"Create a nice promotional video with captions and more. Please let us know.",1,video,true,video_amb_78
+466,"Create a nice promotional video with captions and more. We are ready to start.",1,video,true,video_amb_78
+467,"Create a nice promotional video with captions and more. Please confirm availability.",1,video,true,video_amb_78
+468,"Create a nice promotional video with captions and more. Let me know next steps.",1,video,true,video_amb_78
+469,"Produce a basic brand reel that feels good and cheap.",1,video,true,video_amb_79
+470,"Produce a basic brand reel that feels good and cheap. Thanks!",1,video,true,video_amb_79
+471,"Produce a basic brand reel that feels good and cheap. Please let us know.",1,video,true,video_amb_79
+472,"Produce a basic brand reel that feels good and cheap. We are ready to start.",1,video,true,video_amb_79
+473,"Produce a basic brand reel that feels good and cheap. Please confirm availability.",1,video,true,video_amb_79
+474,"Produce a basic brand reel that feels good and cheap. Let me know next steps.",1,video,true,video_amb_79
+475,"Want a seamless product walkthrough video ready as soon as possible.",1,video,true,video_amb_80
+476,"Want a seamless product walkthrough video ready as soon as possible. Thanks!",1,video,true,video_amb_80
+477,"Want a seamless product walkthrough video ready as soon as possible. Please let us know.",1,video,true,video_amb_80
+478,"Want a seamless product walkthrough video ready as soon as possible. We are ready to start.",1,video,true,video_amb_80
+479,"Want a seamless product walkthrough video ready as soon as possible. Please confirm availability.",1,video,true,video_amb_80
+480,"Want a seamless product walkthrough video ready as soon as possible. Let me know next steps.",1,video,true,video_amb_80
+481,"Edit a quick YouTube promo that looks sleek etc.",1,video,true,video_amb_81
+482,"Edit a quick YouTube promo that looks sleek etc. Thanks!",1,video,true,video_amb_81
+483,"Edit a quick YouTube promo that looks sleek etc. Please let us know.",1,video,true,video_amb_81
+484,"Edit a quick YouTube promo that looks sleek etc. We are ready to start.",1,video,true,video_amb_81
+485,"Edit a quick YouTube promo that looks sleek etc. Please confirm availability.",1,video,true,video_amb_81
+486,"Edit a quick YouTube promo that looks sleek etc. Let me know next steps.",1,video,true,video_amb_81
+487,"Need a flexible social video package delivered fast.",1,video,true,video_amb_82
+488,"Need a flexible social video package delivered fast. Thanks!",1,video,true,video_amb_82
+489,"Need a flexible social video package delivered fast. Please let us know.",1,video,true,video_amb_82
+490,"Need a flexible social video package delivered fast. We are ready to start.",1,video,true,video_amb_82
+491,"Need a flexible social video package delivered fast. Please confirm availability.",1,video,true,video_amb_82
+492,"Need a flexible social video package delivered fast. Let me know next steps.",1,video,true,video_amb_82
+493,"Create an engaging teaser clip on an affordable budget.",1,video,true,video_amb_83
+494,"Create an engaging teaser clip on an affordable budget. Thanks!",1,video,true,video_amb_83
+495,"Create an engaging teaser clip on an affordable budget. Please let us know.",1,video,true,video_amb_83
+496,"Create an engaging teaser clip on an affordable budget. We are ready to start.",1,video,true,video_amb_83
+497,"Create an engaging teaser clip on an affordable budget. Please confirm availability.",1,video,true,video_amb_83
+498,"Create an engaging teaser clip on an affordable budget. Let me know next steps.",1,video,true,video_amb_83
+499,"Make our testimonial footage look clean and professional.",1,video,true,video_amb_84
+500,"Make our testimonial footage look clean and professional. Thanks!",1,video,true,video_amb_84
+501,"Make our testimonial footage look clean and professional. Please let us know.",1,video,true,video_amb_84
+502,"Make our testimonial footage look clean and professional. We are ready to start.",1,video,true,video_amb_84
+503,"Make our testimonial footage look clean and professional. Please confirm availability.",1,video,true,video_amb_84
+504,"Make our testimonial footage look clean and professional. Let me know next steps.",1,video,true,video_amb_84
+505,"Produce one 90-second 16:9 explainer video in 1080p MP4 format.",0,video,true,video_con_85
+506,"Produce one 90-second 16:9 explainer video in 1080p MP4 format. Thanks!",0,video,true,video_con_85
+507,"Produce one 90-second 16:9 explainer video in 1080p MP4 format. Please let us know.",0,video,true,video_con_85
+508,"Produce one 90-second 16:9 explainer video in 1080p MP4 format. We are ready to start.",0,video,true,video_con_85
+509,"Produce one 90-second 16:9 explainer video in 1080p MP4 format. Please confirm availability.",0,video,true,video_con_85
+510,"Produce one 90-second 16:9 explainer video in 1080p MP4 format. Let me know next steps.",0,video,true,video_con_85
+511,"Edit 4 vertical 9:16 video Reels of 30 seconds each with burned-in subtitles.",0,video,true,video_con_86
+512,"Edit 4 vertical 9:16 video Reels of 30 seconds each with burned-in subtitles. Thanks!",0,video,true,video_con_86
+513,"Edit 4 vertical 9:16 video Reels of 30 seconds each with burned-in subtitles. Please let us know.",0,video,true,video_con_86
+514,"Edit 4 vertical 9:16 video Reels of 30 seconds each with burned-in subtitles. We are ready to start.",0,video,true,video_con_86
+515,"Edit 4 vertical 9:16 video Reels of 30 seconds each with burned-in subtitles. Please confirm availability.",0,video,true,video_con_86
+516,"Edit 4 vertical 9:16 video Reels of 30 seconds each with burned-in subtitles. Let me know next steps.",0,video,true,video_con_86
+517,"Client will provide raw camera video footage and approved voiceover script.",0,video,true,video_con_87
+518,"Client will provide raw camera video footage and approved voiceover script. Thanks!",0,video,true,video_con_87
+519,"Client will provide raw camera video footage and approved voiceover script. Please let us know.",0,video,true,video_con_87
+520,"Client will provide raw camera video footage and approved voiceover script. We are ready to start.",0,video,true,video_con_87
+521,"Client will provide raw camera video footage and approved voiceover script. Please confirm availability.",0,video,true,video_con_87
+522,"Client will provide raw camera video footage and approved voiceover script. Let me know next steps.",0,video,true,video_con_87
+523,"First video rough cut due May 18, 2026 and final MP4 export due May 25, 2026.",0,video,true,video_con_88
+524,"First video rough cut due May 18, 2026 and final MP4 export due May 25, 2026. Thanks!",0,video,true,video_con_88
+525,"First video rough cut due May 18, 2026 and final MP4 export due May 25, 2026. Please let us know.",0,video,true,video_con_88
+526,"First video rough cut due May 18, 2026 and final MP4 export due May 25, 2026. We are ready to start.",0,video,true,video_con_88
+527,"First video rough cut due May 18, 2026 and final MP4 export due May 25, 2026. Please confirm availability.",0,video,true,video_con_88
+528,"First video rough cut due May 18, 2026 and final MP4 export due May 25, 2026. Let me know next steps.",0,video,true,video_con_88
+529,"Video editing budget is $1,800 including 2 rough-cut revision rounds.",0,video,true,video_con_89
+530,"Video editing budget is $1,800 including 2 rough-cut revision rounds. Thanks!",0,video,true,video_con_89
+531,"Video editing budget is $1,800 including 2 rough-cut revision rounds. Please let us know.",0,video,true,video_con_89
+532,"Video editing budget is $1,800 including 2 rough-cut revision rounds. We are ready to start.",0,video,true,video_con_89
+533,"Video editing budget is $1,800 including 2 rough-cut revision rounds. Please confirm availability.",0,video,true,video_con_89
+534,"Video editing budget is $1,800 including 2 rough-cut revision rounds. Let me know next steps.",0,video,true,video_con_89
+535,"Video deliverables include YouTube 4K master and LinkedIn 1:1 cutdown.",0,video,true,video_con_90
+536,"Video deliverables include YouTube 4K master and LinkedIn 1:1 cutdown. Thanks!",0,video,true,video_con_90
+537,"Video deliverables include YouTube 4K master and LinkedIn 1:1 cutdown. Please let us know.",0,video,true,video_con_90
+538,"Video deliverables include YouTube 4K master and LinkedIn 1:1 cutdown. We are ready to start.",0,video,true,video_con_90
+539,"Video deliverables include YouTube 4K master and LinkedIn 1:1 cutdown. Please confirm availability.",0,video,true,video_con_90
+540,"Video deliverables include YouTube 4K master and LinkedIn 1:1 cutdown. Let me know next steps.",0,video,true,video_con_90
+541,"Export 3 TikTok 9:16 video clips of 45 seconds with SRT captions by June 8, 2026.",0,video,true,video_con_91
+542,"Export 3 TikTok 9:16 video clips of 45 seconds with SRT captions by June 8, 2026. Thanks!",0,video,true,video_con_91
+543,"Export 3 TikTok 9:16 video clips of 45 seconds with SRT captions by June 8, 2026. Please let us know.",0,video,true,video_con_91
+544,"Export 3 TikTok 9:16 video clips of 45 seconds with SRT captions by June 8, 2026. We are ready to start.",0,video,true,video_con_91
+545,"Export 3 TikTok 9:16 video clips of 45 seconds with SRT captions by June 8, 2026. Please confirm availability.",0,video,true,video_con_91
+546,"Export 3 TikTok 9:16 video clips of 45 seconds with SRT captions by June 8, 2026. Let me know next steps.",0,video,true,video_con_91
+547,"Budget for motion graphics video package is $1,250 with 1 rough cut.",0,video,true,video_con_92
+548,"Budget for motion graphics video package is $1,250 with 1 rough cut. Thanks!",0,video,true,video_con_92
+549,"Budget for motion graphics video package is $1,250 with 1 rough cut. Please let us know.",0,video,true,video_con_92
+550,"Budget for motion graphics video package is $1,250 with 1 rough cut. We are ready to start.",0,video,true,video_con_92
+551,"Budget for motion graphics video package is $1,250 with 1 rough cut. Please confirm availability.",0,video,true,video_con_92
+552,"Budget for motion graphics video package is $1,250 with 1 rough cut. Let me know next steps.",0,video,true,video_con_92
+553,"Client supplies product screen video recordings and licensed MP3 audio track.",0,video,true,video_con_93
+554,"Client supplies product screen video recordings and licensed MP3 audio track. Thanks!",0,video,true,video_con_93
+555,"Client supplies product screen video recordings and licensed MP3 audio track. Please let us know.",0,video,true,video_con_93
+556,"Client supplies product screen video recordings and licensed MP3 audio track. We are ready to start.",0,video,true,video_con_93
+557,"Client supplies product screen video recordings and licensed MP3 audio track. Please confirm availability.",0,video,true,video_con_93
+558,"Client supplies product screen video recordings and licensed MP3 audio track. Let me know next steps.",0,video,true,video_con_93
+559,"Deliver H.264 MP4 video master in 1920x1080 resolution by July 3, 2026.",0,video,true,video_con_94
+560,"Deliver H.264 MP4 video master in 1920x1080 resolution by July 3, 2026. Thanks!",0,video,true,video_con_94
+561,"Deliver H.264 MP4 video master in 1920x1080 resolution by July 3, 2026. Please let us know.",0,video,true,video_con_94
+562,"Deliver H.264 MP4 video master in 1920x1080 resolution by July 3, 2026. We are ready to start.",0,video,true,video_con_94
+563,"Deliver H.264 MP4 video master in 1920x1080 resolution by July 3, 2026. Please confirm availability.",0,video,true,video_con_94
+564,"Deliver H.264 MP4 video master in 1920x1080 resolution by July 3, 2026. Let me know next steps.",0,video,true,video_con_94
+565,"Edit 2 product demo videos (60 seconds each) for $950.",0,video,true,video_con_95
+566,"Edit 2 product demo videos (60 seconds each) for $950. Thanks!",0,video,true,video_con_95
+567,"Edit 2 product demo videos (60 seconds each) for $950. Please let us know.",0,video,true,video_con_95
+568,"Edit 2 product demo videos (60 seconds each) for $950. We are ready to start.",0,video,true,video_con_95
+569,"Edit 2 product demo videos (60 seconds each) for $950. Please confirm availability.",0,video,true,video_con_95
+570,"Edit 2 product demo videos (60 seconds each) for $950. Let me know next steps.",0,video,true,video_con_95
+571,"Include English video subtitles and YouTube thumbnail exports by May 29, 2026.",0,video,true,video_con_96
+572,"Include English video subtitles and YouTube thumbnail exports by May 29, 2026. Thanks!",0,video,true,video_con_96
+573,"Include English video subtitles and YouTube thumbnail exports by May 29, 2026. Please let us know.",0,video,true,video_con_96
+574,"Include English video subtitles and YouTube thumbnail exports by May 29, 2026. We are ready to start.",0,video,true,video_con_96
+575,"Include English video subtitles and YouTube thumbnail exports by May 29, 2026. Please confirm availability.",0,video,true,video_con_96
+576,"Include English video subtitles and YouTube thumbnail exports by May 29, 2026. Let me know next steps.",0,video,true,video_con_96
+577,"We need a flexible, seamless workflow solution as soon as possible.",1,general,true,general_amb_97
+578,"We need a flexible, seamless workflow solution as soon as possible. Thanks!",1,general,true,general_amb_97
+579,"We need a flexible, seamless workflow solution as soon as possible. Please let us know.",1,general,true,general_amb_97
+580,"We need a flexible, seamless workflow solution as soon as possible. We are ready to start.",1,general,true,general_amb_97
+581,"We need a flexible, seamless workflow solution as soon as possible. Please confirm availability.",1,general,true,general_amb_97
+582,"We need a flexible, seamless workflow solution as soon as possible. Let me know next steps.",1,general,true,general_amb_97
+583,"Prepare a good, clean consulting report that is easy to use.",1,general,true,general_amb_98
+584,"Prepare a good, clean consulting report that is easy to use. Thanks!",1,general,true,general_amb_98
+585,"Prepare a good, clean consulting report that is easy to use. Please let us know.",1,general,true,general_amb_98
+586,"Prepare a good, clean consulting report that is easy to use. We are ready to start.",1,general,true,general_amb_98
+587,"Prepare a good, clean consulting report that is easy to use. Please confirm availability.",1,general,true,general_amb_98
+588,"Prepare a good, clean consulting report that is easy to use. Let me know next steps.",1,general,true,general_amb_98
+589,"Looking for an affordable, professional project setup delivered fast.",1,general,true,general_amb_99
+590,"Looking for an affordable, professional project setup delivered fast. Thanks!",1,general,true,general_amb_99
+591,"Looking for an affordable, professional project setup delivered fast. Please let us know.",1,general,true,general_amb_99
+592,"Looking for an affordable, professional project setup delivered fast. We are ready to start.",1,general,true,general_amb_99
+593,"Looking for an affordable, professional project setup delivered fast. Please confirm availability.",1,general,true,general_amb_99
+594,"Looking for an affordable, professional project setup delivered fast. Let me know next steps.",1,general,true,general_amb_99
+595,"Need something simple and user-friendly for our internal team.",1,general,true,general_amb_100
+596,"Need something simple and user-friendly for our internal team. Thanks!",1,general,true,general_amb_100
+597,"Need something simple and user-friendly for our internal team. Please let us know.",1,general,true,general_amb_100
+598,"Need something simple and user-friendly for our internal team. We are ready to start.",1,general,true,general_amb_100
+599,"Need something simple and user-friendly for our internal team. Please confirm availability.",1,general,true,general_amb_100
+600,"Need something simple and user-friendly for our internal team. Let me know next steps.",1,general,true,general_amb_100
+601,"Help us build a scalable, high quality process soon.",1,general,true,general_amb_101
+602,"Help us build a scalable, high quality process soon. Thanks!",1,general,true,general_amb_101
+603,"Help us build a scalable, high quality process soon. Please let us know.",1,general,true,general_amb_101
+604,"Help us build a scalable, high quality process soon. We are ready to start.",1,general,true,general_amb_101
+605,"Help us build a scalable, high quality process soon. Please confirm availability.",1,general,true,general_amb_101
+606,"Help us build a scalable, high quality process soon. Let me know next steps.",1,general,true,general_amb_101
+607,"Create a basic documentation package etc. at a cheap rate.",1,general,true,general_amb_102
+608,"Create a basic documentation package etc. at a cheap rate. Thanks!",1,general,true,general_amb_102
+609,"Create a basic documentation package etc. at a cheap rate. Please let us know.",1,general,true,general_amb_102
+610,"Create a basic documentation package etc. at a cheap rate. We are ready to start.",1,general,true,general_amb_102
+611,"Create a basic documentation package etc. at a cheap rate. Please confirm availability.",1,general,true,general_amb_102
+612,"Create a basic documentation package etc. at a cheap rate. Let me know next steps.",1,general,true,general_amb_102
+613,"Want an innovative operations playbook delivered ASAP.",1,general,true,general_amb_103
+614,"Want an innovative operations playbook delivered ASAP. Thanks!",1,general,true,general_amb_103
+615,"Want an innovative operations playbook delivered ASAP. Please let us know.",1,general,true,general_amb_103
+616,"Want an innovative operations playbook delivered ASAP. We are ready to start.",1,general,true,general_amb_103
+617,"Want an innovative operations playbook delivered ASAP. Please confirm availability.",1,general,true,general_amb_103
+618,"Want an innovative operations playbook delivered ASAP. Let me know next steps.",1,general,true,general_amb_103
+619,"Build a sleek internal checklist system that is easy to manage.",1,general,true,general_amb_104
+620,"Build a sleek internal checklist system that is easy to manage. Thanks!",1,general,true,general_amb_104
+621,"Build a sleek internal checklist system that is easy to manage. Please let us know.",1,general,true,general_amb_104
+622,"Build a sleek internal checklist system that is easy to manage. We are ready to start.",1,general,true,general_amb_104
+623,"Build a sleek internal checklist system that is easy to manage. Please confirm availability.",1,general,true,general_amb_104
+624,"Build a sleek internal checklist system that is easy to manage. Let me know next steps.",1,general,true,general_amb_104
+625,"Looking for a quick, attractive proposal deck and more.",1,general,true,general_amb_105
+626,"Looking for a quick, attractive proposal deck and more. Thanks!",1,general,true,general_amb_105
+627,"Looking for a quick, attractive proposal deck and more. Please let us know.",1,general,true,general_amb_105
+628,"Looking for a quick, attractive proposal deck and more. We are ready to start.",1,general,true,general_amb_105
+629,"Looking for a quick, attractive proposal deck and more. Please confirm availability.",1,general,true,general_amb_105
+630,"Looking for a quick, attractive proposal deck and more. Let me know next steps.",1,general,true,general_amb_105
+631,"Need a secure, modern handoff workflow within an affordable budget.",1,general,true,general_amb_106
+632,"Need a secure, modern handoff workflow within an affordable budget. Thanks!",1,general,true,general_amb_106
+633,"Need a secure, modern handoff workflow within an affordable budget. Please let us know.",1,general,true,general_amb_106
+634,"Need a secure, modern handoff workflow within an affordable budget. We are ready to start.",1,general,true,general_amb_106
+635,"Need a secure, modern handoff workflow within an affordable budget. Please confirm availability.",1,general,true,general_amb_106
+636,"Need a secure, modern handoff workflow within an affordable budget. Let me know next steps.",1,general,true,general_amb_106
+637,"Provide a clean knowledge base structure ready quickly.",1,general,true,general_amb_107
+638,"Provide a clean knowledge base structure ready quickly. Thanks!",1,general,true,general_amb_107
+639,"Provide a clean knowledge base structure ready quickly. Please let us know.",1,general,true,general_amb_107
+640,"Provide a clean knowledge base structure ready quickly. We are ready to start.",1,general,true,general_amb_107
+641,"Provide a clean knowledge base structure ready quickly. Please confirm availability.",1,general,true,general_amb_107
+642,"Provide a clean knowledge base structure ready quickly. Let me know next steps.",1,general,true,general_amb_107
+643,"Help organize our team SOPs so everything is simple and nice.",1,general,true,general_amb_108
+644,"Help organize our team SOPs so everything is simple and nice. Thanks!",1,general,true,general_amb_108
+645,"Help organize our team SOPs so everything is simple and nice. Please let us know.",1,general,true,general_amb_108
+646,"Help organize our team SOPs so everything is simple and nice. We are ready to start.",1,general,true,general_amb_108
+647,"Help organize our team SOPs so everything is simple and nice. Please confirm availability.",1,general,true,general_amb_108
+648,"Help organize our team SOPs so everything is simple and nice. Let me know next steps.",1,general,true,general_amb_108
+649,"Deliver a technical audit PDF report and 2-hour consulting walkthrough by July 1, 2026.",0,general,true,general_con_109
+650,"Deliver a technical audit PDF report and 2-hour consulting walkthrough by July 1, 2026. Thanks!",0,general,true,general_con_109
+651,"Deliver a technical audit PDF report and 2-hour consulting walkthrough by July 1, 2026. Please let us know.",0,general,true,general_con_109
+652,"Deliver a technical audit PDF report and 2-hour consulting walkthrough by July 1, 2026. We are ready to start.",0,general,true,general_con_109
+653,"Deliver a technical audit PDF report and 2-hour consulting walkthrough by July 1, 2026. Please confirm availability.",0,general,true,general_con_109
+654,"Deliver a technical audit PDF report and 2-hour consulting walkthrough by July 1, 2026. Let me know next steps.",0,general,true,general_con_109
+655,"Budget is $2,000 for 20 hours of CRM migration consulting.",0,general,true,general_con_110
+656,"Budget is $2,000 for 20 hours of CRM migration consulting. Thanks!",0,general,true,general_con_110
+657,"Budget is $2,000 for 20 hours of CRM migration consulting. Please let us know.",0,general,true,general_con_110
+658,"Budget is $2,000 for 20 hours of CRM migration consulting. We are ready to start.",0,general,true,general_con_110
+659,"Budget is $2,000 for 20 hours of CRM migration consulting. Please confirm availability.",0,general,true,general_con_110
+660,"Budget is $2,000 for 20 hours of CRM migration consulting. Let me know next steps.",0,general,true,general_con_110
+661,"Client will supply admin credentials and CSV exports for the audit before May 1, 2026.",0,general,true,general_con_111
+662,"Client will supply admin credentials and CSV exports for the audit before May 1, 2026. Thanks!",0,general,true,general_con_111
+663,"Client will supply admin credentials and CSV exports for the audit before May 1, 2026. Please let us know.",0,general,true,general_con_111
+664,"Client will supply admin credentials and CSV exports for the audit before May 1, 2026. We are ready to start.",0,general,true,general_con_111
+665,"Client will supply admin credentials and CSV exports for the audit before May 1, 2026. Please confirm availability.",0,general,true,general_con_111
+666,"Client will supply admin credentials and CSV exports for the audit before May 1, 2026. Let me know next steps.",0,general,true,general_con_111
+667,"Consulting scope excludes ongoing monthly support after final report sign-off.",0,general,true,general_con_112
+668,"Consulting scope excludes ongoing monthly support after final report sign-off. Thanks!",0,general,true,general_con_112
+669,"Consulting scope excludes ongoing monthly support after final report sign-off. Please let us know.",0,general,true,general_con_112
+670,"Consulting scope excludes ongoing monthly support after final report sign-off. We are ready to start.",0,general,true,general_con_112
+671,"Consulting scope excludes ongoing monthly support after final report sign-off. Please confirm availability.",0,general,true,general_con_112
+672,"Consulting scope excludes ongoing monthly support after final report sign-off. Let me know next steps.",0,general,true,general_con_112
+673,"Project acceptance requires passing the 12-item automated QA checklist.",0,general,true,general_con_113
+674,"Project acceptance requires passing the 12-item automated QA checklist. Thanks!",0,general,true,general_con_113
+675,"Project acceptance requires passing the 12-item automated QA checklist. Please let us know.",0,general,true,general_con_113
+676,"Project acceptance requires passing the 12-item automated QA checklist. We are ready to start.",0,general,true,general_con_113
+677,"Project acceptance requires passing the 12-item automated QA checklist. Please confirm availability.",0,general,true,general_con_113
+678,"Project acceptance requires passing the 12-item automated QA checklist. Let me know next steps.",0,general,true,general_con_113
+679,"Deliverables include operations runbook, SOP documentation, and 2 revision cycles.",0,general,true,general_con_114
+680,"Deliverables include operations runbook, SOP documentation, and 2 revision cycles. Thanks!",0,general,true,general_con_114
+681,"Deliverables include operations runbook, SOP documentation, and 2 revision cycles. Please let us know.",0,general,true,general_con_114
+682,"Deliverables include operations runbook, SOP documentation, and 2 revision cycles. We are ready to start.",0,general,true,general_con_114
+683,"Deliverables include operations runbook, SOP documentation, and 2 revision cycles. Please confirm availability.",0,general,true,general_con_114
+684,"Deliverables include operations runbook, SOP documentation, and 2 revision cycles. Let me know next steps.",0,general,true,general_con_114
+685,"Complete Salesforce CSV data migration and field mapping for 5,000 contacts by June 12, 2026.",0,general,true,general_con_115
+686,"Complete Salesforce CSV data migration and field mapping for 5,000 contacts by June 12, 2026. Thanks!",0,general,true,general_con_115
+687,"Complete Salesforce CSV data migration and field mapping for 5,000 contacts by June 12, 2026. Please let us know.",0,general,true,general_con_115
+688,"Complete Salesforce CSV data migration and field mapping for 5,000 contacts by June 12, 2026. We are ready to start.",0,general,true,general_con_115
+689,"Complete Salesforce CSV data migration and field mapping for 5,000 contacts by June 12, 2026. Please confirm availability.",0,general,true,general_con_115
+690,"Complete Salesforce CSV data migration and field mapping for 5,000 contacts by June 12, 2026. Let me know next steps.",0,general,true,general_con_115
+691,"Fixed budget is $1,600 for 10 SOP markdown documents and 1 consulting call.",0,general,true,general_con_116
+692,"Fixed budget is $1,600 for 10 SOP markdown documents and 1 consulting call. Thanks!",0,general,true,general_con_116
+693,"Fixed budget is $1,600 for 10 SOP markdown documents and 1 consulting call. Please let us know.",0,general,true,general_con_116
+694,"Fixed budget is $1,600 for 10 SOP markdown documents and 1 consulting call. We are ready to start.",0,general,true,general_con_116
+695,"Fixed budget is $1,600 for 10 SOP markdown documents and 1 consulting call. Please confirm availability.",0,general,true,general_con_116
+696,"Fixed budget is $1,600 for 10 SOP markdown documents and 1 consulting call. Let me know next steps.",0,general,true,general_con_116
+697,"Client provides Notion workspace access for workflow audit by April 28, 2026.",0,general,true,general_con_117
+698,"Client provides Notion workspace access for workflow audit by April 28, 2026. Thanks!",0,general,true,general_con_117
+699,"Client provides Notion workspace access for workflow audit by April 28, 2026. Please let us know.",0,general,true,general_con_117
+700,"Client provides Notion workspace access for workflow audit by April 28, 2026. We are ready to start.",0,general,true,general_con_117
+701,"Client provides Notion workspace access for workflow audit by April 28, 2026. Please confirm availability.",0,general,true,general_con_117
+702,"Client provides Notion workspace access for workflow audit by April 28, 2026. Let me know next steps.",0,general,true,general_con_117
+703,"Deliver weekly Friday status report PDF and workflow diagram by May 22, 2026.",0,general,true,general_con_118
+704,"Deliver weekly Friday status report PDF and workflow diagram by May 22, 2026. Thanks!",0,general,true,general_con_118
+705,"Deliver weekly Friday status report PDF and workflow diagram by May 22, 2026. Please let us know.",0,general,true,general_con_118
+706,"Deliver weekly Friday status report PDF and workflow diagram by May 22, 2026. We are ready to start.",0,general,true,general_con_118
+707,"Deliver weekly Friday status report PDF and workflow diagram by May 22, 2026. Please confirm availability.",0,general,true,general_con_118
+708,"Deliver weekly Friday status report PDF and workflow diagram by May 22, 2026. Let me know next steps.",0,general,true,general_con_118
+709,"Includes 15 hours of QA audit testing and documentation for $1,350.",0,general,true,general_con_119
+710,"Includes 15 hours of QA audit testing and documentation for $1,350. Thanks!",0,general,true,general_con_119
+711,"Includes 15 hours of QA audit testing and documentation for $1,350. Please let us know.",0,general,true,general_con_119
+712,"Includes 15 hours of QA audit testing and documentation for $1,350. We are ready to start.",0,general,true,general_con_119
+713,"Includes 15 hours of QA audit testing and documentation for $1,350. Please confirm availability.",0,general,true,general_con_119
+714,"Includes 15 hours of QA audit testing and documentation for $1,350. Let me know next steps.",0,general,true,general_con_119
+715,"Internal team training workshop slides (20 slides) due August 4, 2026.",0,general,true,general_con_120
+716,"Internal team training workshop slides (20 slides) due August 4, 2026. Thanks!",0,general,true,general_con_120
+717,"Internal team training workshop slides (20 slides) due August 4, 2026. Please let us know.",0,general,true,general_con_120
+718,"Internal team training workshop slides (20 slides) due August 4, 2026. We are ready to start.",0,general,true,general_con_120
+719,"Internal team training workshop slides (20 slides) due August 4, 2026. Please confirm availability.",0,general,true,general_con_120
+720,"Internal team training workshop slides (20 slides) due August 4, 2026. Let me know next steps.",0,general,true,general_con_120

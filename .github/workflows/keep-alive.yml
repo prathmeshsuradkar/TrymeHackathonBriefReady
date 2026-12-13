@@ -1,0 +1,20 @@
+name: Supabase Free-Tier Keep-Alive
+
+on:
+  schedule:
+    # Ping once every day at 08:00 UTC so Supabase Free does not pause after 7 days of inactivity
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake deployed BriefReady health endpoint
+        run: |
+          if [ -z "${{ secrets.BRIEFLENS_APP_URL }}" ]; then
+            echo "BRIEFLENS_APP_URL secret not set yet — skipping remote ping."
+            exit 0
+          fi
+          curl -fsS "${{ secrets.BRIEFLENS_APP_URL }}/api/health" | grep '"status":"ok"'
+

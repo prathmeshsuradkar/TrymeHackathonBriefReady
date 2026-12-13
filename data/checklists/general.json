@@ -1,0 +1,134 @@
+{
+  "project_type": "general",
+  "display_name": "General Project",
+  "decisions": [
+    {
+      "id": "gen_deliverables",
+      "label": "Concrete list of deliverables",
+      "category": "deliverable",
+      "weight": 1.9,
+      "keywords": [
+        "deliverable",
+        "deliverables",
+        "output",
+        "build",
+        "create",
+        "design",
+        "develop",
+        "document",
+        "report"
+      ],
+      "question": "What exact final deliverables must be handed over for the project to be complete?",
+      "one_tap_options": [
+        "Working software + source code",
+        "Design files + documentation",
+        "Consulting report + walkthrough"
+      ]
+    },
+    {
+      "id": "gen_scope_boundaries",
+      "label": "In-scope vs. out-of-scope boundaries",
+      "category": "constraint",
+      "weight": 1.6,
+      "keywords": [
+        "exclude",
+        "out of scope",
+        "only",
+        "phase",
+        "mvp",
+        "must have",
+        "nice to have"
+      ],
+      "question": "Are there any items explicitly out of scope for this first phase?",
+      "one_tap_options": [
+        "Strict MVP only",
+        "Include documentation & handoff",
+        "Exclude ongoing maintenance"
+      ]
+    },
+    {
+      "id": "gen_responsibilities",
+      "label": "Client vs. developer responsibilities",
+      "category": "responsibility",
+      "weight": 1.5,
+      "keywords": [
+        "provide",
+        "supply",
+        "access",
+        "credentials",
+        "client will",
+        "we will",
+        "approve"
+      ],
+      "question": "What assets, access credentials, or approvals must the client provide before work starts?",
+      "one_tap_options": [
+        "Client supplies assets & access",
+        "Developer handles setup end-to-end",
+        "Shared weekly check-ins"
+      ]
+    },
+    {
+      "id": "gen_timeline",
+      "label": "Target delivery date and milestones",
+      "category": "date",
+      "weight": 1.9,
+      "keywords": [
+        "deadline",
+        "by ",
+        "week",
+        "month",
+        "date",
+        "launch",
+        "finish",
+        "complete"
+      ],
+      "question": "What is the target completion date and are there interim review dates?",
+      "one_tap_options": [
+        "Within 2 weeks",
+        "Within 4 weeks",
+        "Within 8 weeks"
+      ]
+    },
+    {
+      "id": "gen_budget",
+      "label": "Budget range and payment terms",
+      "category": "constraint",
+      "weight": 1.9,
+      "keywords": [
+        "budget",
+        "$",
+        "usd",
+        "cost",
+        "price",
+        "payment",
+        "rate"
+      ],
+      "question": "What is the approved budget range for this engagement?",
+      "one_tap_options": [
+        "Under $1,500",
+        "$1,500 – $5,000",
+        "$5,000+"
+      ]
+    },
+    {
+      "id": "gen_acceptance",
+      "label": "Acceptance criteria and revision policy",
+      "category": "decision",
+      "weight": 1.4,
+      "keywords": [
+        "acceptance",
+        "sign-off",
+        "approve",
+        "revision",
+        "revisions",
+        "test"
+      ],
+      "question": "How will final deliverables be tested and signed off?",
+      "one_tap_options": [
+        "2 revision rounds + final sign-off",
+        "Demo walkthrough approval",
+        "Automated test checklist"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+import { z } from "zod";
+
+export const ItemStatusSchema = z.enum(["Confirmed", "Unclear", "Missing"]);
+export type ItemStatus = z.infer<typeof ItemStatusSchema>;
+
+export const ItemCategorySchema = z.enum([
+  "deliverable",
+  "feature",
+  "constraint",
+  "date",
+  "responsibility",
+  "decision",
+  "ambiguity",
+  "scope_change",
+]);
+export type ItemCategory = z.infer<typeof ItemCategorySchema>;
+
+export const ItemSourceSchema = z.enum(["QUOTE", "KB", "CLIENT", "USER"]);
+export type ItemSource = z.infer<typeof ItemSourceSchema>;
+
+export const ItemOriginSchema = z.enum([
+  "llm_primary",
+  "llm_failover",
+  "rules",
+  "human",
+]);
+export type ItemOrigin = z.infer<typeof ItemOriginSchema>;
+
+export const ProjectTypeSchema = z.enum([
+  "website",
+  "mobile_app",
+  "logo",
+  "video",
+  "general",
+]);
+export type ProjectType = z.infer<typeof ProjectTypeSchema>;
+
+export const BriefStatusSchema = z.enum([
+  "draft",
+  "in_review",
+  "awaiting_client",
+  "client_approved",
+  "approved_locked",
+  "archived",
+]);
+export type BriefStatus = z.infer<typeof BriefStatusSchema>;
+
+export const RiskLevelSchema = z.enum(["low", "medium", "high"]);
+export type RiskLevel = z.infer<typeof RiskLevelSchema>;
+
+export const ItemSchema = z.object({
+  id: z.string().uuid().optional(),
+  brief_id: z.string().uuid().optional(),
+  status: ItemStatusSchema,
+  category: ItemCategorySchema,
+  label: z.string().min(1).max(500),
+  quote: z.string().max(2000).default(""),
+  start: z.number().int().min(0).nullable(),
+  end: z.number().int().min(0).nullable(),
+  source: ItemSourceSchema,
+  origin: ItemOriginSchema,
+  hint: z.string().max(1000).default(""),
+  section_key: z.string().max(64).nullable().optional(),
+  is_edited: z.boolean().optional().default(false),
+  version: z.number().int().min(1).default(1),
+  created_at: z.string().optional(),
+});
+export type BriefItem = z.infer<typeof ItemSchema>;
+
+export const PossibleReadingSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  description: z.string().min(1),
+  disclaimer: z.literal("Possible reading, not a fact"),
+});
+export type PossibleReading = z.infer<typeof PossibleReadingSchema>;
+
+export const QuestionSchema = z.object({
+  id: z.string().uuid().optional(),
+  brief_id: z.string().uuid().optional(),
+  item_id: z.string().uuid().nullable().optional(),
+  question_text: z.string().min(1).max(1000),
+  vague_term: z.string().max(100).nullable().optional(),
+  priority_rank: z.number().int().min(1).default(1),
+  decision_weight: z.number().min(0).max(5).default(1.0),
+  possible_readings: z.array(PossibleReadingSchema).default([]),
+  one_tap_options: z.array(z.string()).default([]),
+  status: z.enum(["open", "answered", "contradiction", "dismissed"]).default("open"),
+  created_at: z.string().optional(),
+});
+export type ClarificationQuestion = z.infer<typeof QuestionSchema>;
+
+export const BriefLineSchema = z.object({
+  id: z.string(),
+  text: z.string(),
+  item_id: z.string().nullable().optional(),
+  source: ItemSourceSchema.or(z.literal("UNRESOLVED")),
+  origin: ItemOriginSchema.or(z.literal("template")).optional(),
+  quote: z.string().optional(),
+  timestamp: z.string().optional(),
+  edited_by_you: z.boolean().default(false),
+});
+export type BriefLine = z.infer<typeof BriefLineSchema>;
+
+export const BriefSectionsSchema = z.object({
+  overview: z.array(BriefLineSchema),
+  objectives: z.array(BriefLineSchema),
+  deliverables: z.array(BriefLineSchema),
+  features: z.array(BriefLineSchema),
+  constraints: z.array(BriefLineSchema),
+  responsibilities: z.array(BriefLineSchema),
+  timeline: z.array(BriefLineSchema),
+  milestones: z.array(BriefLineSchema),
+  unresolved_decisions: z.array(BriefLineSchema),
+});
+export type BriefSections = z.infer<typeof BriefSectionsSchema>;
+
+export const ReviewRequestSchema = z.object({
+  title: z.string().trim().min(2).max(160).optional(),
+  text: z
+    .string()
+    .trim()
+    .min(10, "Please enter at least 10 characters describing the project request.")
+    .max(25000, "Request exceeds the 25,000 character safety limit."),
+  project_type: z.enum(["auto", "website", "mobile_app", "logo", "video", "general"]).optional().default("auto"),
+  persist: z.boolean().optional().default(true),
+});
+
+export const ReviewResultSchema = z.object({
+  brief_id: z.string().uuid().optional(),
+  title: z.string(),
+  original_text: z.string(),
+  project_type: ProjectTypeSchema,
+  risk_score: z.number().int().min(0).max(100),
+  risk_level: RiskLevelSchema,
+  settled_count: z.number().int().min(0),
+  total_decisions: z.number().int().min(0),
+  items: z.array(ItemSchema),
+  questions: z.array(QuestionSchema),
+  brief_sections: BriefSectionsSchema,
+  brief_text: z.string(),
+  provider_used: ItemOriginSchema,
+  redactions_count: z.number().int().min(0),
+  skeptic_rejected_count: z.number().int().min(0).default(0),
+  skeptic_downgraded_count: z.number().int().min(0).default(0),
+  version: z.number().int().min(1).default(1),
+});
+export type ReviewResult = z.infer<typeof ReviewResultSchema>;
+
+export const RealtimeEventSchema = z.object({
+  brief_id: z.string().uuid(),
+  event_type: z.enum([
+    "brief.updated",
+    "item.updated",
+    "reply.created",
+    "brief.approved",
+    "milestone.updated",
+    "share.revoked",
+    "scope_shield.checked",
+  ]),
+  version: z.number().int().min(1),
+});
+export type RealtimeEvent = z.infer<typeof RealtimeEventSchema>;
+
+export const ApiErrorSchema = z.object({
+  error_code: z.string(),
+  message: z.string(),
+  details: z.unknown().optional(),
+});
+export type ApiError = z.infer<typeof ApiErrorSchema>;
+
+export const ItemPatchSchema = z.object({
+  label: z.string().trim().min(1).max(500).optional(),
+  status: ItemStatusSchema.optional(),
+  hint: z.string().max(1000).optional(),
+  section_key: z.string().max(64).nullable().optional(),
+  expected_version: z.number().int().min(1),
+});
+
+export const ShareCreateSchema = z.object({
+  brief_id: z.string().uuid(),
+  label: z.string().trim().min(1).max(100).optional().default("Client Review Link"),
+  expires_in_days: z.number().int().min(1).max(90).default(14),
+});
+
+export const ClientReplySchema = z.object({
+  code: z.string().min(10).max(200),
+  question_id: z.string().uuid(),
+  answer_text: z.string().trim().min(1).max(2000),
+  selected_reading_id: z.string().max(100).optional(),
+  client_label: z.string().trim().max(80).optional(),
+  expected_version: z.number().int().min(1),
+});
+
+export const ApprovalSchema = z.object({
+  actor: z.enum(["client", "developer"]),
+  code: z.string().min(10).max(200).optional(),
+  expected_version: z.number().int().min(1),
+});
+
+export const MilestoneCreateSchema = z.object({
+  brief_id: z.string().uuid(),
+  title: z.string().trim().min(2).max(160),
+  description: z.string().trim().max(2000).optional().default(""),
+  due_date: z.string().nullable().optional(),
+  linked_item_ids: z.array(z.string().uuid()).default([]),
+  expected_version: z.number().int().min(1),
+});
+
+export const MilestonePatchSchema = z.object({
+  title: z.string().trim().min(2).max(160).optional(),
+  description: z.string().trim().max(2000).optional(),
+  due_date: z.string().nullable().optional(),
+  status: z.enum(["todo", "in_progress", "awaiting_approval", "completed"]).optional(),
+  progress: z.number().int().min(0).max(100).optional(),
+  developer_update: z.string().max(1000).optional(),
+  expected_version: z.number().int().min(1),
+});
+
+export const ScopeShieldSchema = z.object({
+  brief_id: z.string().uuid(),
+  new_request_text: z.string().trim().min(10).max(15000),
+  confirm_save: z.boolean().optional().default(false),
+  change_request_note: z.string().trim().max(5000).optional(),
+});
+
+export const ScopeShieldStatusSchema = z.enum([
+  "draft",
+  "proposed",
+  "accepted",
+  "rejected",
+]);
+export type ScopeShieldStatus = z.infer<typeof ScopeShieldStatusSchema>;
+
+export const ScopeShieldPatchSchema = z.object({
+  status: z.enum(["proposed", "accepted", "rejected"]),
+  change_request_note: z.string().trim().min(5).max(5000).optional(),
+});
+
+export const ProfileUpdateSchema = z.object({
+  full_name: z.string().trim().min(1).max(80),
+  company_name: z.string().trim().max(120).optional().default(""),
+});
+

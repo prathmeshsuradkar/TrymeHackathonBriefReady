@@ -1,0 +1,79 @@
+{
+  "project_type": "website",
+  "display_name": "Website",
+  "decisions": [
+    {
+      "id": "web_pages",
+      "label": "Exact page list and count",
+      "category": "deliverable",
+      "weight": 1.8,
+      "keywords": ["page", "pages", "home", "about", "contact", "pricing", "blog", "landing page", "faq", "services"],
+      "question": "Which exact pages need to be built (e.g., Home, About, Services, Contact, Blog)?",
+      "one_tap_options": ["1-page landing site", "3–5 core pages", "6–10 pages + blog"]
+    },
+    {
+      "id": "web_cms",
+      "label": "Content management / editing workflow",
+      "category": "feature",
+      "weight": 1.5,
+      "keywords": ["cms", "wordpress", "webflow", "sanity", "strapi", "shopify", "edit content", "admin panel", "blog"],
+      "question": "Do you need a CMS/admin panel to edit text and images yourself after launch?",
+      "one_tap_options": ["Yes, full CMS needed", "Static site (developer updates)", "Blog/news CMS only"]
+    },
+    {
+      "id": "web_copy_assets",
+      "label": "Copywriting and visual assets responsibility",
+      "category": "responsibility",
+      "weight": 1.7,
+      "keywords": ["copy", "text", "content", "photos", "images", "logo", "brand", "provide content", "we will send"],
+      "question": "Who will provide the final website copy, logo, and photography/illustrations?",
+      "one_tap_options": ["Client provides all copy & images", "Developer writes copy / sources stock", "Shared responsibility"]
+    },
+    {
+      "id": "web_hosting_domain",
+      "label": "Domain and hosting ownership",
+      "category": "constraint",
+      "weight": 1.4,
+      "keywords": ["domain", "hosting", "vercel", "netlify", "aws", "dns", "server", "ssl"],
+      "question": "Do you already own the domain and hosting account, or should setup be included?",
+      "one_tap_options": ["Client owns domain & hosting", "Need domain + hosting setup", "Deploy on Vercel/managed host"]
+    },
+    {
+      "id": "web_integrations",
+      "label": "Forms, analytics, payments, or third-party integrations",
+      "category": "feature",
+      "weight": 1.6,
+      "keywords": ["form", "contact form", "enquiry", "inquiry", "stripe", "payment", "checkout", "crm", "hubspot", "mailchimp", "analytics", "booking", "calendar", "catalogue", "catalog"],
+      "question": "Which integrations are required (contact forms, newsletter, booking, payments, analytics)?",
+      "one_tap_options": ["Contact form + Google Analytics", "Online payments / checkout", "No third-party integrations"]
+    },
+    {
+      "id": "web_timeline",
+      "label": "Target launch date and milestone dates",
+      "category": "date",
+      "weight": 1.9,
+      "keywords": ["deadline", "launch", "by ", "week", "weeks", "month", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "q1", "q2", "q3", "q4"],
+      "question": "What is the target launch date for the website?",
+      "one_tap_options": ["Within 2 weeks", "Within 4 weeks", "Within 6–8 weeks"]
+    },
+    {
+      "id": "web_budget",
+      "label": "Approved budget range",
+      "category": "constraint",
+      "weight": 1.9,
+      "keywords": ["budget", "$", "usd", "eur", "inr", "gbp", "cost", "price", "quote"],
+      "question": "What is the target budget range for this website?",
+      "one_tap_options": ["$500 – $1,500", "$1,500 – $4,000", "$4,000+"]
+    },
+    {
+      "id": "web_revisions",
+      "label": "Revision rounds and post-launch support",
+      "category": "responsibility",
+      "weight": 1.2,
+      "keywords": ["revision", "revisions", "feedback", "maintenance", "support", "warranty"],
+      "question": "How many design revision rounds and what post-launch support period are expected?",
+      "one_tap_options": ["2 revision rounds + 14-day bug fix", "3 revision rounds", "Ongoing monthly retainer"]
+    }
+  ]
+}
+

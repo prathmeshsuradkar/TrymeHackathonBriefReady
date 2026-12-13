@@ -1,0 +1,213 @@
+[
+  {
+    "term": "modern",
+    "category": "visual_style",
+    "weight": 1.4,
+    "hint": "Define visual references, typography, spacing, and whether animations are expected.",
+    "question": "What visual direction do you have in mind when you say \"modern\"?"
+  },
+  {
+    "term": "simple",
+    "category": "complexity",
+    "weight": 1.5,
+    "hint": "Clarify whether 'simple' refers to visual minimalism, fewer pages, or minimal functionality.",
+    "question": "By \"simple\", do you mean a minimal design, fewer pages, or basic functionality without custom integrations?"
+  },
+  {
+    "term": "attractive",
+    "category": "visual_style",
+    "weight": 1.2,
+    "hint": "Ask for 2–3 reference sites or brand guidelines that represent the desired aesthetic.",
+    "question": "Could you share 2–3 reference examples that match what you find \"attractive\"?"
+  },
+  {
+    "term": "fast",
+    "category": "performance_or_timeline",
+    "weight": 1.6,
+    "hint": "Distinguish between quick delivery timeline vs. runtime page-load performance targets.",
+    "question": "When you say \"fast\", do you mean a quick delivery schedule, fast page load performance, or both?"
+  },
+  {
+    "term": "professional",
+    "category": "visual_style",
+    "weight": 1.2,
+    "hint": "Clarify brand tone (corporate, editorial, tech-forward) and required trust elements.",
+    "question": "What tone or trust elements should convey a \"professional\" look for your audience?"
+  },
+  {
+    "term": "affordable",
+    "category": "budget",
+    "weight": 1.9,
+    "hint": "Establish a concrete budget range or maximum cap before estimating scope.",
+    "question": "What specific budget range do you consider \"affordable\" for this project?"
+  },
+  {
+    "term": "asap",
+    "category": "timeline",
+    "weight": 1.9,
+    "hint": "Convert 'ASAP' into a concrete target launch date and review turnaround expectations.",
+    "question": "What exact calendar date or week are you aiming to launch by instead of \"ASAP\"?"
+  },
+  {
+    "term": "as soon as possible",
+    "category": "timeline",
+    "weight": 1.9,
+    "hint": "Convert 'as soon as possible' into a concrete target launch date.",
+    "question": "What exact target date or deadline do you need for \"as soon as possible\"?"
+  },
+  {
+    "term": "user-friendly",
+    "category": "usability",
+    "weight": 1.3,
+    "hint": "Identify target user persona, mobile/desktop priority, and accessibility requirements.",
+    "question": "Who are the primary users and what key tasks must feel effortless for \"user-friendly\"?"
+  },
+  {
+    "term": "user friendly",
+    "category": "usability",
+    "weight": 1.3,
+    "hint": "Identify target user persona, mobile/desktop priority, and accessibility requirements.",
+    "question": "Who are the primary users and what key tasks must feel effortless for \"user friendly\"?"
+  },
+  {
+    "term": "clean",
+    "category": "visual_style",
+    "weight": 1.2,
+    "hint": "Specify layout density, whitespace, and color palette preferences.",
+    "question": "What does a \"clean\" layout mean for your content density and color palette?"
+  },
+  {
+    "term": "responsive",
+    "category": "compatibility",
+    "weight": 1.3,
+    "hint": "Confirm target breakpoints (mobile phones, tablets, desktop) and mobile-specific features.",
+    "question": "Which screen sizes and devices are highest priority for \"responsive\" behavior?"
+  },
+  {
+    "term": "scalable",
+    "category": "architecture",
+    "weight": 1.6,
+    "hint": "Quantify expected traffic, user volume, or future feature phases.",
+    "question": "What expected traffic or future growth should the system support for \"scalable\"?"
+  },
+  {
+    "term": "secure",
+    "category": "security",
+    "weight": 1.7,
+    "hint": "Clarify authentication, compliance (GDPR/HIPAA/SOC2), or payment security needs.",
+    "question": "What specific data protection, login, or compliance standards are required for \"secure\"?"
+  },
+  {
+    "term": "easy to use",
+    "category": "usability",
+    "weight": 1.3,
+    "hint": "Clarify whether this applies to end customers or the admin editing workflow.",
+    "question": "Should \"easy to use\" prioritize end-user navigation, admin content editing, or both?"
+  },
+  {
+    "term": "easy to manage",
+    "category": "cms_admin",
+    "weight": 1.5,
+    "hint": "Confirm whether a CMS/admin dashboard is needed and who will update content.",
+    "question": "Which parts of the project do you want to update yourself so it feels \"easy to manage\"?"
+  },
+  {
+    "term": "high quality",
+    "category": "quality",
+    "weight": 1.3,
+    "hint": "Translate subjective quality into measurable acceptance criteria or deliverables.",
+    "question": "What measurable standards or deliverables define \"high quality\" for sign-off?"
+  },
+  {
+    "term": "engaging",
+    "category": "visual_style",
+    "weight": 1.3,
+    "hint": "Clarify if interactive elements, video, animations, or lead-capture flows are expected.",
+    "question": "What interactive elements or media should make the experience \"engaging\"?"
+  },
+  {
+    "term": "basic",
+    "category": "complexity",
+    "weight": 1.4,
+    "hint": "List the exact core features included in 'basic' and what is explicitly excluded.",
+    "question": "Which exact features must be included in a \"basic\" version vs. deferred to later?"
+  },
+  {
+    "term": "cheap",
+    "category": "budget",
+    "weight": 1.8,
+    "hint": "Clarify maximum budget ceiling and acceptable scope trade-offs.",
+    "question": "What is your maximum budget ceiling, and which features can be trimmed to fit it?"
+  },
+  {
+    "term": "soon",
+    "category": "timeline",
+    "weight": 1.7,
+    "hint": "Replace 'soon' with a firm target week or milestone date.",
+    "question": "What specific target date do you mean by \"soon\"?"
+  },
+  {
+    "term": "quick",
+    "category": "timeline",
+    "weight": 1.6,
+    "hint": "Clarify whether 'quick' refers to delivery speed or user interaction speed.",
+    "question": "Do you need a \"quick\" launch date, or a streamlined checkout/onboarding flow?"
+  },
+  {
+    "term": "flexible",
+    "category": "architecture",
+    "weight": 1.4,
+    "hint": "Clarify which components need to change easily after launch.",
+    "question": "Which sections or workflows need to be \"flexible\" for future changes?"
+  },
+  {
+    "term": "seamless",
+    "category": "integration",
+    "weight": 1.4,
+    "hint": "Identify exact third-party integrations or cross-step transitions involved.",
+    "question": "Which specific tools or user steps need to connect for a \"seamless\" experience?"
+  },
+  {
+    "term": "innovative",
+    "category": "visual_style",
+    "weight": 1.3,
+    "hint": "Ask for examples of novel layouts, AI features, or interactions expected.",
+    "question": "What specific feature or visual approach makes this feel \"innovative\" to you?"
+  },
+  {
+    "term": "sleek",
+    "category": "visual_style",
+    "weight": 1.2,
+    "hint": "Clarify light/dark mode preference, minimalist UI, and typography style.",
+    "question": "Does \"sleek\" mean dark/high-contrast styling, minimalist whitespace, or smooth motion?"
+  },
+  {
+    "term": "etc.",
+    "category": "open_ended",
+    "weight": 1.6,
+    "hint": "Open-ended 'etc.' hides unstated deliverables. Enumerate every expected item.",
+    "question": "You mentioned \"etc.\" — can you list every specific item or page you expect included?"
+  },
+  {
+    "term": "and more",
+    "category": "open_ended",
+    "weight": 1.6,
+    "hint": "Open-ended 'and more' creates scope creep risk. Require an explicit list.",
+    "question": "Could you clarify what exact items are covered by \"and more\"?"
+  },
+  {
+    "term": "good",
+    "category": "quality",
+    "weight": 1.1,
+    "hint": "Clarify concrete goals or metrics behind 'good'.",
+    "question": "What specific outcome or criteria would make this result \"good\" for your business?"
+  },
+  {
+    "term": "nice",
+    "category": "visual_style",
+    "weight": 1.1,
+    "hint": "Replace 'nice' with concrete style references.",
+    "question": "Which example designs best illustrate the \"nice\" look you want?"
+  }
+]
+

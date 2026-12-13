@@ -1,0 +1,61 @@
+{
+  "project_type": "logo",
+  "display_name": "Logo & Brand Identity",
+  "decisions": [
+    {
+      "id": "logo_usage",
+      "label": "Primary usage contexts (web, print, apparel, signage)",
+      "category": "constraint",
+      "weight": 1.6,
+      "keywords": ["web", "print", "merch", "packaging", "social", "app icon", "signage", "favicon"],
+      "question": "Where will the logo primarily appear (website, app icon, packaging, print, signage)?",
+      "one_tap_options": ["Digital/web + social profiles", "Digital + print/packaging", "Full brand kit incl. merch"]
+    },
+    {
+      "id": "logo_concepts",
+      "label": "Number of initial concepts and revision rounds",
+      "category": "deliverable",
+      "weight": 1.8,
+      "keywords": ["concept", "concepts", "option", "options", "revision", "revisions", "rounds"],
+      "question": "How many initial logo concepts and revision rounds are expected?",
+      "one_tap_options": ["3 concepts + 2 revision rounds", "2 concepts + 2 revision rounds", "1 refined direction"]
+    },
+    {
+      "id": "logo_formats",
+      "label": "Required file formats and color variations",
+      "category": "deliverable",
+      "weight": 1.7,
+      "keywords": ["svg", "vector", "eps", "ai", "png", "pdf", "transparent", "monochrome", "dark", "light"],
+      "question": "Which deliverables are needed (SVG/EPS vector source, transparent PNG, light/dark variants)?",
+      "one_tap_options": ["SVG/AI vector + PNG pack", "Vector + PNG + Brand style sheet", "PNG/SVG web pack only"]
+    },
+    {
+      "id": "logo_style",
+      "label": "Logo type (wordmark, icon mark, emblem, combination)",
+      "category": "feature",
+      "weight": 1.5,
+      "keywords": ["wordmark", "icon", "monogram", "emblem", "mascot", "minimal", "typography", "symbol"],
+      "question": "Do you prefer a wordmark, an abstract icon + text combination, or an emblem?",
+      "one_tap_options": ["Icon + text combination", "Clean wordmark only", "Monogram / lettermark"]
+    },
+    {
+      "id": "logo_timeline",
+      "label": "Final delivery deadline",
+      "category": "date",
+      "weight": 1.7,
+      "keywords": ["deadline", "by ", "week", "days", "month", "date", "launch"],
+      "question": "By what exact date do you need final logo files?",
+      "one_tap_options": ["Within 5 business days", "Within 2 weeks", "Within 3–4 weeks"]
+    },
+    {
+      "id": "logo_budget",
+      "label": "Approved budget range",
+      "category": "constraint",
+      "weight": 1.8,
+      "keywords": ["budget", "$", "usd", "cost", "price"],
+      "question": "What budget range is allocated for the logo design?",
+      "one_tap_options": ["$250 – $600", "$600 – $1,500", "$1,500+"]
+    }
+  ]
+}
+

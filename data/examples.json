@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ex_bakery_demo",
+    "title": "Artisan Bakery Website (Demo Scenario)",
+    "project_type": "website",
+    "description": "Standard hackathon demonstration request mixing concrete deliverables with vague timeline and budget terms.",
+    "text": "I need a modern website for my bakery. It should have five pages, a product catalogue and an online enquiry form. I want it completed ASAP and within an affordable budget."
+  },
+  {
+    "id": "ex_vague_website",
+    "title": "Vague Business Website Request",
+    "project_type": "website",
+    "description": "Classic ambiguous client email full of buzzwords and missing scope decisions.",
+    "text": "Hi! I need a modern website for my dental clinic. It should be simple, attractive, user-friendly and ready as soon as possible. We want a home page, services page, and a contact form so patients can reach us. Needs to look professional and be affordable."
+  },
+  {
+    "id": "ex_structured_saas",
+    "title": "Structured SaaS Marketing Site",
+    "project_type": "website",
+    "description": "Mix of concrete facts (pages, dates, tools) and a few remaining gaps.",
+    "text": "We need a 5-page marketing website (Home, Features, Pricing, About, Contact) built in Next.js and deployed on Vercel. We will provide all copy and brand illustrations by April 15, 2026. The site must integrate a HubSpot lead form and Stripe checkout for our $49/mo plan. Target launch is May 10, 2026 with a budget of $3,500. Design should feel clean and modern."
+  },
+  {
+    "id": "ex_mobile_app",
+    "title": "Fitness Coaching Mobile App",
+    "project_type": "mobile_app",
+    "description": "Cross-platform mobile app request with partial specs and open backend questions.",
+    "text": "Looking to build a fitness tracking mobile app for iOS and Android. Users need email login, daily workout logging, and push notifications for reminders. We want an engaging and fast experience ready within 8 weeks. Our budget is $8,000 and we will provide the brand logo."
+  },
+  {
+    "id": "ex_video_launch",
+    "title": "Product Launch Video",
+    "project_type": "video",
+    "description": "Video request with runtime stated but missing aspect ratios and raw asset ownership.",
+    "text": "We need one 90-second product launch explainer video for our homepage and LinkedIn ads. Should feel sleek and high quality. We need the final export by June 1, 2026. Budget is $1,800."
+  },
+  {
+    "id": "ex_logo_rebrand",
+    "title": "Startup Logo & Brand Refresh",
+    "project_type": "logo",
+    "description": "Logo design request with format requirements and timeline.",
+    "text": "We are rebranding our fintech startup 'LedgerFlow' and need a new minimalist icon + wordmark logo. Deliverables must include SVG vector files, transparent PNGs, and light/dark versions. We need 3 initial concepts and 2 revision rounds by May 20, 2026. Budget is $1,200."
+  }
+]

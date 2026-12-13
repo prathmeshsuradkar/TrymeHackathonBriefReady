@@ -1,0 +1,137 @@
+{
+  "project_type": "video",
+  "display_name": "Video Production & Editing",
+  "decisions": [
+    {
+      "id": "video_duration",
+      "label": "Target runtime and video count",
+      "category": "deliverable",
+      "weight": 1.9,
+      "keywords": [
+        "second",
+        "seconds",
+        "minute",
+        "minutes",
+        "runtime",
+        "length",
+        "short",
+        "reel",
+        "reels",
+        "videos"
+      ],
+      "question": "How many videos are needed and what is the target duration for each?",
+      "one_tap_options": [
+        "1 hero video (60–90 sec)",
+        "3–5 short social clips (15–30 sec)",
+        "Full explainer (2–3 min)"
+      ]
+    },
+    {
+      "id": "video_aspect_ratio",
+      "label": "Aspect ratios and target platforms",
+      "category": "constraint",
+      "weight": 1.7,
+      "keywords": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "youtube",
+        "instagram",
+        "tiktok",
+        "linkedin",
+        "vertical",
+        "horizontal",
+        "4k",
+        "1080p"
+      ],
+      "question": "Which aspect ratios and platforms should be delivered (16:9 YouTube, 9:16 Reels/TikTok, 1:1)?",
+      "one_tap_options": [
+        "16:9 landscape only",
+        "9:16 vertical only",
+        "Both 16:9 and 9:16 cutdowns"
+      ]
+    },
+    {
+      "id": "video_footage_assets",
+      "label": "Source footage, script, and voiceover ownership",
+      "category": "responsibility",
+      "weight": 1.8,
+      "keywords": [
+        "footage",
+        "raw",
+        "script",
+        "voiceover",
+        "music",
+        "captions",
+        "subtitles",
+        "motion graphics",
+        "stock"
+      ],
+      "question": "Will you supply the script, raw footage, and voiceover, or should those be produced?",
+      "one_tap_options": [
+        "Client provides raw footage + script",
+        "Motion graphics + stock (no shoot)",
+        "Full script + VO + editing"
+      ]
+    },
+    {
+      "id": "video_revisions",
+      "label": "Cut review stages and revision limits",
+      "category": "responsibility",
+      "weight": 1.4,
+      "keywords": [
+        "revision",
+        "revisions",
+        "rough cut",
+        "final cut",
+        "feedback"
+      ],
+      "question": "How many revision rounds are included after the first cut?",
+      "one_tap_options": [
+        "2 revision rounds",
+        "3 revision rounds",
+        "1 rough cut + 1 final polish"
+      ]
+    },
+    {
+      "id": "video_timeline",
+      "label": "First draft and final delivery dates",
+      "category": "date",
+      "weight": 1.8,
+      "keywords": [
+        "deadline",
+        "delivery",
+        "week",
+        "days",
+        "date",
+        "publish",
+        "campaign"
+      ],
+      "question": "What are the target dates for the first cut and final export?",
+      "one_tap_options": [
+        "Within 1 week",
+        "Within 2 weeks",
+        "Within 3–4 weeks"
+      ]
+    },
+    {
+      "id": "video_budget",
+      "label": "Approved budget range",
+      "category": "constraint",
+      "weight": 1.8,
+      "keywords": [
+        "budget",
+        "$",
+        "usd",
+        "cost",
+        "price"
+      ],
+      "question": "What budget range is available for this video project?",
+      "one_tap_options": [
+        "$300 – $800",
+        "$800 – $2,500",
+        "$2,500+"
+      ]
+    }
+  ]
+}

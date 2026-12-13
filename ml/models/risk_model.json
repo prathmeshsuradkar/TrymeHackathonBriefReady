@@ -1,0 +1,31 @@
+{
+  "model_type": "sklearn_ridge_regression_risk_scorer",
+  "trained_on": "ml/datasets/risk_training_samples.csv (is_synthetic=true)",
+  "version": "2.0.0",
+  "preprocessing": {
+    "log_word_count_formula": "ln(1 + max(1, word_count))",
+    "unsettled_ratio_formula": "1 - clamp(settled_ratio, 0, 1)",
+    "output_clamp": [
+      5,
+      98
+    ]
+  },
+  "intercept": 22.566524,
+  "coefficients": {
+    "unsettled_ratio": 52.102705,
+    "unclear_count": 6.486893,
+    "confirmed_count": -2.899065,
+    "log_word_count": -2.427236
+  },
+  "metrics": {
+    "split_strategy": "GroupShuffleSplit(scenario_group) 70/15/15",
+    "selected_alpha": 0.1,
+    "train_rows": 126,
+    "val_rows": 27,
+    "test_rows": 27,
+    "val_mae": 2.0064,
+    "test_mae": 1.557,
+    "test_rmse": 2.0922,
+    "test_r2": 0.9929
+  }
+}

@@ -1,0 +1,840 @@
+{
+  "modern": {
+    "readings": [
+      {
+        "id": "modern_1",
+        "label": "Minimalist & Clean Design",
+        "description": "Generous whitespace, crisp typography, muted neutral surfaces, and flat cards.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "modern_2",
+        "label": "Contemporary Visual Design with Motion",
+        "description": "Bold typography, micro-interactions, smooth scroll transitions, and rich media.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "modern_3",
+        "label": "Premium Corporate Design",
+        "description": "Structured grid layouts, trust badges, restrained palette, and executive polish.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Minimalist & clean layout",
+      "Bold visuals with subtle animations",
+      "Structured corporate & trustworthy",
+      "I have reference URLs to share"
+    ]
+  },
+  "simple": {
+    "readings": [
+      {
+        "id": "simple_1",
+        "label": "Minimal Visual Aesthetic",
+        "description": "Uncluttered layout with few colors and high readability, even if features are rich.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "simple_2",
+        "label": "Small Page / Feature Footprint",
+        "description": "A compact scope (e.g., 1–5 core sections/screens) with no complex integrations.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "simple_3",
+        "label": "Effortless End-User Flow",
+        "description": "Zero-friction navigation where visitors complete their main action in 1–2 clicks.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Minimal visual style",
+      "Small scope (few pages/features)",
+      "Simple 1-2 click user flow"
+    ]
+  },
+  "attractive": {
+    "readings": [
+      {
+        "id": "attractive_1",
+        "label": "High-Impact Editorial Imagery",
+        "description": "Large hero visuals, curated photography, and strong focal hierarchy.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "attractive_2",
+        "label": "Brand-Driven Color & Illustration",
+        "description": "Custom color accents, tailored icons/illustrations, and expressive brand personality.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "attractive_3",
+        "label": "Conversion-Focused Polish",
+        "description": "Clear visual contrast on CTAs, testimonials, and clean product showcases.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Strong photography & hero visuals",
+      "Custom brand colors & illustrations",
+      "Conversion-focused polish"
+    ]
+  },
+  "fast": {
+    "readings": [
+      {
+        "id": "fast_1",
+        "label": "Accelerated Delivery Timeline",
+        "description": "Prioritizing speed to launch (MVP within 1–2 weeks) over custom polish.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "fast_2",
+        "label": "High Runtime Page Speed",
+        "description": "Optimizing Core Web Vitals, sub-second page transitions, and compressed assets.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "fast_3",
+        "label": "Rapid Checkout / Task Completion",
+        "description": "Minimizing form fields and steps so users finish tasks quickly.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Fast delivery (launch within 2 weeks)",
+      "Fast loading performance (Core Web Vitals)",
+      "Both fast launch and fast load times"
+    ]
+  },
+  "professional": {
+    "readings": [
+      {
+        "id": "prof_1",
+        "label": "Trust & Credibility Focus",
+        "description": "Case studies, client logos, clear pricing/process, and crisp copy.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "prof_2",
+        "label": "Executive Corporate Aesthetic",
+        "description": "Conservative typography, navy/slate palette, formal tone.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "prof_3",
+        "label": "Production-Grade Reliability",
+        "description": "Custom domain, SSL, analytics, error pages, and SEO metadata.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Trust-building (testimonials & case studies)",
+      "Formal corporate aesthetic",
+      "Full technical polish (SEO, analytics, SSL)"
+    ]
+  },
+  "affordable": {
+    "readings": [
+      {
+        "id": "affordable_1",
+        "label": "Starter / Template Budget ($500–$1,500)",
+        "description": "Uses proven components and minimal custom backend work.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "affordable_2",
+        "label": "Mid-Tier Custom Scope ($1,500–$4,000)",
+        "description": "Tailored UI with standard integrations and CMS.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "affordable_3",
+        "label": "Phased Milestone Payments",
+        "description": "Full scope split into smaller payable phases to manage cashflow.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Under $1,500 (starter scope)",
+      "$1,500 – $4,000",
+      "$4,000+ (flexible with milestones)"
+    ]
+  },
+  "asap": {
+    "readings": [
+      {
+        "id": "asap_1",
+        "label": "Urgent Launch Within 1–2 Weeks",
+        "description": "Requires immediate kickoff, slimmed MVP scope, and 24h client feedback.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "asap_2",
+        "label": "Target Launch Within 3–4 Weeks",
+        "description": "Standard sprint pace with one revision cycle before launch.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "asap_3",
+        "label": "Phased Launch (V1 Soon, V2 Later)",
+        "description": "Ship core landing/flow immediately and deliver secondary features in phase 2.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Within 2 weeks (MVP scope)",
+      "Within 30 days",
+      "Phased: core live in 2 weeks, rest later"
+    ]
+  },
+  "as soon as possible": {
+    "readings": [
+      {
+        "id": "asap_phrase_1",
+        "label": "Urgent Launch Within 1–2 Weeks",
+        "description": "Requires immediate kickoff and slimmed MVP scope.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "asap_phrase_2",
+        "label": "Target Launch Within 3–4 Weeks",
+        "description": "Standard sprint pace with structured review.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "asap_phrase_3",
+        "label": "Phased Delivery",
+        "description": "Launch core pages first, add remaining features in phase 2.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Within 2 weeks (MVP)",
+      "Within 1 month",
+      "Phased rollout"
+    ]
+  },
+  "user-friendly": {
+    "readings": [
+      {
+        "id": "uf_1",
+        "label": "Mobile-First Navigation",
+        "description": "Thumb-friendly menus, readable text, and responsive forms on phones.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "uf_2",
+        "label": "Accessibility & Clear Labels",
+        "description": "WCAG contrast compliance, keyboard support, and plain-language labels.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "uf_3",
+        "label": "Guided Onboarding / Zero Learning Curve",
+        "description": "Tooltips, defaults, and minimal required steps for first-time users.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Mobile-first usability",
+      "Accessible & plain-language UI",
+      "Guided onboarding flow"
+    ]
+  },
+  "user friendly": {
+    "readings": [
+      {
+        "id": "uf_space_1",
+        "label": "Mobile-First Navigation",
+        "description": "Thumb-friendly menus, readable text, and responsive forms on phones.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "uf_space_2",
+        "label": "Accessibility & Clear Labels",
+        "description": "WCAG contrast compliance, keyboard support, and plain-language labels.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "uf_space_3",
+        "label": "Guided Onboarding / Zero Learning Curve",
+        "description": "Tooltips, defaults, and minimal required steps for first-time users.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Mobile-first usability",
+      "Accessible & plain-language UI",
+      "Guided onboarding flow"
+    ]
+  },
+  "clean": {
+    "readings": [
+      {
+        "id": "clean_1",
+        "label": "High-Whitespace Light Aesthetic",
+        "description": "Neutral background, restrained accent palette, and generous padding.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "clean_2",
+        "label": "Structured Card & Grid Hierarchy",
+        "description": "Clear borders, short scannable copy, and zero decorative clutter.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "clean_3",
+        "label": "Minimalist Codebase & SEO Markup",
+        "description": "Semantic HTML, uncluttered navigation, and fast initial page load.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Light & airy whitespace",
+      "Structured card grid",
+      "Clean typography with 1 accent color"
+    ]
+  },
+  "responsive": {
+    "readings": [
+      {
+        "id": "resp_1",
+        "label": "Standard Mobile, Tablet & Desktop Breakpoints",
+        "description": "Fluid layout verified at 375px mobile, 768px tablet, and 1280px+ desktop.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "resp_2",
+        "label": "Mobile-First App-Like Experience",
+        "description": "Sticky bottom actions, thumb-friendly forms, and collapsible mobile drawers.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "resp_3",
+        "label": "Cross-Browser & Retina Display Support",
+        "description": "Tested across Safari iOS, Chrome Android, and modern desktop browsers.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Mobile + tablet + desktop breakpoints",
+      "Mobile-first priority",
+      "Full cross-browser compatibility"
+    ]
+  },
+  "scalable": {
+    "readings": [
+      {
+        "id": "scal_1",
+        "label": "Modular Component Architecture",
+        "description": "Clean code structure so new pages and features can be added easily later.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "scal_2",
+        "label": "High Traffic Capacity (10k–100k+ monthly visits)",
+        "description": "CDN caching, optimized DB indexes, and serverless auto-scaling.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "scal_3",
+        "label": "Multi-Role / Multi-Tenant Readiness",
+        "description": "Database schema and auth designed to support future teams or regions.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Easy to add features in Phase 2",
+      "Handle high traffic spikes (10k+ users)",
+      "Support multi-user/role growth"
+    ]
+  },
+  "secure": {
+    "readings": [
+      {
+        "id": "sec_1",
+        "label": "Standard HTTPS, Auth & Input Validation",
+        "description": "SSL encryption, hashed passwords, CSRF/XSS protection, and rate limiting.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "sec_2",
+        "label": "Role-Based Access & Row-Level Security",
+        "description": "Strict per-user/team isolation enforced in database policies.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "sec_3",
+        "label": "Compliance-Focused (GDPR / HIPAA / PCI)",
+        "description": "Audit logs, cookie consent, data retention policies, and compliant hosting.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Standard HTTPS + form spam protection",
+      "Authenticated login & role-based access",
+      "Strict GDPR / compliance requirements"
+    ]
+  },
+  "easy to use": {
+    "readings": [
+      {
+        "id": "etu_1",
+        "label": "Zero-Training Customer Navigation",
+        "description": "Clear menus, obvious CTAs, and minimal steps to submit an enquiry or order.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "etu_2",
+        "label": "Simple Admin Content Updates",
+        "description": "Visual CMS or straightforward dashboard for editing prices, text, and photos.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "etu_3",
+        "label": "Accessible UI with Helpful Feedback",
+        "description": "Clear validation messages, loading indicators, and keyboard accessibility.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Simple customer navigation",
+      "Easy admin content editing",
+      "Both customer & admin ease of use"
+    ]
+  },
+  "easy to manage": {
+    "readings": [
+      {
+        "id": "etm_1",
+        "label": "Self-Service Headless/Visual CMS",
+        "description": "Edit pages, products, or blog posts via a visual dashboard without code.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "etm_2",
+        "label": "Lightweight Config / Spreadsheet Updates",
+        "description": "Update catalogue items or announcements from a simple structured table.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "etm_3",
+        "label": "Low-Maintenance Static Site + Retainer",
+        "description": "Zero plugin maintenance; developer handles occasional content updates.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Full CMS dashboard for non-technical staff",
+      "Simple catalogue/price editor only",
+      "Developer handles updates (no CMS needed)"
+    ]
+  },
+  "high quality": {
+    "readings": [
+      {
+        "id": "hq_1",
+        "label": "Bespoke Visual Polish & Custom Assets",
+        "description": "Tailored typography, custom iconography, and pixel-checked responsive QA.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "hq_2",
+        "label": "Production Engineering & Test Coverage",
+        "description": "Lighthouse 90+ performance/accessibility scores and cross-device testing.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "hq_3",
+        "label": "Broadcast / Print-Ready Master Exports",
+        "description": "Uncompressed or lossless source deliverables (4K, SVG, EPS) with revisions.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Custom design polish & animations",
+      "Lighthouse 90+ speed & accessibility",
+      "Source files + 2 thorough QA rounds"
+    ]
+  },
+  "engaging": {
+    "readings": [
+      {
+        "id": "eng_1",
+        "label": "Interactive Product Showcases & CTAs",
+        "description": "Filterable galleries, clear enquiry triggers, and social proof sections.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "eng_2",
+        "label": "Motion, Micro-Interactions & Short Video",
+        "description": "Smooth transitions, hover states, and dynamic visual storytelling.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "eng_3",
+        "label": "Retention Hooks & Notifications",
+        "description": "Reminders, progress tracking, or personalized user journeys.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Strong visual storytelling & CTAs",
+      "Subtle interactive animations",
+      "User retention / notification hooks"
+    ]
+  },
+  "basic": {
+    "readings": [
+      {
+        "id": "basic_1",
+        "label": "Essential MVP Features Only",
+        "description": "Core pages/screens and single primary user action, deferring extras to V2.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "basic_2",
+        "label": "Clean Uncustomized Template Styling",
+        "description": "Standard layout with your brand colors and logo, avoiding bespoke UI art.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "basic_3",
+        "label": "Static Content Without Accounts/Payments",
+        "description": "Informational pages + enquiry form only, no login or checkout backend.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Core MVP features only",
+      "Template styling with brand colors",
+      "Informational + enquiry form (no login/checkout)"
+    ]
+  },
+  "cheap": {
+    "readings": [
+      {
+        "id": "cheap_1",
+        "label": "Micro-Budget Starter Package ($300–$800)",
+        "description": "1–3 pages or single deliverable using pre-built components.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "cheap_2",
+        "label": "Lean Custom Scope ($800–$1,800)",
+        "description": "Essential pages/features with strict cap on custom integrations.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "cheap_3",
+        "label": "Trimmed Scope for Cost Control",
+        "description": "Client supplies all copy/images and agrees to 1 revision round.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Under $800 (minimal starter)",
+      "$800 – $1,800 (lean scope)",
+      "Prioritize lowest cost by trimming extras"
+    ]
+  },
+  "soon": {
+    "readings": [
+      {
+        "id": "soon_1",
+        "label": "Within 2 Weeks",
+        "description": "Fast-track sprint requiring prompt feedback and finalized assets upfront.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "soon_2",
+        "label": "Within 3–4 Weeks",
+        "description": "Standard 1-month delivery with structured review milestones.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "soon_3",
+        "label": "Soft Launch First, Full Polish Later",
+        "description": "Publish core landing/enquiry page quickly and complete remaining items in week 4.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Target launch within 2 weeks",
+      "Target launch within 4 weeks",
+      "Soft launch in 2 weeks, full finish later"
+    ]
+  },
+  "quick": {
+    "readings": [
+      {
+        "id": "quick_1",
+        "label": "Short Delivery Turnaround (1–2 Weeks)",
+        "description": "Prioritizes getting V1 live rapidly using proven patterns.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "quick_2",
+        "label": "Fast End-User Task Flow",
+        "description": "Streamlined forms or checkout taking under 30 seconds to complete.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "quick_3",
+        "label": "Fast-Paced Editing / Short Runtime",
+        "description": "Snappy pacing and concise deliverables under tight campaign deadlines.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Deliver within 1–2 weeks",
+      "Streamlined user flow",
+      "Fast turnaround with 1 revision round"
+    ]
+  },
+  "flexible": {
+    "readings": [
+      {
+        "id": "flex_1",
+        "label": "Editable Content & Modular Sections",
+        "description": "Ability to reorder blocks, add pages, or update items without developer help.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "flex_2",
+        "label": "Configurable Rules & Workflows",
+        "description": "Settings/parameters adjustable via admin config as business needs evolve.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "flex_3",
+        "label": "Phased Delivery Schedule",
+        "description": "Ability to swap priorities between milestone sprints before work begins.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Editable blocks/pages via CMS",
+      "Configurable workflow settings",
+      "Phased sprint priorities"
+    ]
+  },
+  "seamless": {
+    "readings": [
+      {
+        "id": "seam_1",
+        "label": "Automated End-to-End Integration",
+        "description": "Enquiries/orders sync automatically to email, CRM, or database without manual entry.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "seam_2",
+        "label": "Consistent Cross-Device UX",
+        "description": "Unified visual styling and smooth transitions between desktop and mobile.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "seam_3",
+        "label": "Single Sign-On / Zero Extra Steps",
+        "description": "Users complete onboarding or checkout without jumping to external portals.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Auto-sync forms/orders to email or CRM",
+      "Consistent desktop & mobile UX",
+      "No external redirects during user flow"
+    ]
+  },
+  "innovative": {
+    "readings": [
+      {
+        "id": "innov_1",
+        "label": "Distinctive Interactive / Visual Experience",
+        "description": "Custom animations, interactive previews, or non-template editorial layout.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "innov_2",
+        "label": "Modern Tech & AI-Assisted Capability",
+        "description": "Smart search, guided recommendations, or automated workflows.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "innov_3",
+        "label": "Fresh Brand Differentiation",
+        "description": "Stand-out visual identity diverging from generic industry competitors.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Unique interactive UI/visuals",
+      "Smart / automated workflow features",
+      "Stand-out brand identity"
+    ]
+  },
+  "sleek": {
+    "readings": [
+      {
+        "id": "sleek_1",
+        "label": "High-Contrast Modern Dark/Light UI",
+        "description": "Sharp hairline borders, refined spacing, and restrained accent colors.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "sleek_2",
+        "label": "Smooth Motion & Clean Transitions",
+        "description": "Subtle hover states, polished page transitions, and zero visual noise.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "sleek_3",
+        "label": "Minimalist Product-First Showcase",
+        "description": "Large product photography with concise copy and clean typography.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Sharp, minimalist typography & spacing",
+      "Subtle motion & polished transitions",
+      "Product-first showcase layout"
+    ]
+  },
+  "etc.": {
+    "readings": [
+      {
+        "id": "etc_1",
+        "label": "Standard Supporting Pages Only (About, Contact)",
+        "description": "Limits unstated extras to standard informational footer/utility pages.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "etc_2",
+        "label": "Explicit Enumerated List Required",
+        "description": "Client will provide a complete itemized list before development begins.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "etc_3",
+        "label": "Defer Any Unlisted Items to Phase 2",
+        "description": "Anything not explicitly named in the confirmed list becomes a Change Request.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Include only explicitly listed items",
+      "Add About, Privacy & Terms pages only",
+      "I will list all exact items now"
+    ]
+  },
+  "and more": {
+    "readings": [
+      {
+        "id": "more_1",
+        "label": "Strict V1 Feature List Only",
+        "description": "Only explicitly named features are included in the base quote.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "more_2",
+        "label": "Minor Standard Utilities Included",
+        "description": "Includes basic SEO tags and social share metadata, nothing beyond that.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "more_3",
+        "label": "Phase 2 Backlog Items",
+        "description": "Additional ideas will be scoped separately after V1 launch.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Stick to named features only for V1",
+      "Include basic SEO & metadata only",
+      "Scope extra ideas separately in Phase 2"
+    ]
+  },
+  "good": {
+    "readings": [
+      {
+        "id": "good_1",
+        "label": "Clear Enquiry / Conversion Goal",
+        "description": "Measured by visitors easily finding products and submitting enquiries.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "good_2",
+        "label": "Visual & Brand Alignment",
+        "description": "Measured by matching agreed color palette, tone, and reference examples.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "good_3",
+        "label": "Reliable Technical Quality",
+        "description": "Zero broken links, mobile responsiveness, and fast page load.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Clear conversion / enquiry results",
+      "Matches our brand & reference look",
+      "Fast, bug-free mobile & desktop delivery"
+    ]
+  },
+  "nice": {
+    "readings": [
+      {
+        "id": "nice_1",
+        "label": "Warm & Welcoming Visual Tone",
+        "description": "Inviting colors, friendly typography, and appetizing product photography.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "nice_2",
+        "label": "Clean & Uncluttered Presentation",
+        "description": "Balanced grid layout with generous spacing and readable text.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "nice_3",
+        "label": "Reference-Guided Aesthetic",
+        "description": "Styled closely after 2–3 inspiration sites/brands chosen by the client.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Warm, welcoming brand feel",
+      "Clean & uncluttered layout",
+      "Based on 2–3 reference examples"
+    ]
+  },
+  "_default": {
+    "readings": [
+      {
+        "id": "def_1",
+        "label": "Standard Baseline Interpretation",
+        "description": "Apply standard industry best practices within an MVP scope.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "def_2",
+        "label": "Enhanced / Custom Interpretation",
+        "description": "Include tailored design or custom behavior aligned to brand guidelines.",
+        "disclaimer": "Possible reading, not a fact"
+      },
+      {
+        "id": "def_3",
+        "label": "Defer Detail to Phase 2",
+        "description": "Keep initial release minimal and refine after user feedback.",
+        "disclaimer": "Possible reading, not a fact"
+      }
+    ],
+    "one_tap_options": [
+      "Keep it minimal for v1",
+      "Customize to our brand guidelines",
+      "Let's discuss on a quick call"
+    ]
+  }
+}

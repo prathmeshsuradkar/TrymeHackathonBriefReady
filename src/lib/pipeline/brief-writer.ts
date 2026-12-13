@@ -1,0 +1,180 @@
+import type {
+  BriefItem,
+  BriefLine,
+  BriefSections,
+} from "@/lib/schemas/brief";
+
+function makeUnresolvedLine(id: string, prompt: string): BriefLine {
+  return {
+    id,
+    text: `To be confirmed — ${prompt}`,
+    item_id: null,
+    source: "UNRESOLVED",
+    origin: "template",
+    edited_by_you: false,
+  };
+}
+
+function itemToBriefLine(item: BriefItem, index: number): BriefLine {
+  return {
+    id: item.id || `line_${item.category}_${index}`,
+    text: item.label,
+    item_id: item.id ?? null,
+    source: item.source,
+    origin: item.origin,
+    quote: item.quote || undefined,
+    timestamp: item.created_at || new Date().toISOString(),
+    edited_by_you: item.source === "USER" || Boolean(item.is_edited),
+  };
+}
+
+/**
+ * Template-based Brief Writer (AG-3).
+ * NEVER uses an LLM. Builds the brief strictly from Skeptic-verified Confirmed items
+ * (QUOTE, CLIENT) and explicit developer edits (USER).
+ * Any section without verified evidence renders "To be confirmed".
+ */
+export function generateBriefFromVerifiedItems(
+  items: BriefItem[],
+  projectTypeLabel: string
+): { sections: BriefSections; markdownText: string } {
+  const confirmed = items.filter((item) => item.status === "Confirmed");
+  const missingOrUnclear = items.filter((item) => item.status !== "Confirmed");
+
+  const deliverables = confirmed
+    .filter((i) => i.category === "deliverable")
+    .map(itemToBriefLine);
+  const features = confirmed
+    .filter((i) => i.category === "feature")
+    .map(itemToBriefLine);
+  const constraints = confirmed
+    .filter((i) => i.category === "constraint")
+    .map(itemToBriefLine);
+  const timeline = confirmed
+    .filter((i) => i.category === "date")
+    .map(itemToBriefLine);
+  const responsibilities = confirmed
+    .filter((i) => i.category === "responsibility")
+    .map(itemToBriefLine);
+  const decisions = confirmed
+    .filter((i) => i.category === "decision")
+    .map(itemToBriefLine);
+
+  const overview: BriefLine[] =
+    confirmed.length > 0
+      ? [
+          {
+            id: "overview_summary",
+            text: `${projectTypeLabel} brief containing ${confirmed.length} verified requirement(s) backed by direct quotes or client replies.`,
+            item_id: confirmed[0]?.id ?? null,
+            source: confirmed[0]?.source ?? "QUOTE",
+            origin: "template",
+            quote: confirmed[0]?.quote,
+            timestamp: confirmed[0]?.created_at || new Date().toISOString(),
+            edited_by_you: false,
+          },
+        ]
+      : [makeUnresolvedLine("overview_tbc", "Project overview & core scope")];
+
+  const objectives: BriefLine[] =
+    decisions.length > 0
+      ? decisions
+      : [makeUnresolvedLine("objectives_tbc", "Primary business goals and success criteria")];
+
+  const sections: BriefSections = {
+    overview,
+    objectives,
+    deliverables:
+      deliverables.length > 0
+        ? deliverables
+        : [makeUnresolvedLine("deliverables_tbc", "Specific deliverables")],
+    features:
+      features.length > 0
+        ? features
+        : [makeUnresolvedLine("features_tbc", "Required functionality and integrations")],
+    constraints:
+      constraints.length > 0
+        ? constraints
+        : [makeUnresolvedLine("constraints_tbc", "Budget, platform, and technical constraints")],
+    responsibilities:
+      responsibilities.length > 0
+        ? responsibilities
+        : [makeUnresolvedLine("responsibilities_tbc", "Content, asset, and account ownership")],
+    timeline:
+      timeline.length > 0
+        ? timeline
+        : [makeUnresolvedLine("timeline_tbc", "Target launch date and review deadlines")],
+    milestones: [
+      makeUnresolvedLine("milestones_tbc", "Delivery milestones to be linked after scope lock"),
+    ],
+    unresolved_decisions:
+      missingOrUnclear.length > 0
+        ? missingOrUnclear.map((item, idx) => ({
+            id: item.id || `unresolved_${idx}`,
+            text: `To be confirmed — ${item.label}${item.quote ? ` (Flagged from: "${item.quote}")` : ""}`,
+            item_id: item.id ?? null,
+            source: "UNRESOLVED" as const,
+            origin: item.origin,
+            quote: item.quote || undefined,
+            timestamp: item.created_at || new Date().toISOString(),
+            edited_by_you: false,
+          }))
+        : [],
+  };
+
+  const markdownText = formatBriefSectionsToMarkdown(sections, projectTypeLabel);
+  return { sections, markdownText };
+}
+
+export function formatBriefSectionsToMarkdown(
+  sections: BriefSections,
+  title: string
+): string {
+  const renderList = (lines: BriefLine[]) =>
+    lines.length > 0
+      ? lines
+          .map((l) => {
+            const tag =
+              l.source === "UNRESOLVED"
+                ? "[UNRESOLVED]"
+                : `[${l.source}${l.edited_by_you ? " • Edited by you" : ""}]`;
+            return `- ${l.text} ${tag}`;
+          })
+          .join("\n")
+      : "- To be confirmed";
+
+  return [
+    `# Project Brief: ${title}`,
+    `> Generated by BriefReady. Every Confirmed statement links to a verified quote, client reply, or explicit developer edit.`,
+    "",
+    "## 1. Overview",
+    renderList(sections.overview),
+    "",
+    "## 2. Objectives",
+    renderList(sections.objectives),
+    "",
+    "## 3. Deliverables",
+    renderList(sections.deliverables),
+    "",
+    "## 4. Features & Integrations",
+    renderList(sections.features),
+    "",
+    "## 5. Constraints & Budget",
+    renderList(sections.constraints),
+    "",
+    "## 6. Responsibilities",
+    renderList(sections.responsibilities),
+    "",
+    "## 7. Timeline",
+    renderList(sections.timeline),
+    "",
+    "## 8. Milestones",
+    renderList(sections.milestones),
+    "",
+    "## 9. Unresolved Decisions",
+    sections.unresolved_decisions.length > 0
+      ? renderList(sections.unresolved_decisions)
+      : "- All checklist items clarified.",
+  ].join("\n");
+}
+

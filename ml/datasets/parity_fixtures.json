@@ -1,0 +1,93 @@
+{
+  "generated_by": "ml/scripts/train_models.py",
+  "text_cases": [
+    {
+      "text": "I need a modern website for my bakery. It should have five pages, a product catalogue and an online enquiry form. I want it completed ASAP and within an affordable budget.",
+      "expected_ambiguity_prob": 0.7648,
+      "expected_project_type": "website",
+      "expected_project_type_probs": {
+        "general": 0.1592,
+        "logo": 0.214,
+        "mobile_app": 0.0729,
+        "video": 0.1157,
+        "website": 0.4381
+      }
+    },
+    {
+      "text": "Build a 5-page marketing website in Next.js deployed on Vercel by May 10, 2026.",
+      "expected_ambiguity_prob": 0.2712,
+      "expected_project_type": "website",
+      "expected_project_type_probs": {
+        "general": 0.0675,
+        "logo": 0.0713,
+        "mobile_app": 0.0698,
+        "video": 0.0691,
+        "website": 0.7223
+      }
+    },
+    {
+      "text": "Looking for an iOS and Android fitness app with email login, push notifications, and workout tracking.",
+      "expected_ambiguity_prob": 0.5418,
+      "expected_project_type": "mobile_app",
+      "expected_project_type_probs": {
+        "general": 0.1264,
+        "logo": 0.0797,
+        "mobile_app": 0.6063,
+        "video": 0.094,
+        "website": 0.0936
+      }
+    },
+    {
+      "text": "Deliver a minimalist wordmark logo in SVG, EPS, and transparent PNG formats by June 5, 2026.",
+      "expected_ambiguity_prob": 0.1855,
+      "expected_project_type": "logo",
+      "expected_project_type_probs": {
+        "general": 0.1439,
+        "logo": 0.4797,
+        "mobile_app": 0.1284,
+        "video": 0.116,
+        "website": 0.132
+      }
+    },
+    {
+      "text": "Produce one 90-second 16:9 explainer video in 1080p MP4 format with subtitles.",
+      "expected_ambiguity_prob": 0.2596,
+      "expected_project_type": "video",
+      "expected_project_type_probs": {
+        "general": 0.077,
+        "logo": 0.0695,
+        "mobile_app": 0.1008,
+        "video": 0.6413,
+        "website": 0.1115
+      }
+    },
+    {
+      "text": "Prepare a technical audit report and workflow automation plan for our internal CRM.",
+      "expected_ambiguity_prob": 0.4119,
+      "expected_project_type": "general",
+      "expected_project_type_probs": {
+        "general": 0.6981,
+        "logo": 0.0713,
+        "mobile_app": 0.0672,
+        "video": 0.0656,
+        "website": 0.0978
+      }
+    }
+  ],
+  "risk_cases": [
+    {
+      "settledRatio": 0.25,
+      "unclearCount": 3,
+      "confirmedCount": 2,
+      "wordCount": 31,
+      "expected_risk_score": 67
+    },
+    {
+      "settledRatio": 0.85,
+      "unclearCount": 0,
+      "confirmedCount": 6,
+      "wordCount": 48,
+      "expected_risk_score": 5
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+import { NextRequest, NextResponse } from "next/server";
+import { ReviewRequestSchema } from "@/lib/schemas/brief";
+import { requireDeveloper } from "@/lib/auth/session";
+import { runBriefAnalysisPipeline } from "@/lib/pipeline/orchestrator";
+import { createBriefFromReview } from "@/lib/db/brief-store";
+import { checkRateLimit } from "@/lib/security/rate-limit";
+import { assertSameOrigin } from "@/lib/security/origin";
+import { toErrorResponse } from "@/lib/db/errors";
+
+export async function POST(req: NextRequest) {
+  try {
+    assertSameOrigin(req);
+    const dev = await requireDeveloper();
+
+    const rate = await checkRateLimit({
+      key: `review:${dev.id}`,
+      limit: 20,
+      windowSeconds: 60,
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          error_code: "RATE_LIMITED",
+          message:
+            "Too many analysis requests. Please wait a minute and retry.",
+          details: { reset_at: rate.resetAt },
+        },
+        { status: 429 }
+      );
+    }
+
+    const body = await req.json().catch(() => null);
+    const parsed = ReviewRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          error_code: "VALIDATION_ERROR",
+          message:
+            parsed.error.issues[0]?.message ||
+            "Invalid request body for review.",
+          details: parsed.error.flatten(),
+        },
+        { status: 400 }
+      );
+    }
+
+    const review = await runBriefAnalysisPipeline({
+      title: parsed.data.title,
+      text: parsed.data.text,
+      projectType: parsed.data.project_type,
+    });
+
+    if (parsed.data.persist) {
+      const persisted = await createBriefFromReview({
+        userId: dev.id,
+        userEmail: dev.email,
+        userFullName: dev.fullName,
+        review,
+      });
+      return NextResponse.json(
+        {
+          ...review,
+          brief_id: persisted.briefId,
+          version: persisted.version,
+        },
+        { status: 201 }
+      );
+    }
+
+    return NextResponse.json(review, { status: 200 });
+  } catch (err) {
+    const { status, body } = toErrorResponse(err);
+    return NextResponse.json(body, { status });
+  }
+}

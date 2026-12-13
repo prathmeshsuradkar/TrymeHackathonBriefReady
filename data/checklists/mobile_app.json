@@ -1,0 +1,70 @@
+{
+  "project_type": "mobile_app",
+  "display_name": "Mobile Application",
+  "decisions": [
+    {
+      "id": "app_platforms",
+      "label": "Target mobile platforms (iOS, Android, or both)",
+      "category": "constraint",
+      "weight": 2.0,
+      "keywords": ["ios", "android", "iphone", "ipad", "cross-platform", "react native", "flutter", "swift", "kotlin"],
+      "question": "Should the app launch on iOS, Android, or both simultaneously?",
+      "one_tap_options": ["Both iOS & Android", "iOS only", "Android only"]
+    },
+    {
+      "id": "app_auth",
+      "label": "User accounts and authentication method",
+      "category": "feature",
+      "weight": 1.7,
+      "keywords": ["login", "signup", "sign up", "auth", "google sign", "apple sign", "otp", "password", "profile", "account"],
+      "question": "Do users need accounts/login, and which sign-in methods (Email, Google, Apple, OTP) are required?",
+      "one_tap_options": ["Email + Google/Apple login", "Phone OTP login", "No user accounts required"]
+    },
+    {
+      "id": "app_backend",
+      "label": "Backend API, database, and offline behavior",
+      "category": "feature",
+      "weight": 1.8,
+      "keywords": ["backend", "api", "database", "sync", "offline", "push notification", "notifications", "firebase", "supabase"],
+      "question": "Does the app require a new backend/database, push notifications, or offline mode?",
+      "one_tap_options": ["New backend + push notifications", "Connect to existing API", "Local-only (no backend)"]
+    },
+    {
+      "id": "app_store_submission",
+      "label": "App Store / Google Play developer accounts and publishing",
+      "category": "responsibility",
+      "weight": 1.6,
+      "keywords": ["app store", "play store", "publish", "testflight", "apple developer", "google play", "store"],
+      "question": "Who owns the Apple Developer and Google Play accounts, and is store submission included?",
+      "one_tap_options": ["Client owns accounts, developer submits", "TestFlight/APK build only", "Need help setting up store accounts"]
+    },
+    {
+      "id": "app_monetization",
+      "label": "Payments, subscriptions, or in-app purchases",
+      "category": "feature",
+      "weight": 1.6,
+      "keywords": ["payment", "subscription", "iap", "in-app", "stripe", "revenuecat", "paid", "free"],
+      "question": "Will the app include in-app purchases, subscriptions, or external payments?",
+      "one_tap_options": ["Free app (no payments)", "Monthly/annual subscriptions", "One-time checkout via Stripe"]
+    },
+    {
+      "id": "app_timeline",
+      "label": "Target MVP release date",
+      "category": "date",
+      "weight": 1.9,
+      "keywords": ["deadline", "launch", "release", "week", "month", "date", "q1", "q2", "q3", "q4"],
+      "question": "What is the target date for the first testable build or store launch?",
+      "one_tap_options": ["4–6 weeks MVP", "8–12 weeks", "Flexible milestone schedule"]
+    },
+    {
+      "id": "app_budget",
+      "label": "Approved budget range",
+      "category": "constraint",
+      "weight": 1.9,
+      "keywords": ["budget", "$", "usd", "cost", "price", "quote"],
+      "question": "What is the allocated budget range for this mobile app?",
+      "one_tap_options": ["$2,500 – $6,000", "$6,000 – $15,000", "$15,000+"]
+    }
+  ]
+}
+

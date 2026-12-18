@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { parseConversationThread } from "@/lib/pipeline/thread-parser";
 import { cn } from "@/lib/utils";
 import type { BriefItem } from "@/lib/schemas/brief";
 
@@ -28,6 +29,10 @@ export function HighlightedRequestPanel({
 }: HighlightedRequestPanelProps) {
   const [searchQuery, setSearchQuery] = React.useState("");
   const phraseRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
+  const threadInfo = React.useMemo(
+    () => parseConversationThread(originalText),
+    [originalText]
+  );
 
   React.useEffect(() => {
     if (!selectedItemId) return;
@@ -114,7 +119,33 @@ export function HighlightedRequestPanel({
         </div>
       </CardHeader>
 
-      <CardContent className="flex-1 overflow-y-auto p-5">
+      <CardContent className="flex-1 overflow-y-auto p-5 space-y-3">
+        {threadInfo.is_thread && (
+          <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 text-xs space-y-1.5 dark:border-indigo-800 dark:bg-indigo-950/30">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-semibold text-indigo-900 dark:text-indigo-200">
+              <span>
+                Thread Attribution ({threadInfo.format} • {threadInfo.message_count} turns)
+              </span>
+              <div className="flex flex-wrap gap-1">
+                {threadInfo.messages.map((m) => (
+                  <Badge
+                    key={m.index}
+                    variant={m.role === "developer" ? "neutral" : "indigo"}
+                  >
+                    #{m.index} {m.speaker} ({m.role})
+                  </Badge>
+                ))}
+              </div>
+            </div>
+            {threadInfo.contradictions.length > 0 && (
+              <ul className="list-disc pl-4 text-amber-800 dark:text-amber-300 space-y-0.5">
+                {threadInfo.contradictions.map((c, idx) => (
+                  <li key={idx}>{c.summary}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
         <div className="whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm leading-7 text-slate-800 dark:border-slate-800 dark:bg-[#0B0D12] dark:text-slate-200">
           {segments.map((seg, idx) => {
             if (!seg.item) {

@@ -126,6 +126,40 @@ export const ReviewRequestSchema = z.object({
   persist: z.boolean().optional().default(true),
 });
 
+export const ThreadMessageSchema = z.object({
+  index: z.number().int().min(1),
+  speaker: z.string(),
+  role: z.enum(["client", "developer", "unknown"]),
+  timestamp_label: z.string().optional(),
+  body: z.string(),
+  start: z.number().int().min(0),
+  end: z.number().int().min(0),
+  body_start: z.number().int().min(0),
+  body_end: z.number().int().min(0),
+  is_quoted_reply: z.boolean(),
+});
+
+export const ThreadContradictionSchema = z.object({
+  kind: z.enum(["numeric", "budget", "stack"]),
+  earlier_turn: z.number().int().min(1),
+  later_turn: z.number().int().min(1),
+  earlier_speaker: z.string(),
+  later_speaker: z.string(),
+  earlier_value: z.string(),
+  later_value: z.string(),
+  question: z.string(),
+  summary: z.string(),
+});
+
+export const ThreadAnalysisSchema = z.object({
+  is_thread: z.boolean(),
+  format: z.enum(["chat", "email", "single"]),
+  message_count: z.number().int().min(1),
+  speakers: z.array(z.string()),
+  messages: z.array(ThreadMessageSchema),
+  contradictions: z.array(ThreadContradictionSchema),
+});
+
 export const ReviewResultSchema = z.object({
   brief_id: z.string().uuid().optional(),
   title: z.string(),
@@ -143,6 +177,7 @@ export const ReviewResultSchema = z.object({
   redactions_count: z.number().int().min(0),
   skeptic_rejected_count: z.number().int().min(0).default(0),
   skeptic_downgraded_count: z.number().int().min(0).default(0),
+  thread_analysis: ThreadAnalysisSchema.optional(),
   version: z.number().int().min(1).default(1),
 });
 export type ReviewResult = z.infer<typeof ReviewResultSchema>;
@@ -240,5 +275,14 @@ export const ScopeShieldPatchSchema = z.object({
 export const ProfileUpdateSchema = z.object({
   full_name: z.string().trim().min(1).max(80),
   company_name: z.string().trim().max(120).optional().default(""),
+});
+
+export const DeliveryVerifySchema = z.object({
+  staging_url: z.string().trim().max(500).optional().default(""),
+  delivery_notes: z.string().trim().min(10).max(10000),
+});
+
+export const PortalTranslateSchema = z.object({
+  target_lang: z.enum(["en", "es", "fr", "de", "hi", "pt"]),
 });
 

@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { parseConversationThread } from "@/lib/pipeline/thread-parser";
 import examplesData from "../../../data/examples.json";
 
 interface ExampleRequest {
@@ -45,6 +46,10 @@ export function NewBriefClient() {
   const charCount = text.trim().length;
   const isTooShort = charCount > 0 && charCount < 10;
   const isTooLong = charCount > 25000;
+  const threadPreview = React.useMemo(
+    () => (charCount >= 10 ? parseConversationThread(text) : null),
+    [text, charCount]
+  );
 
   async function handleAnalyse(e: React.FormEvent) {
     e.preventDefault();
@@ -200,11 +205,26 @@ export function NewBriefClient() {
                 <Textarea
                   id="client-request-text"
                   rows={10}
-                  placeholder='Paste client message here, e.g. "I need a modern website for my bakery. It should have five pages, a product catalogue and an online enquiry form. I want it completed ASAP and within an affordable budget."'
+                  placeholder='Paste a single client message or a multi-turn email/chat thread (e.g. "[10:05 AM] Client: ... \n[10:12 AM] Developer: ...").'
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   className="min-h-[220px] font-sans leading-relaxed"
                 />
+                {threadPreview?.is_thread && (
+                  <div className="mt-2 rounded-lg border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-xs text-indigo-900 dark:border-indigo-800 dark:bg-indigo-950/30 dark:text-indigo-200">
+                    <span className="font-semibold">
+                      Multi-turn {threadPreview.format} thread detected:
+                    </span>{" "}
+                    {threadPreview.message_count} turns across{" "}
+                    {threadPreview.speakers.join(", ")}
+                    {threadPreview.contradictions.length > 0 && (
+                      <span className="ml-1.5 font-medium text-amber-700 dark:text-amber-300">
+                        • {threadPreview.contradictions.length} cross-turn
+                        contradiction(s) will be flagged for confirmation
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               {error && (

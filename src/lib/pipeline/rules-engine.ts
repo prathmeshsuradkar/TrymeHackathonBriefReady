@@ -6,6 +6,7 @@ import videoChecklist from "../../../data/checklists/video.json";
 import generalChecklist from "../../../data/checklists/general.json";
 import readingsLibrary from "../../../data/readings-library.json";
 import { findVagueTermsInText } from "@/lib/pipeline/skeptic";
+import { computeSemanticMatchScore } from "@/lib/ml/semantic";
 import type {
   BriefItem,
   ClarificationQuestion,
@@ -381,19 +382,28 @@ export function detectChecklistGaps(
   let settledCount = 0;
 
   for (const decision of checklist.decisions) {
+    const confirmedItems = extractedItems.filter(
+      (i) => i.status === "Confirmed"
+    );
     const matchedInConfirmed = decision.keywords.some((kw) =>
       confirmedText.includes(kw.toLowerCase())
     );
     const matchedInRaw = decision.keywords.some((kw) =>
       lower.includes(kw.toLowerCase())
     );
+    const decisionPhrase = `${decision.label} ${decision.keywords.join(" ")}`;
+    const matchedSemantically = confirmedItems.some(
+      (item) =>
+        item.category === decision.category &&
+        computeSemanticMatchScore(`${item.label} ${item.quote}`, decisionPhrase) >=
+          0.62
+    );
 
     if (
       matchedInConfirmed ||
+      matchedSemantically ||
       (matchedInRaw &&
-        extractedItems.some(
-          (i) => i.status === "Confirmed" && i.category === decision.category
-        ))
+        confirmedItems.some((i) => i.category === decision.category))
     ) {
       settledCount += 1;
     } else {

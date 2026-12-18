@@ -15,6 +15,7 @@ import {
 } from "@/lib/pipeline/rules-engine";
 import { runSkeptic } from "@/lib/pipeline/skeptic";
 import { generateBriefFromVerifiedItems } from "@/lib/pipeline/brief-writer";
+import { parseConversationThread } from "@/lib/pipeline/thread-parser";
 import {
   predictAmbiguityProbability,
   predictProjectTypeML,
@@ -99,6 +100,7 @@ export async function runBriefAnalysisPipeline(
   const sanitized = sanitizeRequestInput(options.text);
   const redaction = redactSensitivePII(sanitized);
   const canonicalText = redaction.redactedText;
+  const threadAnalysis = parseConversationThread(canonicalText);
 
   // Project type detection: explicit override -> ML classifier -> rules fallback
   let projectType: ProjectType;
@@ -174,7 +176,57 @@ export async function runBriefAnalysisPipeline(
     ...combinedExtracted,
     ...ambiguityItems,
   ]);
-  const dedupedVerified = deduplicateItems(preGapSkeptic.verifiedItems);
+
+  // Thread Speaker Attribution & Intra-Thread Contradiction Gate (Improvement 2)
+  const threadGuardedItems = preGapSkeptic.verifiedItems.map((item) => {
+    if (!threadAnalysis.is_thread || item.start === null || item.end === null) {
+      return item;
+    }
+
+    const turn = threadAnalysis.messages.find(
+      (m) => item.start! >= m.start && item.end! <= m.end
+    );
+    if (!turn) return item;
+
+    if (item.status === "Confirmed" && turn.role === "developer") {
+      return {
+        ...item,
+        status: "Unclear" as const,
+        section_key: "unresolved_decisions",
+        hint: `Mentioned by ${turn.speaker} (developer turn #${turn.index}) — requires client confirmation before locking.`,
+      };
+    }
+
+    if (item.status === "Confirmed" && threadAnalysis.contradictions.length > 0) {
+      const lowerQuote = item.quote.toLowerCase();
+      const conflict = threadAnalysis.contradictions.find(
+        (c) =>
+          lowerQuote.includes(c.earlier_value.toLowerCase()) ||
+          lowerQuote.includes(c.later_value.toLowerCase())
+      );
+      if (conflict) {
+        return {
+          ...item,
+          status: "Unclear" as const,
+          section_key: "unresolved_decisions",
+          hint: `Conflicting turns in thread: ${conflict.summary}`,
+        };
+      }
+    }
+
+    if (turn.role === "client" && !item.hint.includes("Turn #")) {
+      return {
+        ...item,
+        hint: item.hint
+          ? `${item.hint} (From ${turn.speaker}, Turn #${turn.index})`
+          : `From ${turn.speaker}, Turn #${turn.index}`,
+      };
+    }
+
+    return item;
+  });
+
+  const dedupedVerified = deduplicateItems(threadGuardedItems);
 
   // Stage 3: Gap Detector against Checklist
   const checklist = getChecklistForProjectType(projectType);
@@ -193,7 +245,19 @@ export async function runBriefAnalysisPipeline(
   const unclearItems = finalItems.filter((i) => i.status === "Unclear");
 
   // Stage 5: Ranked Clarification Questions & Risk Scoring
-  const questions = generateRankedQuestions(unclearItems, gaps.missingDecisions);
+  const baseQuestions = generateRankedQuestions(unclearItems, gaps.missingDecisions);
+  const contradictionQuestions = threadAnalysis.contradictions.map((c, idx) => ({
+    question_text: c.question,
+    vague_term: null,
+    priority_rank: idx + 1,
+    decision_weight: 5,
+    possible_readings: [],
+    one_tap_options: [c.later_value, c.earlier_value],
+    status: "open" as const,
+  }));
+  const questions = [...contradictionQuestions, ...baseQuestions]
+    .slice(0, 7)
+    .map((q, idx) => ({ ...q, priority_rank: idx + 1 }));
   const ruleRisk = computeRuleRiskScore({
     settledCount: gaps.settledCount,
     totalDecisions: gaps.totalDecisions,
@@ -243,6 +307,7 @@ export async function runBriefAnalysisPipeline(
       preGapSkeptic.rejectedItems.length + finalSkeptic.rejectedItems.length,
     skeptic_downgraded_count:
       preGapSkeptic.downgradedItems.length + finalSkeptic.downgradedItems.length,
+    ...(threadAnalysis.is_thread ? { thread_analysis: threadAnalysis } : {}),
     version: 1,
   };
 

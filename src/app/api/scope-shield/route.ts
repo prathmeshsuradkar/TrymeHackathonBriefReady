@@ -3,6 +3,7 @@ import { requireDeveloper } from "@/lib/auth/session";
 import {
   createScopeChangeRequest,
   getFullBriefWorkspace,
+  queryPgVectorMatchesForScopeShield,
 } from "@/lib/db/brief-store";
 import { runScopeShieldComparison } from "@/lib/pipeline/scope-shield";
 import { ScopeShieldSchema } from "@/lib/schemas/brief";
@@ -47,13 +48,37 @@ export async function POST(req: NextRequest) {
       sanitizeRequestInput(parsed.data.new_request_text)
     ).redactedText;
 
+    const signedConfirmed = signedVersion.snapshot.items.filter(
+      (i) => i.status === "Confirmed"
+    );
+    const signedSections = signedVersion.snapshot.brief_sections;
+    const signedCorpus = [
+      ...signedSections.deliverables,
+      ...signedSections.features,
+      ...signedSections.constraints,
+      ...signedSections.responsibilities,
+      ...signedSections.timeline,
+      ...signedSections.objectives,
+    ]
+      .filter((l) => l.source !== "UNRESOLVED")
+      .map((l) => ({ itemId: l.item_id ?? undefined, text: l.text }));
+
+    const pgvectorMatches = await queryPgVectorMatchesForScopeShield({
+      briefId: ws.brief.id,
+      signedVersionNumber: signedVersion.version_number,
+      signedCorpus: [
+        ...signedCorpus,
+        ...signedConfirmed.map((i) => ({ text: `${i.label} ${i.quote}` })),
+      ],
+      newRequestText: cleaned,
+    });
+
     const comparison = runScopeShieldComparison({
       signedVersionNumber: signedVersion.version_number,
-      signedSections: signedVersion.snapshot.brief_sections,
-      signedConfirmedItems: signedVersion.snapshot.items.filter(
-        (i) => i.status === "Confirmed"
-      ),
+      signedSections,
+      signedConfirmedItems: signedConfirmed,
       newRequestText: cleaned,
+      pgvectorMatches,
     });
 
     const persisted = await createScopeChangeRequest({

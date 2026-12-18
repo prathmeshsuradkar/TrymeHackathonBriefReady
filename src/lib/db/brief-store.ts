@@ -6,7 +6,12 @@ import { isProductionDeployment } from "@/lib/auth/session";
 import { broadcastBriefEvent } from "@/lib/supabase/realtime";
 import { generateShareToken, hashToken } from "@/lib/security/crypto";
 import { generateBriefFromVerifiedItems } from "@/lib/pipeline/brief-writer";
-import { getChecklistForProjectType } from "@/lib/pipeline/rules-engine";
+import { getChecklistForProjectType, splitSentenceSpans } from "@/lib/pipeline/rules-engine";
+import {
+  computeConceptEmbedding,
+  fetchGeminiEmbedding256,
+  formatPgVectorLiteral,
+} from "@/lib/ml/semantic";
 import { AppError } from "@/lib/db/errors";
 import type { ScopeShieldResult } from "@/lib/pipeline/scope-shield";
 import type {
@@ -2356,6 +2361,86 @@ export async function approveMilestoneAsClient(params: {
   });
   writeLocalDb(db);
   return { milestone: updated, briefVersion: nextVersion };
+}
+
+/**
+ * Best-effort Supabase pgvector sync & semantic lookup for Scope Shield.
+ * Gracefully degrades to empty matches if migration 005 has not been applied yet
+ * or when running in local dev mode.
+ */
+export async function queryPgVectorMatchesForScopeShield(params: {
+  briefId: string;
+  signedVersionNumber: number;
+  signedCorpus: Array<{ itemId?: string; text: string }>;
+  newRequestText: string;
+}): Promise<Record<string, { text: string; similarity: number }>> {
+  const admin = createAdminSupabaseClient();
+  if (!admin) return {};
+
+  try {
+    // Check if embeddings for this signed version exist yet; if not, seed them
+    const { data: existing, error: checkErr } = await admin
+      .from("brief_item_embeddings")
+      .select("id")
+      .eq("brief_id", params.briefId)
+      .eq("version_number", params.signedVersionNumber)
+      .limit(1);
+
+    if (checkErr) {
+      // Table may not exist yet before migration 005 — fail safe
+      return {};
+    }
+
+    if (!existing || existing.length === 0) {
+      const rows = params.signedCorpus
+        .filter((entry) => entry.text.trim().length > 0)
+        .slice(0, 60)
+        .map((entry) => ({
+          brief_id: params.briefId,
+          item_id: entry.itemId ?? null,
+          version_number: params.signedVersionNumber,
+          content_text: entry.text.slice(0, 1000),
+          embedding: formatPgVectorLiteral(computeConceptEmbedding(entry.text)),
+          embedding_source: "concept_v1",
+        }));
+
+      if (rows.length > 0) {
+        await admin.from("brief_item_embeddings").insert(rows);
+      }
+    }
+
+    const spans = splitSentenceSpans(params.newRequestText);
+    const out: Record<string, { text: string; similarity: number }> = {};
+
+    for (const span of spans) {
+      const geminiVec = await fetchGeminiEmbedding256(span.text);
+      const queryVec = geminiVec || computeConceptEmbedding(span.text);
+      const { data: matches, error: rpcErr } = await admin.rpc(
+        "match_signed_brief_items",
+        {
+          p_brief_id: params.briefId,
+          p_version_number: params.signedVersionNumber,
+          p_query_embedding: formatPgVectorLiteral(queryVec),
+          p_match_threshold: 0.56,
+          p_match_count: 1,
+        }
+      );
+
+      if (!rpcErr && Array.isArray(matches) && matches.length > 0) {
+        const top = matches[0] as { content_text: string; similarity: number };
+        if (top?.content_text) {
+          out[span.text] = {
+            text: top.content_text,
+            similarity: Number(top.similarity),
+          };
+        }
+      }
+    }
+
+    return out;
+  } catch {
+    return {};
+  }
 }
 
 export async function createScopeChangeRequest(params: {

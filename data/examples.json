@@ -40,5 +40,12 @@
     "project_type": "logo",
     "description": "Logo design request with format requirements and timeline.",
     "text": "We are rebranding our fintech startup 'LedgerFlow' and need a new minimalist icon + wordmark logo. Deliverables must include SVG vector files, transparent PNGs, and light/dark versions. We need 3 initial concepts and 2 revision rounds by May 20, 2026. Budget is $1,200."
+  },
+  {
+    "id": "ex_thread_bakery",
+    "title": "Multi-Turn Client Chat Thread (With Contradictions)",
+    "project_type": "website",
+    "description": "Multi-message Slack/email thread testing speaker attribution and intra-thread contradiction detection.",
+    "text": "[10:05 AM] Maya (Client): Hi! We need a 5-page website for our bakery with a product catalogue and online enquiry form. Budget is $2,000.\n[10:12 AM] Developer: Sounds great! Should we host on Vercel with Next.js and launch by May 15, 2026?\n[10:18 AM] Maya (Client): Actually make it 8 pages instead of 5, and include Stripe checkout. Budget can go up to $3,200, and we want a modern look ASAP."
   }
 ]

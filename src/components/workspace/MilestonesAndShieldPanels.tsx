@@ -3,12 +3,14 @@
 import * as React from "react";
 import {
   CheckCircle2,
+  ClipboardCheck,
   GitCompare,
   History,
   Lock,
   Plus,
   Shield,
   ShieldAlert,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,6 +31,7 @@ import type {
 } from "@/lib/db/brief-store";
 import type { BriefItem, BriefLine, BriefSections } from "@/lib/schemas/brief";
 import type { ScopeShieldResult } from "@/lib/pipeline/scope-shield";
+import type { DeliveryVerificationResult } from "@/lib/pipeline/delivery-check";
 
 export function MilestonesBoardPanel({
   briefId,
@@ -57,6 +60,17 @@ export function MilestonesBoardPanel({
   const [updateDrafts, setUpdateDrafts] = React.useState<Record<string, string>>(
     {}
   );
+  const [openVerifyId, setOpenVerifyId] = React.useState<string | null>(null);
+  const [stagingUrls, setStagingUrls] = React.useState<Record<string, string>>(
+    {}
+  );
+  const [deliveryNotes, setDeliveryNotes] = React.useState<
+    Record<string, string>
+  >({});
+  const [verifyingId, setVerifyingId] = React.useState<string | null>(null);
+  const [verifyResults, setVerifyResults] = React.useState<
+    Record<string, DeliveryVerificationResult>
+  >({});
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
@@ -140,6 +154,37 @@ export function MilestonesBoardPanel({
       await onRefresh();
     } finally {
       setSavingId(null);
+    }
+  }
+
+  async function handleVerifyDelivery(m: MilestoneRecord) {
+    const notes = (deliveryNotes[m.id] || "").trim();
+    if (notes.length < 10) {
+      setErr("Enter at least 10 characters of delivery notes to verify.");
+      return;
+    }
+    setVerifyingId(m.id);
+    setErr(null);
+    try {
+      const res = await fetch(`/api/milestones/${m.id}/verify-delivery`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          staging_url: (stagingUrls[m.id] || "").trim(),
+          delivery_notes: notes,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErr(data.message || "Could not verify delivery.");
+        return;
+      }
+      setVerifyResults((prev) => ({
+        ...prev,
+        [m.id]: data as DeliveryVerificationResult,
+      }));
+    } finally {
+      setVerifyingId(null);
     }
   }
 
@@ -373,7 +418,128 @@ export function MilestonesBoardPanel({
                     >
                       {savingId === m.id ? "Saving..." : "Post Update"}
                     </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() =>
+                        setOpenVerifyId((prev) => (prev === m.id ? null : m.id))
+                      }
+                    >
+                      <ClipboardCheck className="h-3.5 w-3.5" />
+                      Pre-Approval Delivery Check
+                    </Button>
                   </div>
+
+                  {openVerifyId === m.id && (
+                    <div className="mt-3 rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 space-y-3 dark:border-indigo-900 dark:bg-indigo-950/20">
+                      <div className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
+                        Automated Pre-Approval Delivery Check
+                      </div>
+                      <Input
+                        value={stagingUrls[m.id] || ""}
+                        onChange={(e) =>
+                          setStagingUrls((prev) => ({
+                            ...prev,
+                            [m.id]: e.target.value,
+                          }))
+                        }
+                        placeholder="Optional public HTTPS staging URL (e.g. https://preview.example.com)"
+                        className="h-8 text-xs"
+                        aria-label={`Staging URL for ${m.title}`}
+                      />
+                      <Textarea
+                        rows={3}
+                        value={deliveryNotes[m.id] || ""}
+                        onChange={(e) =>
+                          setDeliveryNotes((prev) => ({
+                            ...prev,
+                            [m.id]: e.target.value,
+                          }))
+                        }
+                        placeholder="Describe implemented deliverables, PR summary, or shipped features to check against confirmed brief items..."
+                        className="min-h-[72px] text-xs"
+                        aria-label={`Delivery notes for ${m.title}`}
+                      />
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Button
+                          size="sm"
+                          disabled={verifyingId === m.id}
+                          onClick={() => handleVerifyDelivery(m)}
+                        >
+                          <ClipboardCheck className="h-3.5 w-3.5" />
+                          {verifyingId === m.id
+                            ? "Verifying..."
+                            : "Verify Against Scope"}
+                        </Button>
+                        {verifyResults[m.id] && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() =>
+                              setUpdateDrafts((prev) => ({
+                                ...prev,
+                                [m.id]: verifyResults[m.id].summary_line,
+                              }))
+                            }
+                          >
+                            Attach Summary to Update
+                          </Button>
+                        )}
+                      </div>
+
+                      {verifyResults[m.id] && (
+                        <div className="space-y-2 pt-1 text-xs">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge
+                              variant={
+                                verifyResults[m.id].readiness ===
+                                "ready_for_client_approval"
+                                  ? "confirmed"
+                                  : verifyResults[m.id].readiness ===
+                                      "review_recommended"
+                                    ? "unclear"
+                                    : "missing"
+                              }
+                            >
+                              {verifyResults[m.id].coverage_score}% Scope
+                              Coverage
+                            </Badge>
+                            <span className="text-slate-600 dark:text-slate-300">
+                              {verifyResults[m.id].summary_line}
+                            </span>
+                          </div>
+                          <div className="space-y-1.5">
+                            {verifyResults[m.id].checks.map((chk, idx) => (
+                              <div
+                                key={idx}
+                                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 dark:border-slate-800 dark:bg-[#0B1120]"
+                              >
+                                <div className="space-y-0.5">
+                                  <div className="font-medium text-slate-900 dark:text-white">
+                                    {chk.label}
+                                  </div>
+                                  <div className="text-[11px] text-slate-500">
+                                    {chk.evidence}
+                                  </div>
+                                </div>
+                                <Badge
+                                  variant={
+                                    chk.status === "verified"
+                                      ? "confirmed"
+                                      : chk.status === "needs_manual_check"
+                                        ? "unclear"
+                                        : "missing"
+                                  }
+                                >
+                                  {formatStatusLabel(chk.status)}
+                                </Badge>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             ))
@@ -567,6 +733,15 @@ export function ScopeShieldPanel({
                   <Badge variant="confirmed">
                     {result.in_scope_count} In scope
                   </Badge>
+                  {(result.semantic_matches_count ?? 0) > 0 && (
+                    <Badge variant="possible">
+                      <Sparkles className="h-3 w-3" />
+                      {result.semantic_matches_count} Semantic match
+                    </Badge>
+                  )}
+                  {result.pgvector_enabled && (
+                    <Badge variant="neutral">pgvector active</Badge>
+                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -579,17 +754,27 @@ export function ScopeShieldPanel({
                         <span className="font-medium text-slate-900 dark:text-white">
                           {item.clause}
                         </span>
-                        <Badge
-                          variant={
-                            item.classification === "in_scope"
-                              ? "confirmed"
-                              : item.classification === "modified_requirement"
-                                ? "unclear"
-                                : "missing"
-                          }
-                        >
-                          {item.badge}
-                        </Badge>
+                        <div className="flex items-center gap-1.5">
+                          {item.match_method && item.match_method !== "none" && (
+                            <Badge variant="neutral">
+                              {item.match_method}
+                              {typeof item.semantic_similarity === "number"
+                                ? ` ${Math.round(item.semantic_similarity * 100)}%`
+                                : ""}
+                            </Badge>
+                          )}
+                          <Badge
+                            variant={
+                              item.classification === "in_scope"
+                                ? "confirmed"
+                                : item.classification === "modified_requirement"
+                                  ? "unclear"
+                                  : "missing"
+                            }
+                          >
+                            {item.badge}
+                          </Badge>
+                        </div>
                       </div>
                       <p className="mt-1 text-slate-500">{item.reason}</p>
                     </div>

@@ -153,13 +153,13 @@ export function LandingInteractivePreview() {
   return (
     <Card
       id="interactive-example"
-      className="overflow-hidden border-slate-200/90 shadow-lg dark:border-slate-800"
+      className="overflow-hidden border-slate-200/90 bg-white/95 shadow-2xl dark:border-white/10 dark:bg-[#0b0d17]/90 backdrop-blur-xl"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/80 px-4 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-900/70">
-        <div className="flex items-center gap-2 font-medium text-slate-700 dark:text-slate-300">
-          <ShieldCheck className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-          <span>Interactive Sample Fixture (Bakery Demo Request)</span>
-          <Badge variant="neutral">Example Data</Badge>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/80 px-4 py-2.5 text-xs dark:border-white/10 dark:bg-white/[0.03]">
+        <div className="flex items-center gap-2 font-medium text-slate-700 dark:text-slate-200">
+          <ShieldCheck className="h-4 w-4 text-cyan-500 dark:text-cyan-400" />
+          <span>Interactive Sample — Bakery Request</span>
+          <Badge variant="neutral">Live Preview</Badge>
         </div>
         <div className="flex items-center gap-2">
           <Badge variant="confirmed">3 Confirmed</Badge>
@@ -168,19 +168,19 @@ export function LandingInteractivePreview() {
         </div>
       </div>
 
-      <div className="grid divide-y divide-slate-200 dark:divide-slate-800 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+      <div className="grid divide-y divide-slate-200 dark:divide-white/10 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
         {/* Left: Original Request + Proof Trail Preview */}
         <div className="p-5 space-y-4">
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Original Client Request (Verbatim Source)
             </p>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm leading-7 text-slate-800 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-200">
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm leading-7 text-slate-800 dark:border-white/10 dark:bg-[#06070c] dark:text-slate-200">
               {renderHighlighted()}
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 text-xs space-y-2 dark:border-slate-800 dark:bg-[#0B1120]">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 text-xs space-y-2 dark:border-white/10 dark:bg-[#06070c]">
             <div className="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200">
               <FileSearch className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
               Selected Brief Line &amp; Proof Trail

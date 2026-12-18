@@ -22,19 +22,19 @@
 }
 
 .dark {
-  --bg-page: #0b1120;
-  --bg-card: #111827;
-  --bg-subtle: #1e293b;
+  --bg-page: #06070c;
+  --bg-card: #0c0e17;
+  --bg-subtle: #131726;
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --border-color: #1f2937;
+  --border-color: #1c2135;
   --accent: #6366f1;
   --accent-hover: #818cf8;
   --status-confirmed: #22c55e;
   --status-unclear: #f59e0b;
   --status-missing: #ef4444;
-  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.45);
 }
 
 html {
@@ -50,6 +50,10 @@ body {
 
 code, pre, .font-mono {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
 }
 
 :focus-visible {
@@ -68,6 +72,39 @@ code, pre, .font-mono {
 
 .animate-pulse-highlight {
   animation: pulseHighlight 1.2s ease-in-out 2;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.holo-card {
+  background: linear-gradient(
+    130deg,
+    #22d3ee 0%,
+    #60a5fa 28%,
+    #818cf8 56%,
+    #c084fc 80%,
+    #f472b6 100%
+  );
+  box-shadow:
+    0 24px 80px -16px rgba(99, 102, 241, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset;
 }
 
 @media (prefers-reduced-motion: reduce) {

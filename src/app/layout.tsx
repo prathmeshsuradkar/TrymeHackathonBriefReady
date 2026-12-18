@@ -3,9 +3,9 @@ import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BriefReady — Turn Unclear Requests Into Clear Project Briefs",
+  title: "BriefReady — Turn Unclear Requests Into Verified Project Briefs",
   description:
-    "Evidence-first AI project brief review and live client collaboration platform. Never present an assumption as a fact.",
+    "Evidence-first AI project brief review, live zero-account client clarification, and Scope Shield protection.",
 };
 
 export default function RootLayout({

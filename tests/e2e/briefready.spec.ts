@@ -8,10 +8,10 @@ test.describe("BriefReady E2E User Journeys, Realtime/Polling & Accessibility", 
     await page.goto("/");
     await expect(
       page.getByRole("heading", {
-        name: /Turn Unclear Requests Into Clear Project Briefs/i,
+        name: /Project briefs engineered for the verified age/i,
       })
     ).toBeVisible();
-    await expect(page.getByText(/Example Data/i)).toBeVisible();
+    await expect(page.getByText(/Live Preview/i)).toBeVisible();
 
     const landingAxe = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa"])

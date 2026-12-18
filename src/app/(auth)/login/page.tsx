@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { BriefReadyLogo, ThemeToggle } from "@/components/layout/Navbar";
+import { JudgeDemoButton } from "@/components/auth/JudgeDemoButton";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -153,6 +154,18 @@ export default function LoginPage() {
                 {loading ? "Signing in..." : "Log in"}
               </Button>
             </form>
+
+            <div className="mt-5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3.5 text-center space-y-2.5">
+              <p className="text-xs text-slate-600 dark:text-slate-300">
+                <strong>Hackathon Judge?</strong> Open the pre-seeded live
+                workspace in one click—no registration needed.
+              </p>
+              <JudgeDemoButton
+                label="Instant Judge Demo Access"
+                variant="glow"
+                className="w-full"
+              />
+            </div>
 
             <p className="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
               Don&apos;t have an account?{" "}

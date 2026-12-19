@@ -219,7 +219,8 @@ function detectThreadContradictions(
   for (const turn of clientTurns) {
     const budgetMatch = turn.body.match(/\$\s?([\d,]+(?:\.\d{1,2})?)/);
     if (budgetMatch) {
-      const amt = budgetMatch[1].replace(/,/g, "");
+      const cleanRaw = budgetMatch[0].replace(/[,.;:!?]+$/, "");
+      const amt = budgetMatch[1].replace(/,/g, "").replace(/\.$/, "");
       if (
         firstBudget &&
         firstBudget.amt !== amt &&
@@ -235,13 +236,13 @@ function detectThreadContradictions(
             earlier_speaker: firstBudget.turn.speaker,
             later_speaker: turn.speaker,
             earlier_value: firstBudget.raw,
-            later_value: budgetMatch[0],
-            summary: `Turn ${firstBudget.turn.index} (${firstBudget.turn.speaker}) mentioned budget ${firstBudget.raw}, while Turn ${turn.index} (${turn.speaker}) mentioned ${budgetMatch[0]}.`,
-            question: `Earlier in the thread budget was ${firstBudget.raw}, and later ${budgetMatch[0]}. Which budget cap should the brief lock?`,
+            later_value: cleanRaw,
+            summary: `Turn ${firstBudget.turn.index} (${firstBudget.turn.speaker}) mentioned budget ${firstBudget.raw}, while Turn ${turn.index} (${turn.speaker}) mentioned ${cleanRaw}.`,
+            question: `Earlier in the thread budget was ${firstBudget.raw}, and later ${cleanRaw}. Which budget cap should the brief lock?`,
           });
         }
       } else if (!firstBudget) {
-        firstBudget = { turn, amt, raw: budgetMatch[0] };
+        firstBudget = { turn, amt, raw: cleanRaw };
       }
     }
   }

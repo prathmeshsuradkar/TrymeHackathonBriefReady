@@ -386,8 +386,20 @@ export function SettingsClient() {
             <CardContent className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
               <div className="flex items-center justify-between">
                 <span>Auth &amp; Storage Mode</span>
-                <Badge variant={mode === "supabase" ? "confirmed" : "indigo"}>
-                  {mode === "supabase" ? "Supabase Cloud" : "Local Dev Mode"}
+                <Badge
+                  variant={
+                    loading
+                      ? "neutral"
+                      : mode === "supabase"
+                        ? "confirmed"
+                        : "indigo"
+                  }
+                >
+                  {loading
+                    ? "Checking..."
+                    : mode === "supabase"
+                      ? "Supabase Cloud"
+                      : "Local Dev Mode"}
                 </Badge>
               </div>
               <p className="leading-relaxed text-slate-500 dark:text-slate-400">

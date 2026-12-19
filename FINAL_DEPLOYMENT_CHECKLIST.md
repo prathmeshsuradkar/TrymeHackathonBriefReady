@@ -8,31 +8,39 @@
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Public | Supabase Auth & Realtime Broadcast client key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | **Server-Only** | Server-side DB mutations & share-code validation |
 | `NEXT_PUBLIC_APP_URL` | Yes | Public | Canonical domain for generated `/c/[code]` share URLs |
-| `GROQ_API_KEY` | Optional (Recommended) | **Server-Only** | Primary LLM extractor (falls back to Gemini/Rules if unset) |
-| `GROQ_MODEL` | Optional | **Server-Only** | Default: `llama-3.3-70b-versatile` |
-| `GEMINI_API_KEY` | Optional (Recommended) | **Server-Only** | Secondary failover LLM extractor |
-| `GEMINI_MODEL` | Optional | **Server-Only** | Default: `gemini-2.5-flash` |
+| `GEMINI_API_KEY` | Optional (Recommended) | **Server-Only** | Active LLM extractor, i18n translation, audio/PDF multimodal, and Help Chat |
+| `GEMINI_MODEL` | Optional | **Server-Only** | Default: `gemini-flash-lite-latest` |
+| `GROQ_API_KEY` | Optional | **Server-Only** | Optional primary LLM extractor ahead of Gemini |
+| `GROQ_MODEL` | Optional | **Server-Only** | Default: `qwen/qwen3.8-27b` |
+| `GMAIL_USER` | Optional | **Server-Only** | Direct Gmail SMTP sender email |
+| `GMAIL_APP_PASSWORD` | Optional | **Server-Only** | Direct Gmail SMTP app password (falls back to Gmail compose / webhook if unset) |
 | `HEALTHCHECK_SECRET` | Optional | **Server-Only** | Unlocks extended diagnostic fields on `/api/health` |
 
 ---
 
-## 2. Verified Free-Tier Provider Limits (`TD-13` — Checked 2026-12-13)
-
-| Provider | Tier | Verified Official Limits | Project Safeguards |
-| :--- | :--- | :--- | :--- |
-| **Groq API** | Free Tier | ~30 RPM, ~1,000 RPD, ~8,000 TPM, ~200,000 TPD per model/org (subject to console updates; TPM counts input+output). | Compact prompts, SHA-256 cache, 12s timeout, 1 retry, Gemini failover, TS rules fallback. |
-| **Google AI Studio (Gemini)** | Free Tier | Project-specific RPM/TPM/RPD caps resetting midnight PT; free-tier inputs may be used by Google to improve products. | Automatic email/phone redaction before calls; privacy warning on `/briefs/new`; rules fallback on 429. |
-| **Supabase** | Free Tier | 2 active projects, 500 MB Postgres DB, 5 GB uncached egress/mo, 50,000 MAU, 200 concurrent Realtime connections, 2M Realtime messages/mo, **pauses after 7 days inactivity**, **no automated backups**. | Daily `.github/workflows/keep-alive.yml` ping to `/api/health`; 5s polling fallback; `scripts/backup-supabase.mjs`. |
-| **Vercel** | Hobby Plan | Non-commercial use only; 100 GB Fast Data Transfer, 1M edge/function invocations, 4 CPU-hrs/mo, 360 GB-hrs provisioned memory. | Zero Python server, zero ONNX, lean serverless routes, static marketing assets. |
+## 2. Live Deployment Status
+- **Production URL:** `https://briefready-five-psi.vercel.app`
+- **Public GitHub Repo:** `https://github.com/prathmeshsuradkar/TrymeHackathonBriefReady`
+- **Vercel Hobby Function Cap:** All `/api/*` endpoints consolidated behind `src/app/api/[...slug]/route.ts` and `/auth/*` behind `src/app/auth/[action]/route.ts`.
+- **Supabase Cloud DB:** `qaawocsaokhlrcgfrmpq` — migrations `001`–`004` applied; migrations `005` (`pgvector`) & `006` (templates/notifications) ready in `supabase/migrations/` with safe runtime fallbacks until applied in SQL Editor.
 
 ---
 
-## 3. Pre-Production Gate Checklist
-- [x] `supabase/migrations/001_initial_schema.sql` & `002_atomic_rpcs_and_scope_shield.sql` reviewed and non-destructive.
-- [x] Unsigned local auth & filesystem JSON DB disabled automatically in Vercel production.
-- [x] `npm run lint` passes with 0 errors and 0 warnings.
-- [x] `npm run typecheck` passes cleanly.
-- [x] `npm test` (Vitest unit + integration) passes.
-- [x] `npm run evaluate:pipeline` passes 30/30 test cases with 0 false `Confirmed` labels.
+## 3. Verified Free-Tier Provider Limits
+- **Groq API (Free):** ~30 RPM, ~1,000 RPD, ~8,000 TPM (optional; skipped immediately when unset).
+- **Google AI Studio / Gemini (Free):** Project-specific RPM/TPM/RPD; emails/phones redacted before every call.
+- **Supabase (Free):** 500 MB DB, 5 GB egress/mo, pauses after 7 days inactivity (mitigated by `.github/workflows/keep-alive.yml`).
+- **Vercel (Hobby):** Non-commercial use, max 12 Serverless Functions per deployment.
+
+---
+
+## 4. Pre-Submission Verification Checklist
+- [x] `npm run lint` passes with 0 errors.
+- [x] `npm run typecheck` passes with 0 errors.
+- [x] `npm test` (Vitest) passes — 6 files, 30/30 tests.
+- [x] `npm run evaluate:pipeline` passes — 30/30 cases, 0 false `Confirmed` labels, 92 verified quotes.
 - [x] `npm run build` succeeds cleanly.
-- [ ] **External:** Configure live Supabase project, apply SQL migrations `001` and `002`, set Vercel env vars, deploy, and set `BRIEFLENS_APP_URL` GitHub Actions secret.
+- [x] Live production deployment `https://briefready-five-psi.vercel.app` serves HTTP 200 on `/`, `/features`, `/workflow`, `/security`, `/login`, `/signup`, `/reset-password`, and `/api/health` (`"database":"connected"`).
+- [x] One-click **Instant Judge Demo** creates a real Supabase session and seeds demo briefs idempotently.
+- [x] Public GitHub repository is up to date.
+- [ ] **Optional in Supabase Dashboard:** Run `005_pgvector_semantic_matching.sql` and `006_templates_and_notifications.sql` in SQL Editor; enable Google OAuth provider under Authentication → Providers if you want Google Sign-In active.

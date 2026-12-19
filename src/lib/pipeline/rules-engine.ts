@@ -149,11 +149,14 @@ export function extractItemsByRules(text: string): BriefItem[] {
   const seenKeys = new Set<string>();
   const spans = splitSentenceSpans(text);
 
-  // 1. Date extraction via chrono-node
+  // 1. Date extraction via chrono-node (skip bracketed chat timestamps like [10:05 AM])
   const parsedDates = chrono.parse(text);
   for (const d of parsedDates) {
     const quote = text.slice(d.index, d.index + d.text.length);
     if (!quote.trim() || seenKeys.has(`date:${d.index}`)) continue;
+    const beforeChar = d.index > 0 ? text[d.index - 1] : "";
+    const afterChar = text[d.index + quote.length] || "";
+    if (beforeChar === "[" && afterChar === "]") continue;
     seenKeys.add(`date:${d.index}`);
     items.push({
       status: "Confirmed",

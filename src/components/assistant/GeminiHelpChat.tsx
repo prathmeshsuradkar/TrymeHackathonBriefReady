@@ -20,6 +20,32 @@ const STARTER_PROMPTS = [
   "How do I upload a PDF or audio note?",
 ];
 
+function renderChatMessage(text: string): React.ReactNode {
+  const lines = text.split("\n");
+  return lines.map((line, lineIdx) => {
+    const cleanLine = line.replace(/^\s*[*•-]\s+/, "• ");
+    const parts = cleanLine.split(/(\*\*[^*]+\*\*)/g);
+    return (
+      <span key={lineIdx} className="block">
+        {parts.map((part, pIdx) => {
+          if (part.startsWith("**") && part.endsWith("**")) {
+            return (
+              <strong key={pIdx} className="font-semibold">
+                {part.slice(2, -2)}
+              </strong>
+            );
+          }
+          return (
+            <React.Fragment key={pIdx}>
+              {part.replace(/(^|\s)\*([^*]+)\*(?=\s|[.,!?:;]|$)/g, "$1$2")}
+            </React.Fragment>
+          );
+        })}
+      </span>
+    );
+  });
+}
+
 export function GeminiHelpChat() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
@@ -135,7 +161,11 @@ export function GeminiHelpChat() {
                     : "mr-4 border border-slate-200 bg-slate-50 text-slate-800 dark:border-white/10 dark:bg-[#06070c] dark:text-slate-200"
                 )}
               >
-                <p className="whitespace-pre-wrap">{m.content}</p>
+                <div className="space-y-1">
+                  {m.role === "assistant"
+                    ? renderChatMessage(m.content)
+                    : m.content}
+                </div>
                 {m.provider && (
                   <Badge variant="neutral" className="mt-1.5 text-[10px]">
                     {m.provider === "gemini" ? "Gemini AI" : "Quick Help"}

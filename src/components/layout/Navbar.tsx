@@ -74,6 +74,32 @@ export function AppNavbar({
   const router = useRouter();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [clientEmail, setClientEmail] = React.useState<string | null>(
+    userEmail ?? null
+  );
+
+  React.useEffect(() => {
+    if (userEmail !== undefined) {
+      setClientEmail(userEmail);
+      return;
+    }
+    let cancelled = false;
+    fetch("/api/auth/local")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.authenticated && data?.user?.email) {
+          setClientEmail(data.user.email as string);
+        }
+      })
+      .catch(() => {
+        // ignore unauthenticated check errors
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [userEmail]);
+
+  const effectiveEmail = userEmail !== undefined ? userEmail : clientEmail;
 
   async function handleLogout() {
     if (isSupabaseConfigured()) {
@@ -81,11 +107,12 @@ export function AppNavbar({
       await supabase?.auth.signOut();
     }
     await fetch("/api/auth/local", { method: "DELETE" });
+    setClientEmail(null);
     router.push("/login");
     router.refresh();
   }
 
-  const navLinks = userEmail
+  const navLinks = effectiveEmail
     ? [
         { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
         { href: "/briefs/new", label: "New Brief", icon: Plus },
@@ -114,7 +141,7 @@ export function AppNavbar({
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
           <BriefReadyLogo />
-          {userEmail && (
+          {effectiveEmail && (
             <nav
               aria-label="Primary navigation"
               className="hidden items-center gap-1 md:flex"
@@ -144,7 +171,7 @@ export function AppNavbar({
           )}
         </div>
 
-        {!userEmail && (
+        {!effectiveEmail && (
           <nav
             aria-label="Public navigation"
             className="hidden items-center gap-6 md:flex"
@@ -171,10 +198,10 @@ export function AppNavbar({
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          {userEmail ? (
+          {effectiveEmail ? (
             <>
               <span className="hidden text-xs text-slate-500 dark:text-slate-400 lg:inline">
-                {userEmail}
+                {effectiveEmail}
               </span>
               <Link href="/briefs/new">
                 <Button size="sm">
@@ -203,7 +230,7 @@ export function AppNavbar({
           aria-label="Mobile navigation"
           className="border-t border-slate-200 bg-white px-4 py-3 space-y-1 dark:border-white/10 dark:bg-[#0c0e17] md:hidden"
         >
-          {userEmail ? (
+          {effectiveEmail ? (
             <>
               {navLinks.map((item) => {
                 const Icon = item.icon;
@@ -225,7 +252,7 @@ export function AppNavbar({
                 className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
               >
                 <LogOut className="h-4 w-4" />
-                Log out ({userEmail})
+                Log out ({effectiveEmail})
               </button>
             </>
           ) : (

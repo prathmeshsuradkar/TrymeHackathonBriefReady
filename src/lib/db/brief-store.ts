@@ -2614,11 +2614,20 @@ export async function createScopeChangeRequest(params: {
 
 export async function updateScopeChangeRequestStatus(params: {
   changeRequestId: string;
-  userId: string;
+  userId?: string;
+  briefIdForClient?: string;
+  actorType?: "developer" | "client";
   status: "proposed" | "accepted" | "rejected";
   changeRequestNote?: string;
 }): Promise<{ changeRequest: ChangeRequestRecord; briefVersion: number }> {
-  const { changeRequestId, userId, status, changeRequestNote } = params;
+  const {
+    changeRequestId,
+    userId,
+    briefIdForClient,
+    actorType = "developer",
+    status,
+    changeRequestNote,
+  } = params;
   const timestamp = nowIso();
   const admin = createAdminSupabaseClient();
 
@@ -2633,7 +2642,21 @@ export async function updateScopeChangeRequestStatus(params: {
       throw new AppError("NOT_FOUND", "Change request not found.", 404);
     }
 
-    const ws = await getFullBriefWorkspace(existing.brief_id, userId);
+    if (actorType === "client" && existing.brief_id !== briefIdForClient) {
+      throw new AppError("FORBIDDEN", "Share code does not match this change request.", 403);
+    }
+    if (actorType === "client" && existing.status !== "proposed") {
+      throw new AppError(
+        "CONFLICT",
+        "Only proposed change requests can be responded to by clients.",
+        409
+      );
+    }
+
+    const ws = await getFullBriefWorkspace(
+      existing.brief_id,
+      actorType === "developer" ? userId : undefined
+    );
     const updatedBrief = await atomicUpdateBriefInSupabase({
       briefId: ws.brief.id,
       expectedVersion: ws.brief.version,
@@ -2644,7 +2667,7 @@ export async function updateScopeChangeRequestStatus(params: {
       status,
       updated_at: timestamp,
     };
-    if (changeRequestNote) {
+    if (changeRequestNote && actorType === "developer") {
       patchFields.change_request_note = changeRequestNote;
     }
     if (status === "proposed" && !existing.developer_confirmed_at) {
@@ -2665,8 +2688,8 @@ export async function updateScopeChangeRequestStatus(params: {
     const { error: auditErr } = await admin.from("audit_log").insert({
       id: uuid(),
       brief_id: ws.brief.id,
-      actor_type: "developer",
-      actor_label: "Developer",
+      actor_type: actorType,
+      actor_label: actorType === "client" ? "Client" : "Developer",
       action: `scope_shield.status_${status}`,
       entity_type: "scope_change",
       entity_id: changeRequestId,
@@ -2696,15 +2719,29 @@ export async function updateScopeChangeRequestStatus(params: {
   }
   const existing = list[idx];
   const bIdx = db.briefs.findIndex((b) => b.id === existing.brief_id);
-  if (bIdx === -1 || db.briefs[bIdx].user_id !== userId) {
+  if (
+    bIdx === -1 ||
+    (actorType === "developer" && db.briefs[bIdx].user_id !== userId) ||
+    (actorType === "client" && existing.brief_id !== briefIdForClient)
+  ) {
     throw new AppError("FORBIDDEN", "Forbidden.", 403);
+  }
+  if (actorType === "client" && existing.status !== "proposed") {
+    throw new AppError(
+      "CONFLICT",
+      "Only proposed change requests can be responded to by clients.",
+      409
+    );
   }
 
   const nextVersion = db.briefs[bIdx].version + 1;
   const updated: ChangeRequestRecord = {
     ...existing,
     status,
-    change_request_note: changeRequestNote || existing.change_request_note,
+    change_request_note:
+      changeRequestNote && actorType === "developer"
+        ? changeRequestNote
+        : existing.change_request_note,
     developer_confirmed_at:
       status === "proposed" && !existing.developer_confirmed_at
         ? timestamp
@@ -2722,8 +2759,8 @@ export async function updateScopeChangeRequestStatus(params: {
   db.audit_log.push({
     id: uuid(),
     brief_id: existing.brief_id,
-    actor_type: "developer",
-    actor_label: "Developer",
+    actor_type: actorType,
+    actor_label: actorType === "client" ? "Client" : "Developer",
     action: `scope_shield.status_${status}`,
     entity_type: "scope_change",
     entity_id: changeRequestId,

@@ -159,7 +159,7 @@ test.describe("BriefReady E2E User Journeys, Realtime/Polling & Accessibility", 
     await devPage.getByRole("button", { name: /Create Milestone/i }).click();
     await expect(devPage.getByText("Phase 1: Bakery Launch")).toBeVisible();
 
-    // 7. Scope Shield checks new post-sign-off request & confirms change note
+    // 7. Scope Shield checks new post-sign-off request & confirms change note -> Client accepts on portal
     await devPage.getByRole("tab", { name: /Scope Shield/i }).click();
     await devPage
       .getByLabel("New post-approval client request")
@@ -174,6 +174,15 @@ test.describe("BriefReady E2E User Journeys, Realtime/Polling & Accessibility", 
       .getByRole("button", { name: /Confirm & Propose Change Note/i })
       .click();
     await expect(devPage.getByText(/Proposed/i).first()).toBeVisible();
+
+    await clientPage.reload();
+    await expect(
+      clientPage.getByRole("button", { name: /Accept Change Request/i })
+    ).toBeVisible();
+    await clientPage
+      .getByRole("button", { name: /Accept Change Request/i })
+      .click();
+    await expect(clientPage.getByText(/^Accepted$/i).first()).toBeVisible();
 
     // 8. Verify PDF & Markdown exports work (HTTP 200 & non-empty)
     const briefId = devPage.url().split("/briefs/")[1]?.split("?")[0];
@@ -194,11 +203,16 @@ test.describe("BriefReady E2E User Journeys, Realtime/Polling & Accessibility", 
     await clientPage.reload();
     await expect(clientPage.getByText(/Link Unavailable/i)).toBeVisible();
 
-    // 10. Keyboard navigation check on Settings page
+    // 10. Keyboard navigation check on Settings page & public pages smoke check
     await devPage.goto("/settings");
     await devPage.keyboard.press("Tab");
     await expect(
-      devPage.getByRole("heading", { name: /Profile & Settings/i })
+      devPage.getByRole("heading", { name: /Profile.*Gmail Alerts/i })
+    ).toBeVisible();
+
+    await devPage.goto("/workflow");
+    await expect(
+      devPage.getByRole("button", { name: /Run 6-Stage Pipeline Live/i })
     ).toBeVisible();
 
     await clientContext.close();

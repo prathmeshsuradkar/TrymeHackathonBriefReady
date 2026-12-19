@@ -11,7 +11,6 @@ import { AppNavbar } from "@/components/layout/Navbar";
 import { StarfieldBackground } from "@/components/landing/StarfieldBackground";
 import { JudgeDemoButton } from "@/components/auth/JudgeDemoButton";
 import { Button } from "@/components/ui/button";
-import { getAuthenticatedDeveloper } from "@/lib/auth/session";
 
 const CONTROLS = [
   {
@@ -46,14 +45,12 @@ const CONTROLS = [
   },
 ];
 
-export default async function SecurityPage() {
-  const user = await getAuthenticatedDeveloper();
-
+export default function SecurityPage() {
   return (
     <div className="relative min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
       <StarfieldBackground />
       <div className="relative z-10 flex min-h-screen flex-col">
-        <AppNavbar userEmail={user?.email} />
+        <AppNavbar />
 
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-14 sm:px-6 space-y-10">
           <div className="mx-auto max-w-2xl text-center space-y-3">

@@ -271,6 +271,7 @@ export type ScopeShieldStatus = z.infer<typeof ScopeShieldStatusSchema>;
 export const ScopeShieldPatchSchema = z.object({
   status: z.enum(["proposed", "accepted", "rejected"]),
   change_request_note: z.string().trim().min(5).max(5000).optional(),
+  code: z.string().min(10).max(200).optional(),
 });
 
 export const ProfileUpdateSchema = z.object({

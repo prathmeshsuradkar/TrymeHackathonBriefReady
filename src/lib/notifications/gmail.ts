@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import tls from "tls";
 import {
   appendNotificationLog,
   getNotificationPrefsForDeveloper,
@@ -48,6 +48,87 @@ export function buildGmailComposeUrl(params: {
     body: params.body,
   });
   return `https://mail.google.com/mail/?${query.toString()}`;
+}
+
+/**
+ * Lightweight zero-dependency TLS SMTP client for smtp.gmail.com:465.
+ */
+async function sendGmailSmtpTls(params: {
+  host: string;
+  port: number;
+  user: string;
+  pass: string;
+  to: string;
+  subject: string;
+  text: string;
+}): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const socket = tls.connect(
+      { host: params.host, port: params.port, servername: params.host },
+      () => {
+        // connected
+      }
+    );
+    socket.setTimeout(7000);
+
+    const safeSubject = params.subject.replace(/[\r\n]+/g, " ");
+    const safeTo = params.to.replace(/[\r\n<>]+/g, "");
+    const safeUser = params.user.replace(/[\r\n<>]+/g, "");
+
+    const commands = [
+      `EHLO briefready.app`,
+      `AUTH LOGIN`,
+      Buffer.from(safeUser, "utf8").toString("base64"),
+      Buffer.from(params.pass, "utf8").toString("base64"),
+      `MAIL FROM:<${safeUser}>`,
+      `RCPT TO:<${safeTo}>`,
+      `DATA`,
+      [
+        `From: BriefReady Alerts <${safeUser}>`,
+        `To: <${safeTo}>`,
+        `Subject: ${safeSubject}`,
+        `MIME-Version: 1.0`,
+        `Content-Type: text/plain; charset=utf-8`,
+        ``,
+        params.text.replace(/\r?\n\./g, "\r\n.."),
+        `.`,
+      ].join("\r\n"),
+      `QUIT`,
+    ];
+
+    let step = 0;
+    let buffer = "";
+
+    socket.on("data", (chunk) => {
+      buffer += chunk.toString("utf8");
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || "";
+
+      for (const line of lines) {
+        if (!line || /^\d{3}-/.test(line)) continue;
+        const code = Number(line.slice(0, 3));
+        if (Number.isNaN(code) || code >= 400) {
+          socket.destroy();
+          reject(new Error(`SMTP error: ${line}`));
+          return;
+        }
+        if (step < commands.length) {
+          socket.write(`${commands[step]}\r\n`);
+          step += 1;
+        } else {
+          socket.end();
+          resolve();
+          return;
+        }
+      }
+    });
+
+    socket.on("timeout", () => {
+      socket.destroy();
+      reject(new Error("SMTP connection timed out"));
+    });
+    socket.on("error", (err) => reject(err));
+  });
 }
 
 export async function dispatchBriefNotification(params: {
@@ -111,23 +192,16 @@ export async function dispatchBriefNotification(params: {
     let deliveryStatus: NotificationLogRecord["delivery_status"] = "logged_ready";
     let deliveryMethod = "gmail_compose";
 
-    // 1. Real Gmail SMTP delivery if server credentials are configured
     const gmailUser = process.env.GMAIL_USER || process.env.SMTP_USER;
     const gmailPass = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS;
 
     if (recipient && gmailUser && gmailPass) {
       try {
-        const transporter = nodemailer.createTransport({
+        await sendGmailSmtpTls({
           host: process.env.SMTP_HOST || "smtp.gmail.com",
           port: Number(process.env.SMTP_PORT || 465),
-          secure: true,
-          auth: {
-            user: gmailUser,
-            pass: gmailPass,
-          },
-        });
-        await transporter.sendMail({
-          from: `BriefReady Alerts <${gmailUser}>`,
+          user: gmailUser,
+          pass: gmailPass,
           to: recipient,
           subject,
           text: bodyText,
@@ -139,7 +213,6 @@ export async function dispatchBriefNotification(params: {
       }
     }
 
-    // 2. Optional Google Apps Script / Webhook Gmail relay configured by developer
     if (
       deliveryStatus === "logged_ready" &&
       prefs.webhook_url &&

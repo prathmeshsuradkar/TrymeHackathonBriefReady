@@ -1,4 +1,4 @@
-import { extractText } from "unpdf";
+import zlib from "zlib";
 import { redactSensitivePII, sanitizeRequestInput } from "@/lib/security/redact";
 
 export type IngestSourceType = "text" | "pdf" | "audio";
@@ -7,7 +7,7 @@ export interface ExtractedDocumentResult {
   text: string;
   filename: string;
   source_type: IngestSourceType;
-  provider: "utf8" | "unpdf" | "gemini_multimodal";
+  provider: "utf8" | "pdf_stream" | "gemini_multimodal";
   pages?: number;
   redactions_count: number;
 }
@@ -27,6 +27,64 @@ const AUDIO_MIME_BY_EXT: Record<string, string> = {
 function getLowerExt(filename: string): string {
   const idx = filename.lastIndexOf(".");
   return idx >= 0 ? filename.slice(idx).toLowerCase() : "";
+}
+
+/**
+ * Lightweight zero-dependency PDF text stream extractor (handles uncompressed
+ * and FlateDecode text operators). Complex/scanned PDFs fall back to Gemini multimodal.
+ */
+function extractPdfTextFallback(buffer: Buffer): { text: string; pages: number } {
+  const rawLatin = buffer.toString("latin1");
+  const pageMatches = rawLatin.match(/\/Type\s*\/Page\b/g);
+  const pages = pageMatches ? pageMatches.length : 1;
+
+  const chunks: string[] = [];
+  const collectOperators = (content: string) => {
+    const tjMatches = content.match(/\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj/g) || [];
+    for (const m of tjMatches) {
+      const inner = m.replace(/\)\s*Tj$/, "").slice(1);
+      chunks.push(
+        inner
+          .replace(/\\n/g, "\n")
+          .replace(/\\r/g, " ")
+          .replace(/\\([()\\])/g, "$1")
+      );
+    }
+    const tjArrays = content.match(/\[(.*?)\]\s*TJ/g) || [];
+    for (const arr of tjArrays) {
+      const parts = arr.match(/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g) || [];
+      if (parts.length > 0) {
+        chunks.push(
+          parts
+            .map((p) =>
+              p
+                .slice(1, -1)
+                .replace(/\\n/g, "\n")
+                .replace(/\\([()\\])/g, "$1")
+            )
+            .join("")
+        );
+      }
+    }
+  };
+
+  // Scan raw content and FlateDecode streams
+  collectOperators(rawLatin);
+  const streamRegex = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+  let match: RegExpExecArray | null;
+  while ((match = streamRegex.exec(rawLatin)) !== null) {
+    try {
+      const inflated = zlib.inflateSync(Buffer.from(match[1], "latin1")).toString("latin1");
+      collectOperators(inflated);
+    } catch {
+      // non-deflate stream (e.g. image/font) — ignore
+    }
+  }
+
+  return {
+    text: chunks.join(" ").replace(/\s+/g, " ").trim(),
+    pages,
+  };
 }
 
 async function extractWithGeminiMultimodal(params: {
@@ -126,26 +184,25 @@ export async function extractDocumentForBrief(params: {
     provider = "utf8";
   } else if (ext === ".pdf" || normalizedMime === "application/pdf") {
     sourceType = "pdf";
-    try {
-      const pdfRes = await extractText(new Uint8Array(buffer), {
-        mergePages: true,
-      });
-      pages = pdfRes.totalPages;
-      rawText = (pdfRes.text || "").trim();
-      provider = "unpdf";
-    } catch {
-      rawText = "";
-    }
+    const parsed = extractPdfTextFallback(buffer);
+    pages = parsed.pages;
 
-    // Fallback to Gemini multimodal for scanned/image-only PDFs
-    if (rawText.length < 20) {
-      rawText = await extractWithGeminiMultimodal({
-        buffer,
-        mimeType: "application/pdf",
-        instruction:
-          "Extract all readable client project requirements and text verbatim from this PDF. Do not summarize or invent anything not present in the document. Return plain text only.",
-      });
-      provider = "gemini_multimodal";
+    if (process.env.GEMINI_API_KEY && !process.env.GEMINI_API_KEY.includes("your-google-ai-studio")) {
+      try {
+        rawText = await extractWithGeminiMultimodal({
+          buffer,
+          mimeType: "application/pdf",
+          instruction:
+            "Extract all readable client project requirements and text verbatim from this PDF. Do not summarize or invent anything not present in the document. Return plain text only.",
+        });
+        provider = "gemini_multimodal";
+      } catch {
+        rawText = parsed.text;
+        provider = "pdf_stream";
+      }
+    } else {
+      rawText = parsed.text;
+      provider = "pdf_stream";
     }
   } else if (ext in AUDIO_MIME_BY_EXT || normalizedMime.startsWith("audio/")) {
     sourceType = "audio";

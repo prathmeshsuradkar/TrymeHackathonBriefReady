@@ -78,6 +78,7 @@ export function ClientPortalView({ code }: { code: string }) {
     Record<string, string>
   >({});
   const [submittingQ, setSubmittingQ] = React.useState<string | null>(null);
+  const [respondingCr, setRespondingCr] = React.useState<string | null>(null);
   const [approving, setApproving] = React.useState(false);
   const [lang, setLang] = React.useState<PortalLang>("en");
   const [translating, setTranslating] = React.useState(false);
@@ -229,6 +230,29 @@ export function ClientPortalView({ code }: { code: string }) {
       return;
     }
     await fetchClientBrief();
+  }
+
+  async function handleRespondChangeRequest(
+    changeRequestId: string,
+    status: "accepted" | "rejected"
+  ) {
+    setRespondingCr(changeRequestId);
+    setError(null);
+    try {
+      const res = await fetch(`/api/scope-shield/${changeRequestId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status, code }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(body.message || "Could not update change request.");
+        return;
+      }
+      await fetchClientBrief();
+    } finally {
+      setRespondingCr(null);
+    }
   }
 
   if (loading) {
@@ -716,6 +740,29 @@ export function ClientPortalView({ code }: { code: string }) {
                   <p className="whitespace-pre-line text-slate-700 dark:text-slate-300">
                     {cr.change_request_note}
                   </p>
+                  {cr.status === "proposed" && (
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                      <Button
+                        size="sm"
+                        disabled={respondingCr === cr.id}
+                        onClick={() =>
+                          handleRespondChangeRequest(cr.id, "accepted")
+                        }
+                      >
+                        Accept Change Request
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={respondingCr === cr.id}
+                        onClick={() =>
+                          handleRespondChangeRequest(cr.id, "rejected")
+                        }
+                      >
+                        Decline Change Request
+                      </Button>
+                    </div>
+                  )}
                 </div>
               ))}
             </CardContent>

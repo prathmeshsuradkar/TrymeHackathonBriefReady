@@ -388,9 +388,9 @@ export default async function LandingPage() {
               <Link href="/login" className="hover:text-white transition">
                 Developer Login
               </Link>
-              <a href="/api/health" className="hover:text-white transition">
+              <Link href="/api/health" className="hover:text-white transition">
                 System Health
-              </a>
+              </Link>
             </div>
           </div>
         </footer>

@@ -1,7 +1,6 @@
 import { AppNavbar } from "@/components/layout/Navbar";
 import { StarfieldBackground } from "@/components/landing/StarfieldBackground";
 import { WorkflowSandboxClient } from "@/components/workflow/WorkflowSandboxClient";
-import { getAuthenticatedDeveloper } from "@/lib/auth/session";
 
 const STAGES = [
   { step: "01", name: "PII Redact", desc: "Masks emails & phones before external calls." },
@@ -12,14 +11,12 @@ const STAGES = [
   { step: "06", name: "Brief Writer", desc: "Templates only; unresolved = 'To be confirmed'." },
 ];
 
-export default async function WorkflowPage() {
-  const user = await getAuthenticatedDeveloper();
-
+export default function WorkflowPage() {
   return (
     <div className="relative min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
       <StarfieldBackground />
       <div className="relative z-10 flex min-h-screen flex-col">
-        <AppNavbar userEmail={user?.email} />
+        <AppNavbar />
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6 space-y-10">
           <div className="mx-auto max-w-2xl text-center space-y-3">

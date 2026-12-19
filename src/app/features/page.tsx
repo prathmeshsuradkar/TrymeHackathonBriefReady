@@ -16,7 +16,6 @@ import { StarfieldBackground } from "@/components/landing/StarfieldBackground";
 import { JudgeDemoButton } from "@/components/auth/JudgeDemoButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { getAuthenticatedDeveloper } from "@/lib/auth/session";
 
 const FEATURE_BLOCKS = [
   {
@@ -85,14 +84,12 @@ const FEATURE_BLOCKS = [
   },
 ];
 
-export default async function FeaturesPage() {
-  const user = await getAuthenticatedDeveloper();
-
+export default function FeaturesPage() {
   return (
     <div className="relative min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
       <StarfieldBackground />
       <div className="relative z-10 flex min-h-screen flex-col">
-        <AppNavbar userEmail={user?.email} />
+        <AppNavbar />
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6 space-y-12">
           <div className="mx-auto max-w-2xl text-center space-y-4">
@@ -111,19 +108,16 @@ export default async function FeaturesPage() {
               assumption as a confirmed requirement.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              {user ? (
-                <Link href="/dashboard">
-                  <Button className="rounded-full">
-                    Open Dashboard
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-              ) : (
-                <JudgeDemoButton label="Launch Judge Demo" variant="glow" />
-              )}
+              <JudgeDemoButton label="Launch Judge Demo" variant="glow" />
               <Link href="/workflow">
                 <Button variant="outline" className="rounded-full">
                   Try Live Pipeline
+                </Button>
+              </Link>
+              <Link href="/dashboard">
+                <Button variant="ghost" className="rounded-full">
+                  Dashboard
+                  <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
             </div>

@@ -9,7 +9,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { BriefReadyLogo, ThemeToggle } from "@/components/layout/Navbar";
 import { JudgeDemoButton } from "@/components/auth/JudgeDemoButton";
-import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -151,24 +150,6 @@ export default function LoginPage() {
                 </p>
               </div>
             )}
-
-            <div className="mb-4">
-              <GoogleAuthButton
-                nextPath={nextPath}
-                label="Sign in with Google"
-                onError={setError}
-              />
-              <div className="relative my-4">
-                <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-slate-200 dark:border-slate-800" />
-                </div>
-                <div className="relative flex justify-center text-[11px] uppercase">
-                  <span className="bg-white px-2 text-slate-500 dark:bg-[#111827] dark:text-slate-400">
-                    or continue with email
-                  </span>
-                </div>
-              </div>
-            </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>

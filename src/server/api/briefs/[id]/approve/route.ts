@@ -41,6 +41,7 @@ export async function POST(
         briefId: id,
         actor: "client",
         expectedVersion: parsed.data.expected_version,
+        signature: parsed.data.signature,
       });
       void dispatchBriefNotification({
         userId: res.brief.user_id,
@@ -60,6 +61,7 @@ export async function POST(
       actor: "developer",
       userId: dev.id,
       expectedVersion: parsed.data.expected_version,
+      signature: parsed.data.signature,
     });
     return NextResponse.json(res, { status: 200 });
   } catch (err) {

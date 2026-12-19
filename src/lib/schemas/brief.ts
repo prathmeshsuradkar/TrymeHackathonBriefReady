@@ -228,10 +228,28 @@ export const ClientReplySchema = z.object({
   expected_version: z.number().int().min(1),
 });
 
+export const ApprovalSignatureSchema = z.object({
+  signer_name: z.string().trim().min(1).max(100),
+  method: z.enum(["drawn", "typed"]),
+  typed_text: z.string().trim().max(100).optional(),
+  drawn_data_url: z
+    .string()
+    .max(120000)
+    .refine(
+      (val) => val.startsWith("data:image/png;base64,"),
+      "Signature image must be a valid PNG data URL."
+    )
+    .optional(),
+  signed_at_utc: z.string().optional(),
+  content_hash: z.string().max(128).optional(),
+});
+export type ApprovalSignature = z.infer<typeof ApprovalSignatureSchema>;
+
 export const ApprovalSchema = z.object({
   actor: z.enum(["client", "developer"]),
   code: z.string().min(10).max(200).optional(),
   expected_version: z.number().int().min(1),
+  signature: ApprovalSignatureSchema.optional(),
 });
 
 export const MilestoneCreateSchema = z.object({

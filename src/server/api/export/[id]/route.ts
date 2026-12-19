@@ -5,6 +5,7 @@ import {
   validateShareCode,
 } from "@/lib/db/brief-store";
 import {
+  generateAgreementCertificatePdfBuffer,
   generateBriefPdfBuffer,
   generateMarkdownExport,
   generateProvenanceMarkdown,
@@ -41,6 +42,17 @@ export async function GET(
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "")
         .slice(0, 48) || "brief";
+
+    if (format === "certificate") {
+      const pdfBytes = generateAgreementCertificatePdfBuffer(ws);
+      return new NextResponse(Buffer.from(pdfBytes), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/pdf",
+          "Content-Disposition": `attachment; filename="${safeSlug}-agreement-certificate-v${ws.brief.version}.pdf"`,
+        },
+      });
+    }
 
     if (format === "pdf") {
       const pdfBytes = generateBriefPdfBuffer(ws, false);

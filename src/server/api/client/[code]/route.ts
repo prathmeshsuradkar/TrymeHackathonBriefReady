@@ -28,6 +28,15 @@ export async function GET(
     const { shareLink, briefId } = await validateShareCode(code);
     const ws = await getFullBriefWorkspace(briefId);
 
+    const latestSignedVersion = [...ws.versions]
+      .sort((a, b) => b.version_number - a.version_number)
+      .find(
+        (v) =>
+          v.snapshot?.content_hash ||
+          v.snapshot?.client_signature ||
+          v.snapshot?.developer_signature
+      );
+
     // Return strictly authorized client-scoped DTO (never internal developer share_links, unconfirmed drafts, or other briefs)
     return NextResponse.json(
       {
@@ -39,6 +48,10 @@ export async function GET(
         approved_version: ws.brief.approved_version,
         client_approved_at: ws.brief.client_approved_at,
         developer_approved_at: ws.brief.developer_approved_at,
+        content_hash: latestSignedVersion?.snapshot?.content_hash ?? null,
+        client_signature: latestSignedVersion?.snapshot?.client_signature ?? null,
+        developer_signature:
+          latestSignedVersion?.snapshot?.developer_signature ?? null,
         risk_score: ws.brief.risk_score,
         risk_level: ws.brief.risk_level,
         brief_sections: ws.brief.brief_sections,

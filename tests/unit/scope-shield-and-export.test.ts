@@ -6,10 +6,12 @@ import {
 import { generateBriefFromVerifiedItems } from "@/lib/pipeline/brief-writer";
 import {
   buildProvenanceMatrix,
+  generateAgreementCertificatePdfBuffer,
   generateBriefPdfBuffer,
   generateMarkdownExport,
   generateProvenanceMarkdown,
 } from "@/lib/export/exporters";
+import { computeBriefContentHash } from "@/lib/security/crypto";
 import type { BriefItem } from "@/lib/schemas/brief";
 import type { FullBriefWorkspace } from "@/lib/db/brief-store";
 
@@ -148,5 +150,65 @@ describe("Contradictions, Scope Shield & Exports", () => {
     const provPdf = generateBriefPdfBuffer(ws, true);
     expect(provPdf.byteLength).toBeGreaterThan(800);
     expect(String.fromCharCode(...provPdf.slice(0, 4))).toBe("%PDF");
+
+    // SHA-256 content hash determinism & Agreement Certificate PDF
+    const hashA = computeBriefContentHash({
+      briefId: ws.brief.id,
+      title: ws.brief.title,
+      version: ws.brief.version,
+      briefSections: ws.brief.brief_sections,
+      confirmedItems: ws.items,
+    });
+    const hashB = computeBriefContentHash({
+      briefId: ws.brief.id,
+      title: ws.brief.title,
+      version: ws.brief.version,
+      briefSections: ws.brief.brief_sections,
+      confirmedItems: [...ws.items].reverse(),
+    });
+    expect(hashA).toMatch(/^[a-f0-9]{64}$/);
+    expect(hashA).toBe(hashB);
+
+    const hashChanged = computeBriefContentHash({
+      briefId: ws.brief.id,
+      title: "Acme Website Updated",
+      version: ws.brief.version,
+      briefSections: ws.brief.brief_sections,
+      confirmedItems: ws.items,
+    });
+    expect(hashChanged).not.toBe(hashA);
+
+    const certPdf = generateAgreementCertificatePdfBuffer({
+      ...ws,
+      versions: [
+        {
+          id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          brief_id: ws.brief.id,
+          version_number: 2,
+          summary: "Client signed",
+          approval_state: "locked_approved",
+          created_by_type: "client",
+          created_by_label: "Priya Mehta",
+          created_at: "2026-12-10T00:00:00.000Z",
+          snapshot: {
+            brief_sections: sections,
+            items: ws.items,
+            questions: ws.questions,
+            content_hash: hashA,
+            client_signature: {
+              signer_name: "Priya Mehta",
+              method: "typed",
+              typed_text: "Priya Mehta",
+            },
+          },
+        },
+      ],
+    });
+    expect(certPdf.byteLength).toBeGreaterThan(800);
+    expect(String.fromCharCode(...certPdf.slice(0, 4))).toBe("%PDF");
+    const certRaw = Buffer.from(certPdf).toString("latin1");
+    expect(certRaw).toContain("AGREEMENT CERTIFICATE");
+    expect(certRaw).toContain("SHA-256");
+    expect(certRaw).toContain("Priya Mehta");
   });
 });

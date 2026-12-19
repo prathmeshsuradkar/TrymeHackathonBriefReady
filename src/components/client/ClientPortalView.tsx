@@ -24,6 +24,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Input, Skeleton } from "@/components/ui/input";
 import { BriefReadyLogo, ThemeToggle } from "@/components/layout/Navbar";
+import { SignaturePad } from "@/components/client/SignaturePad";
 import { useRealtimeBrief } from "@/hooks/useRealtimeBrief";
 import {
   PORTAL_LANGUAGES,
@@ -33,6 +34,7 @@ import {
 } from "@/lib/i18n/portal";
 import { cn, formatStatusLabel, formatUtcToLocal } from "@/lib/utils";
 import type {
+  ApprovalSignature,
   BriefItem,
   BriefLine,
   BriefSections,
@@ -53,6 +55,9 @@ export interface ClientBriefDTO {
   approved_version: number | null;
   client_approved_at: string | null;
   developer_approved_at: string | null;
+  content_hash?: string | null;
+  client_signature?: ApprovalSignature | null;
+  developer_signature?: ApprovalSignature | null;
   risk_score: number;
   risk_level: string;
   brief_sections: BriefSections;
@@ -80,6 +85,10 @@ export function ClientPortalView({ code }: { code: string }) {
   const [submittingQ, setSubmittingQ] = React.useState<string | null>(null);
   const [respondingCr, setRespondingCr] = React.useState<string | null>(null);
   const [approving, setApproving] = React.useState(false);
+  const [signature, setSignature] = React.useState<
+    ApprovalSignature | undefined
+  >(undefined);
+  const [showSignaturePad, setShowSignaturePad] = React.useState(false);
   const [lang, setLang] = React.useState<PortalLang>("en");
   const [translating, setTranslating] = React.useState(false);
   const [translation, setTranslation] =
@@ -198,6 +207,7 @@ export function ClientPortalView({ code }: { code: string }) {
           actor: "client",
           code,
           expected_version: data.version,
+          signature,
         }),
       });
       const body = await res.json().catch(() => ({}));
@@ -409,11 +419,30 @@ export function ClientPortalView({ code }: { code: string }) {
                   Export PDF
                 </Button>
               </a>
+              {(data.client_approved_at || data.status === "approved_locked") && (
+                <a
+                  href={`/api/export/${data.brief_id}?format=certificate&code=${encodeURIComponent(code)}`}
+                >
+                  <Button variant="outline" size="sm">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Agreement Certificate
+                  </Button>
+                </a>
+              )}
               {!data.client_approved_at ? (
-                <Button onClick={handleClientApprove} disabled={approving}>
-                  <ShieldCheck className="h-4 w-4" />
-                  {approving ? ui.approving : ui.approveBrief}
-                </Button>
+                <>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowSignaturePad((prev) => !prev)}
+                  >
+                    {showSignaturePad ? "Hide Signature" : "Add Signature"}
+                  </Button>
+                  <Button onClick={handleClientApprove} disabled={approving}>
+                    <ShieldCheck className="h-4 w-4" />
+                    {approving ? ui.approving : ui.approveBrief}
+                  </Button>
+                </>
               ) : (
                 <Badge variant="confirmed" className="px-3 py-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5" />
@@ -422,6 +451,33 @@ export function ClientPortalView({ code }: { code: string }) {
               )}
             </div>
           </CardContent>
+          {!data.client_approved_at && showSignaturePad && (
+            <div className="border-t border-slate-200 px-6 py-4 dark:border-slate-800">
+              <SignaturePad
+                defaultName={clientName}
+                onChange={setSignature}
+                disabled={approving}
+              />
+            </div>
+          )}
+          {data.client_approved_at && (data.client_signature || data.content_hash) && (
+            <div className="border-t border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+              <div className="flex flex-wrap items-center gap-3">
+                {data.client_signature && (
+                  <span>
+                    Signed by <strong>{data.client_signature.signer_name}</strong>{" "}
+                    ({data.client_signature.method})
+                  </span>
+                )}
+                <span>UTC: {data.client_approved_at}</span>
+              </div>
+              {data.content_hash && (
+                <span className="font-mono text-[11px] text-slate-500">
+                  SHA-256: {data.content_hash.slice(0, 16)}…
+                </span>
+              )}
+            </div>
+          )}
         </Card>
 
         {/* Contradiction Alert Banner */}

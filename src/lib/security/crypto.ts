@@ -26,3 +26,27 @@ export function hashTextForCache(text: string, projectType: string): string {
     .digest("hex");
 }
 
+/**
+ * Computes a deterministic SHA-256 hex digest of a brief's agreed content
+ * (title, version, brief_sections, and confirmed items) for the printable
+ * Agreement Certificate. IP-free and privacy-safe.
+ */
+export function computeBriefContentHash(payload: {
+  briefId: string;
+  title: string;
+  version: number;
+  briefSections: unknown;
+  confirmedItems: Array<{ label: string; quote: string; source: string }>;
+}): string {
+  const canonical = JSON.stringify({
+    brief_id: payload.briefId,
+    title: payload.title,
+    version: payload.version,
+    brief_sections: payload.briefSections,
+    confirmed_items: payload.confirmedItems
+      .map((i) => ({ label: i.label, quote: i.quote, source: i.source }))
+      .sort((a, b) => a.label.localeCompare(b.label)),
+  });
+  return crypto.createHash("sha256").update(canonical, "utf8").digest("hex");
+}
+

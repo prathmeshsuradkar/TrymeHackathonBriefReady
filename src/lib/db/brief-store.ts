@@ -4,7 +4,11 @@ import crypto from "crypto";
 import { createAdminSupabaseClient, isAdminConfigured } from "@/lib/supabase/admin";
 import { isProductionDeployment } from "@/lib/auth/session";
 import { broadcastBriefEvent } from "@/lib/supabase/realtime";
-import { generateShareToken, hashToken } from "@/lib/security/crypto";
+import {
+  computeBriefContentHash,
+  generateShareToken,
+  hashToken,
+} from "@/lib/security/crypto";
 import { generateBriefFromVerifiedItems } from "@/lib/pipeline/brief-writer";
 import { getChecklistForProjectType, splitSentenceSpans } from "@/lib/pipeline/rules-engine";
 import {
@@ -15,6 +19,7 @@ import {
 import { AppError } from "@/lib/db/errors";
 import type { ScopeShieldResult } from "@/lib/pipeline/scope-shield";
 import type {
+  ApprovalSignature,
   BriefItem,
   BriefSections,
   BriefStatus,
@@ -102,6 +107,9 @@ export interface VersionRecord {
     brief_sections: BriefSections;
     items: BriefItem[];
     questions: ClarificationQuestion[];
+    content_hash?: string;
+    client_signature?: ApprovalSignature;
+    developer_signature?: ApprovalSignature;
   };
   approval_state: "draft" | "client_approved" | "locked_approved" | "superseded";
   created_by_type: "developer" | "client" | "agent" | "system";
@@ -1896,8 +1904,9 @@ export async function approveBrief(params: {
   actor: "client" | "developer";
   userId?: string;
   expectedVersion: number;
-}): Promise<{ brief: BriefRecord; locked: boolean }> {
-  const { briefId, actor, userId, expectedVersion } = params;
+  signature?: ApprovalSignature;
+}): Promise<{ brief: BriefRecord; locked: boolean; contentHash: string }> {
+  const { briefId, actor, userId, expectedVersion, signature } = params;
   const timestamp = nowIso();
   const ws = await getFullBriefWorkspace(
     briefId,
@@ -1930,6 +1939,38 @@ export async function approveBrief(params: {
       ? "client_approved"
       : "draft";
 
+  const contentHash = computeBriefContentHash({
+    briefId,
+    title: ws.brief.title,
+    version: nextVersion,
+    briefSections: ws.brief.brief_sections,
+    confirmedItems: ws.items.filter((i) => i.status === "Confirmed"),
+  });
+
+  // Carry forward prior signature if developer is countersigning a client-signed brief
+  const prevClientSig = ws.versions.find((v) => v.snapshot.client_signature)
+    ?.snapshot.client_signature;
+  const normalizedSignature: ApprovalSignature | undefined = signature
+    ? {
+        ...signature,
+        signed_at_utc: timestamp,
+        content_hash: contentHash,
+      }
+    : undefined;
+  const clientSignature =
+    actor === "client" ? normalizedSignature : prevClientSig;
+  const developerSignature =
+    actor === "developer" ? normalizedSignature : undefined;
+
+  const snapshotPayload = {
+    brief_sections: ws.brief.brief_sections,
+    items: ws.items,
+    questions: ws.questions,
+    content_hash: contentHash,
+    ...(clientSignature ? { client_signature: clientSignature } : {}),
+    ...(developerSignature ? { developer_signature: developerSignature } : {}),
+  };
+
   const admin = createAdminSupabaseClient();
   if (admin) {
     const updated = await atomicUpdateBriefInSupabase({
@@ -1950,15 +1991,12 @@ export async function approveBrief(params: {
       version_number: nextVersion,
       summary: bothApproved
         ? `Two-sided approval locked (Client + Developer countersign)`
-        : `${actor === "client" ? "Client approved brief" : "Developer signed brief"}`,
-      snapshot: {
-        brief_sections: ws.brief.brief_sections,
-        items: ws.items,
-        questions: ws.questions,
-      },
+        : `${actor === "client" ? "Client approved brief" : "Developer signed brief"}${signature ? ` (${signature.method} signature by ${signature.signer_name})` : ""}`,
+      snapshot: snapshotPayload,
       approval_state: approvalState,
       created_by_type: actor,
-      created_by_label: actor === "client" ? "Client" : "Developer",
+      created_by_label:
+        signature?.signer_name || (actor === "client" ? "Client" : "Developer"),
       created_at: timestamp,
     });
     assertDbOk(verErr, "approveBrief:version");
@@ -1967,12 +2005,18 @@ export async function approveBrief(params: {
       id: uuid(),
       brief_id: briefId,
       actor_type: actor,
-      actor_label: actor === "client" ? "Client" : "Developer",
+      actor_label:
+        signature?.signer_name || (actor === "client" ? "Client" : "Developer"),
       action: bothApproved ? "brief.locked_approved" : `brief.${actor}_approved`,
       entity_type: "brief",
       entity_id: briefId,
       before_value: { status: ws.brief.status, version: ws.brief.version },
-      after_value: { status: nextStatus, version: nextVersion },
+      after_value: {
+        status: nextStatus,
+        version: nextVersion,
+        content_hash: contentHash,
+        signature_method: signature?.method ?? null,
+      },
       created_at: timestamp,
     });
     assertDbOk(auditErr, "approveBrief:audit");
@@ -1983,7 +2027,7 @@ export async function approveBrief(params: {
       version: nextVersion,
     });
 
-    return { brief: updated, locked: bothApproved };
+    return { brief: updated, locked: bothApproved, contentHash };
   }
 
   const db = readLocalDb();
@@ -2005,15 +2049,12 @@ export async function approveBrief(params: {
     version_number: nextVersion,
     summary: bothApproved
       ? `Two-sided approval locked (Client + Developer countersign)`
-      : `${actor === "client" ? "Client approved brief" : "Developer signed brief"}`,
-    snapshot: {
-      brief_sections: ws.brief.brief_sections,
-      items: ws.items,
-      questions: ws.questions,
-    },
+      : `${actor === "client" ? "Client approved brief" : "Developer signed brief"}${signature ? ` (${signature.method} signature by ${signature.signer_name})` : ""}`,
+    snapshot: snapshotPayload,
     approval_state: approvalState,
     created_by_type: actor,
-    created_by_label: actor === "client" ? "Client" : "Developer",
+    created_by_label:
+      signature?.signer_name || (actor === "client" ? "Client" : "Developer"),
     created_at: timestamp,
   });
 
@@ -2021,17 +2062,23 @@ export async function approveBrief(params: {
     id: uuid(),
     brief_id: briefId,
     actor_type: actor,
-    actor_label: actor === "client" ? "Client" : "Developer",
+    actor_label:
+      signature?.signer_name || (actor === "client" ? "Client" : "Developer"),
     action: bothApproved ? "brief.locked_approved" : `brief.${actor}_approved`,
     entity_type: "brief",
     entity_id: briefId,
     before_value: { status: ws.brief.status, version: ws.brief.version },
-    after_value: { status: nextStatus, version: nextVersion },
+    after_value: {
+      status: nextStatus,
+      version: nextVersion,
+      content_hash: contentHash,
+      signature_method: signature?.method ?? null,
+    },
     created_at: timestamp,
   });
 
   writeLocalDb(db);
-  return { brief: updated, locked: bothApproved };
+  return { brief: updated, locked: bothApproved, contentHash };
 }
 
 export async function createMilestone(params: {

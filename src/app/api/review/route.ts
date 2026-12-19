@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { ReviewRequestSchema } from "@/lib/schemas/brief";
 import { requireDeveloper } from "@/lib/auth/session";
 import { runBriefAnalysisPipeline } from "@/lib/pipeline/orchestrator";
-import { createBriefFromReview } from "@/lib/db/brief-store";
+import {
+  createBriefFromReview,
+  getAgencyTemplateById,
+} from "@/lib/db/brief-store";
+import type { ChecklistDecision } from "@/lib/pipeline/rules-engine";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 import { assertSameOrigin } from "@/lib/security/origin";
 import { toErrorResponse } from "@/lib/db/errors";
@@ -44,10 +48,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let customDecisions: ChecklistDecision[] | undefined;
+    let resolvedProjectType = parsed.data.project_type;
+    if (parsed.data.template_id) {
+      const tpl = await getAgencyTemplateById(parsed.data.template_id, dev.id);
+      if (tpl) {
+        customDecisions = tpl.decisions;
+        if (resolvedProjectType === "auto") {
+          resolvedProjectType = tpl.base_project_type;
+        }
+      }
+    }
+
     const review = await runBriefAnalysisPipeline({
       title: parsed.data.title,
       text: parsed.data.text,
-      projectType: parsed.data.project_type,
+      projectType: resolvedProjectType,
+      customDecisions,
     });
 
     if (parsed.data.persist) {

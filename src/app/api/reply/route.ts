@@ -7,6 +7,7 @@ import {
 } from "@/lib/db/brief-store";
 import { verifyClientReplyWithSkeptic } from "@/lib/pipeline/skeptic";
 import { detectReplyContradiction } from "@/lib/pipeline/scope-shield";
+import { dispatchBriefNotification } from "@/lib/notifications/gmail";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 import { AppError, toErrorResponse } from "@/lib/db/errors";
 
@@ -104,6 +105,21 @@ export async function POST(req: NextRequest) {
       expectedVersion: parsed.data.expected_version,
       verifiedItem: skepticRes.item,
       contradiction,
+    });
+
+    void dispatchBriefNotification({
+      userId: ws.brief.user_id,
+      briefId,
+      briefTitle: ws.brief.title,
+      eventType: contradiction.hasContradiction
+        ? "contradiction_flagged"
+        : "client_reply",
+      summary: contradiction.hasContradiction
+        ? `Contradiction flagged by ${parsed.data.client_label || "Client"}`
+        : `${parsed.data.client_label || "Client"} answered Q${question.priority_rank}`,
+      details: contradiction.hasContradiction
+        ? contradiction.note
+        : `Answer: "${finalAnswerText}"`,
     });
 
     return NextResponse.json(saved, { status: 201 });

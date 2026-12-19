@@ -7,9 +7,12 @@ import {
   AlertTriangle,
   ArrowLeft,
   Eraser,
+  FileAudio,
+  FileText,
   Loader2,
   ShieldCheck,
   Sparkles,
+  Upload,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,7 +24,9 @@ import {
 } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { VoiceDictationButton } from "@/components/briefs/VoiceDictationButton";
 import { parseConversationThread } from "@/lib/pipeline/thread-parser";
+import type { AgencyTemplateRecord } from "@/lib/db/brief-store";
 import examplesData from "../../../data/examples.json";
 
 interface ExampleRequest {
@@ -39,9 +44,62 @@ export function NewBriefClient() {
   const [title, setTitle] = React.useState("");
   const [text, setText] = React.useState("");
   const [projectType, setProjectType] = React.useState("auto");
+  const [templateId, setTemplateId] = React.useState("");
+  const [templates, setTemplates] = React.useState<AgencyTemplateRecord[]>([]);
+  const [ingesting, setIngesting] = React.useState(false);
+  const [ingestNotice, setIngestNotice] = React.useState<string | null>(null);
   const [submitting, setSubmitting] = React.useState(false);
   const [statusStep, setStatusStep] = React.useState<string | null>(null);
   const [error, setError] = React.useState<string | null>(null);
+  const fileInputRef = React.useRef<HTMLInputElement | null>(null);
+
+  React.useEffect(() => {
+    fetch("/api/templates")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.templates) {
+          setTemplates(data.templates as AgencyTemplateRecord[]);
+        }
+      })
+      .catch(() => {
+        // ignore optional template fetch errors
+      });
+  }, []);
+
+  async function handleFileIngest(file: File | null) {
+    if (!file) return;
+    setError(null);
+    setIngestNotice(null);
+    setIngesting(true);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch("/api/briefs/ingest", {
+        method: "POST",
+        body: form,
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Could not extract file content.");
+      }
+      setText((prev) =>
+        prev.trim() ? `${prev.trim()}\n\n${data.text}` : data.text
+      );
+      if (!title.trim() && data.filename) {
+        setTitle(data.filename.replace(/\.[^.]+$/, ""));
+      }
+      setIngestNotice(
+        `Extracted ${data.filename} (${data.source_type.toUpperCase()} via ${data.provider}${data.redactions_count ? `, ${data.redactions_count} PII redacted` : ""}). Ready for Skeptic review.`
+      );
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to process uploaded file."
+      );
+    } finally {
+      setIngesting(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  }
 
   const charCount = text.trim().length;
   const isTooShort = charCount > 0 && charCount < 10;
@@ -79,6 +137,7 @@ export function NewBriefClient() {
           title: title.trim() || undefined,
           text,
           project_type: projectType,
+          ...(templateId ? { template_id: templateId } : {}),
           persist: true,
         }),
       });
@@ -146,7 +205,7 @@ export function NewBriefClient() {
             </div>
 
             <form onSubmit={handleAnalyse} className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label
                     htmlFor="brief-title"
@@ -182,7 +241,86 @@ export function NewBriefClient() {
                     <option value="general">General Project</option>
                   </select>
                 </div>
+                <div>
+                  <label
+                    htmlFor="agency-template"
+                    className="mb-1.5 block text-sm font-medium"
+                  >
+                    Agency template
+                  </label>
+                  <select
+                    id="agency-template"
+                    value={templateId}
+                    onChange={(e) => setTemplateId(e.target.value)}
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm dark:border-slate-800 dark:bg-[#0B1120]"
+                  >
+                    <option value="">Built-in checklist only</option>
+                    {templates.map((tpl) => (
+                      <option key={tpl.id} value={tpl.id}>
+                        {tpl.name} ({tpl.decisions.length} rules)
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
+
+              {/* Voice Dictation & Document / Audio Upload Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-[#0B1120]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <VoiceDictationButton
+                    enableServerAudioFallback={true}
+                    disabled={submitting || ingesting}
+                    onTranscript={(spoken) => {
+                      setText((prev) =>
+                        prev.trim() ? `${prev.trim()} ${spoken}` : spoken
+                      );
+                    }}
+                  />
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".pdf,.txt,.md,.markdown,.csv,.mp3,.wav,.m4a,.ogg,.webm,audio/*,application/pdf,text/plain,text/markdown"
+                    className="hidden"
+                    aria-label="Upload PDF, text, markdown, or meeting audio"
+                    onChange={(e) =>
+                      void handleFileIngest(e.target.files?.[0] || null)
+                    }
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={submitting || ingesting}
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    {ingesting ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        Extracting...
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="h-3.5 w-3.5 text-indigo-500" />
+                        Upload PDF / Doc / Audio
+                      </>
+                    )}
+                  </Button>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <FileText className="h-3.5 w-3.5" />
+                  <FileAudio className="h-3.5 w-3.5" />
+                  .pdf, .txt, .md, .mp3, .wav, .m4a (max 10 MB)
+                </span>
+              </div>
+
+              {ingestNotice && (
+                <div
+                  role="status"
+                  className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200"
+                >
+                  {ingestNotice}
+                </div>
+              )}
 
               <div>
                 <div className="mb-1.5 flex items-center justify-between">

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ApprovalSchema } from "@/lib/schemas/brief";
 import { requireDeveloper } from "@/lib/auth/session";
 import { approveBrief, validateShareCode } from "@/lib/db/brief-store";
+import { dispatchBriefNotification } from "@/lib/notifications/gmail";
 import { AppError, toErrorResponse } from "@/lib/db/errors";
 
 export async function POST(
@@ -40,6 +41,14 @@ export async function POST(
         briefId: id,
         actor: "client",
         expectedVersion: parsed.data.expected_version,
+      });
+      void dispatchBriefNotification({
+        userId: res.brief.user_id,
+        briefId: id,
+        briefTitle: res.brief.title,
+        eventType: "brief_approved",
+        summary: "Client approved the project brief (ready for countersign)",
+        details: `Brief v${res.brief.version} was approved by client.`,
       });
       return NextResponse.json(res, { status: 200 });
     }

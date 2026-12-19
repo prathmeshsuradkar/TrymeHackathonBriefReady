@@ -19,7 +19,9 @@ import type {
   BriefSections,
   BriefStatus,
   ClarificationQuestion,
+  CustomChecklistDecision,
   ItemOrigin,
+  NotificationPrefs,
   ProjectType,
   ReviewResult,
   RiskLevel,
@@ -150,6 +152,31 @@ export interface ChangeRequestRecord {
   updated_at: string;
 }
 
+export interface AgencyTemplateRecord {
+  id: string;
+  user_id: string;
+  name: string;
+  base_project_type: ProjectType;
+  description: string;
+  decisions: CustomChecklistDecision[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface NotificationLogRecord {
+  id: string;
+  user_id: string;
+  brief_id: string | null;
+  event_type: string;
+  recipient_email: string;
+  subject: string;
+  body_preview: string;
+  delivery_status: "sent_smtp" | "sent_webhook" | "logged_ready" | "failed";
+  delivery_method: string;
+  gmail_compose_url: string;
+  created_at: string;
+}
+
 export interface FullBriefWorkspace {
   brief: BriefRecord;
   items: Array<BriefItem & { id: string }>;
@@ -173,6 +200,9 @@ interface LocalDbShape {
   audit_log: AuditLogRecord[];
   share_links: ShareLinkRecord[];
   change_requests?: ChangeRequestRecord[];
+  agency_templates?: AgencyTemplateRecord[];
+  notification_settings?: Array<NotificationPrefs & { user_id: string; updated_at: string }>;
+  notification_logs?: NotificationLogRecord[];
 }
 
 const LOCAL_DB_PATH = path.resolve(
@@ -216,6 +246,9 @@ function emptyLocalDb(): LocalDbShape {
     audit_log: [],
     share_links: [],
     change_requests: [],
+    agency_templates: [],
+    notification_settings: [],
+    notification_logs: [],
   };
 }
 
@@ -232,6 +265,9 @@ function readLocalDb(): LocalDbShape {
       ...parsed,
       profiles: parsed.profiles || [],
       change_requests: parsed.change_requests || [],
+      agency_templates: parsed.agency_templates || [],
+      notification_settings: parsed.notification_settings || [],
+      notification_logs: parsed.notification_logs || [],
     };
   } catch (err) {
     if (err instanceof AppError) throw err;
@@ -2732,4 +2768,291 @@ export async function logAuditEntry(params: {
   const db = readLocalDb();
   db.audit_log.push(row);
   writeLocalDb(db);
+}
+
+// ---------------------------------------------------------------------------
+// Custom Agency Checklists/Templates & Gmail Notification Settings/Logs
+// ---------------------------------------------------------------------------
+
+function isMissingRelationError(err: { code?: string; message?: string } | null): boolean {
+  if (!err) return false;
+  const msg = (err.message || "").toLowerCase();
+  return (
+    err.code === "42P01" ||
+    err.code === "PGRST205" ||
+    msg.includes("schema cache") ||
+    msg.includes("does not exist")
+  );
+}
+
+async function readUserMetaMap(userId: string): Promise<Record<string, unknown>> {
+  const admin = createAdminSupabaseClient();
+  if (!admin) return {};
+  try {
+    const { data } = await admin.auth.admin.getUserById(userId);
+    return (data.user?.user_metadata as Record<string, unknown>) || {};
+  } catch {
+    return {};
+  }
+}
+
+async function mergeUserMetaMap(
+  userId: string,
+  patch: Record<string, unknown>
+): Promise<void> {
+  const admin = createAdminSupabaseClient();
+  if (!admin) return;
+  const existing = await readUserMetaMap(userId);
+  await admin.auth.admin.updateUserById(userId, {
+    user_metadata: { ...existing, ...patch },
+  });
+}
+
+export async function listAgencyTemplatesForDeveloper(
+  userId: string
+): Promise<AgencyTemplateRecord[]> {
+  const admin = createAdminSupabaseClient();
+  if (admin) {
+    const { data, error } = await admin
+      .from("agency_templates")
+      .select("*")
+      .eq("user_id", userId)
+      .order("updated_at", { ascending: false });
+    if (!error) {
+      return (data || []) as AgencyTemplateRecord[];
+    }
+    if (!isMissingRelationError(error)) {
+      assertDbOk(error, "listAgencyTemplates");
+    }
+    const meta = await readUserMetaMap(userId);
+    return Array.isArray(meta.briefready_templates)
+      ? (meta.briefready_templates as AgencyTemplateRecord[])
+      : [];
+  }
+
+  const db = readLocalDb();
+  return (db.agency_templates || []).filter((t) => t.user_id === userId);
+}
+
+export async function getAgencyTemplateById(
+  templateId: string,
+  userId: string
+): Promise<AgencyTemplateRecord | null> {
+  const all = await listAgencyTemplatesForDeveloper(userId);
+  return all.find((t) => t.id === templateId) || null;
+}
+
+export async function createAgencyTemplate(params: {
+  userId: string;
+  name: string;
+  baseProjectType: ProjectType;
+  description: string;
+  decisions: CustomChecklistDecision[];
+}): Promise<AgencyTemplateRecord> {
+  const timestamp = nowIso();
+  const record: AgencyTemplateRecord = {
+    id: uuid(),
+    user_id: params.userId,
+    name: params.name,
+    base_project_type: params.baseProjectType,
+    description: params.description,
+    decisions: params.decisions,
+    created_at: timestamp,
+    updated_at: timestamp,
+  };
+
+  const admin = createAdminSupabaseClient();
+  if (admin) {
+    const { error } = await admin.from("agency_templates").insert(record);
+    if (!error) return record;
+    if (!isMissingRelationError(error)) {
+      assertDbOk(error, "createAgencyTemplate");
+    }
+    const existing = await listAgencyTemplatesForDeveloper(params.userId);
+    await mergeUserMetaMap(params.userId, {
+      briefready_templates: [record, ...existing].slice(0, 30),
+    });
+    return record;
+  }
+
+  const db = readLocalDb();
+  db.agency_templates = [record, ...(db.agency_templates || [])];
+  writeLocalDb(db);
+  return record;
+}
+
+export async function deleteAgencyTemplate(
+  templateId: string,
+  userId: string
+): Promise<void> {
+  const admin = createAdminSupabaseClient();
+  if (admin) {
+    const { error } = await admin
+      .from("agency_templates")
+      .delete()
+      .eq("id", templateId)
+      .eq("user_id", userId);
+    if (!error) return;
+    if (!isMissingRelationError(error)) {
+      assertDbOk(error, "deleteAgencyTemplate");
+    }
+    const existing = await listAgencyTemplatesForDeveloper(userId);
+    await mergeUserMetaMap(userId, {
+      briefready_templates: existing.filter((t) => t.id !== templateId),
+    });
+    return;
+  }
+
+  const db = readLocalDb();
+  db.agency_templates = (db.agency_templates || []).filter(
+    (t) => !(t.id === templateId && t.user_id === userId)
+  );
+  writeLocalDb(db);
+}
+
+export async function getNotificationPrefsForDeveloper(
+  userId: string,
+  fallbackEmail = ""
+): Promise<NotificationPrefs> {
+  const defaults: NotificationPrefs = {
+    gmail_enabled: true,
+    recipient_email: fallbackEmail,
+    notify_on_reply: true,
+    notify_on_contradiction: true,
+    notify_on_approval: true,
+    webhook_url: "",
+  };
+
+  const admin = createAdminSupabaseClient();
+  if (admin) {
+    const { data, error } = await admin
+      .from("notification_settings")
+      .select("*")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (!error && data) {
+      return {
+        gmail_enabled: Boolean(data.gmail_enabled),
+        recipient_email: data.recipient_email || fallbackEmail,
+        notify_on_reply: Boolean(data.notify_on_reply),
+        notify_on_contradiction: Boolean(data.notify_on_contradiction),
+        notify_on_approval: Boolean(data.notify_on_approval),
+        webhook_url: data.webhook_url || "",
+      };
+    }
+    if (error && !isMissingRelationError(error)) {
+      assertDbOk(error, "getNotificationPrefs");
+    }
+    const meta = await readUserMetaMap(userId);
+    const saved = meta.briefready_notification_prefs as
+      | Partial<NotificationPrefs>
+      | undefined;
+    return {
+      ...defaults,
+      ...(saved || {}),
+      recipient_email: saved?.recipient_email || fallbackEmail,
+    };
+  }
+
+  const db = readLocalDb();
+  const found = db.notification_settings?.find((n) => n.user_id === userId);
+  if (!found) return defaults;
+  return {
+    gmail_enabled: found.gmail_enabled,
+    recipient_email: found.recipient_email || fallbackEmail,
+    notify_on_reply: found.notify_on_reply,
+    notify_on_contradiction: found.notify_on_contradiction,
+    notify_on_approval: found.notify_on_approval,
+    webhook_url: found.webhook_url || "",
+  };
+}
+
+export async function updateNotificationPrefsForDeveloper(
+  userId: string,
+  prefs: NotificationPrefs
+): Promise<NotificationPrefs> {
+  const timestamp = nowIso();
+  const admin = createAdminSupabaseClient();
+  if (admin) {
+    const { error } = await admin.from("notification_settings").upsert(
+      {
+        user_id: userId,
+        ...prefs,
+        updated_at: timestamp,
+      },
+      { onConflict: "user_id" }
+    );
+    if (!error) return prefs;
+    if (!isMissingRelationError(error)) {
+      assertDbOk(error, "updateNotificationPrefs");
+    }
+    await mergeUserMetaMap(userId, { briefready_notification_prefs: prefs });
+    return prefs;
+  }
+
+  const db = readLocalDb();
+  const list = db.notification_settings || [];
+  const idx = list.findIndex((n) => n.user_id === userId);
+  const entry = { ...prefs, user_id: userId, updated_at: timestamp };
+  if (idx >= 0) list[idx] = entry;
+  else list.push(entry);
+  db.notification_settings = list;
+  writeLocalDb(db);
+  return prefs;
+}
+
+export async function listNotificationLogsForDeveloper(
+  userId: string
+): Promise<NotificationLogRecord[]> {
+  const admin = createAdminSupabaseClient();
+  if (admin) {
+    const { data, error } = await admin
+      .from("notification_logs")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(20);
+    if (!error) return (data || []) as NotificationLogRecord[];
+    if (!isMissingRelationError(error)) {
+      assertDbOk(error, "listNotificationLogs");
+    }
+    const meta = await readUserMetaMap(userId);
+    return Array.isArray(meta.briefready_notification_logs)
+      ? (meta.briefready_notification_logs as NotificationLogRecord[])
+      : [];
+  }
+
+  const db = readLocalDb();
+  return (db.notification_logs || [])
+    .filter((l) => l.user_id === userId)
+    .slice(0, 20);
+}
+
+export async function appendNotificationLog(
+  log: Omit<NotificationLogRecord, "id" | "created_at">
+): Promise<NotificationLogRecord> {
+  const record: NotificationLogRecord = {
+    ...log,
+    id: uuid(),
+    created_at: nowIso(),
+  };
+
+  const admin = createAdminSupabaseClient();
+  if (admin) {
+    const { error } = await admin.from("notification_logs").insert(record);
+    if (!error) return record;
+    if (!isMissingRelationError(error)) {
+      assertDbOk(error, "appendNotificationLog");
+    }
+    const existing = await listNotificationLogsForDeveloper(log.user_id);
+    await mergeUserMetaMap(log.user_id, {
+      briefready_notification_logs: [record, ...existing].slice(0, 20),
+    });
+    return record;
+  }
+
+  const db = readLocalDb();
+  db.notification_logs = [record, ...(db.notification_logs || [])].slice(0, 50);
+  writeLocalDb(db);
+  return record;
 }

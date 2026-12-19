@@ -362,14 +362,24 @@ export function detectAmbiguities(text: string): BriefItem[] {
 export function detectChecklistGaps(
   text: string,
   projectType: ProjectType,
-  extractedItems: BriefItem[]
+  extractedItems: BriefItem[],
+  customDecisions: ChecklistDecision[] = []
 ): {
   missingItems: BriefItem[];
   settledCount: number;
   totalDecisions: number;
   missingDecisions: ChecklistDecision[];
 } {
-  const checklist = getChecklistForProjectType(projectType);
+  const baseChecklist = getChecklistForProjectType(projectType);
+  const existingIds = new Set(baseChecklist.decisions.map((d) => d.id));
+  const mergedDecisions = [
+    ...customDecisions.filter((d) => !existingIds.has(d.id)),
+    ...baseChecklist.decisions,
+  ];
+  const checklist: ProjectChecklist = {
+    ...baseChecklist,
+    decisions: mergedDecisions,
+  };
   const lower = text.toLowerCase();
   const confirmedText = extractedItems
     .filter((i) => i.status === "Confirmed")

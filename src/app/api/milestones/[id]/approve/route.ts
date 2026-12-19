@@ -2,8 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
   approveMilestoneAsClient,
+  getFullBriefWorkspace,
   validateShareCode,
 } from "@/lib/db/brief-store";
+import { dispatchBriefNotification } from "@/lib/notifications/gmail";
 import { toErrorResponse } from "@/lib/db/errors";
 
 const MilestoneApproveSchema = z.object({
@@ -36,6 +38,16 @@ export async function POST(
       briefId,
       expectedVersion: parsed.data.expected_version,
     });
+    const ws = await getFullBriefWorkspace(briefId).catch(() => null);
+    if (ws) {
+      void dispatchBriefNotification({
+        userId: ws.brief.user_id,
+        briefId,
+        briefTitle: ws.brief.title,
+        eventType: "milestone_approved",
+        summary: `Client approved milestone "${res.milestone.title}"`,
+      });
+    }
 
     return NextResponse.json(res, { status: 200 });
   } catch (err) {

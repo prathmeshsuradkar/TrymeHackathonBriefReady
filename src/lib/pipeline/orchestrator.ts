@@ -12,6 +12,7 @@ import {
   extractItemsByRules,
   generateRankedQuestions,
   getChecklistForProjectType,
+  type ChecklistDecision,
 } from "@/lib/pipeline/rules-engine";
 import { runSkeptic } from "@/lib/pipeline/skeptic";
 import { generateBriefFromVerifiedItems } from "@/lib/pipeline/brief-writer";
@@ -53,6 +54,7 @@ export interface PipelineOptions {
   title?: string;
   text: string;
   projectType?: "auto" | ProjectType;
+  customDecisions?: ChecklistDecision[];
   skipCache?: boolean;
   llmAdapters?: ProviderAdapters;
 }
@@ -113,8 +115,11 @@ export async function runBriefAnalysisPipeline(
       mlPrediction.confidence >= 0.55 ? mlPrediction.projectType : rulePrediction;
   }
 
-  const cacheKey = hashTextForCache(canonicalText, projectType);
-  if (!options.skipCache && !options.llmAdapters) {
+  const cacheKey = hashTextForCache(
+    `${canonicalText}::${options.customDecisions?.map((d) => d.id).join(",") || ""}`,
+    projectType
+  );
+  if (!options.skipCache && !options.llmAdapters && !(options.customDecisions?.length)) {
     const cached = MEMORY_CACHE.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) {
       return {
@@ -230,7 +235,12 @@ export async function runBriefAnalysisPipeline(
 
   // Stage 3: Gap Detector against Checklist
   const checklist = getChecklistForProjectType(projectType);
-  const gaps = detectChecklistGaps(canonicalText, projectType, dedupedVerified);
+  const gaps = detectChecklistGaps(
+    canonicalText,
+    projectType,
+    dedupedVerified,
+    options.customDecisions || []
+  );
 
   // Stage 4 (final pass): Verify everything including Missing/KB items through THE SKEPTIC
   const finalSkeptic = runSkeptic(canonicalText, [

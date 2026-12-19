@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/input";
 import { JudgeDemoButton } from "@/components/auth/JudgeDemoButton";
+import { VoiceDictationButton } from "@/components/briefs/VoiceDictationButton";
 import type { ReviewResult } from "@/lib/schemas/brief";
 
 const PRESETS = [
@@ -68,7 +69,13 @@ export function WorkflowSandboxClient() {
             <Cpu className="h-4 w-4 text-cyan-400" />
             Real-Time 6-Stage Pipeline Sandbox
           </span>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <VoiceDictationButton
+              onTranscript={(spoken) =>
+                setText((prev) => (prev.trim() ? `${prev.trim()} ${spoken}` : spoken))
+              }
+              disabled={running}
+            />
             {PRESETS.map((p) => (
               <Button
                 key={p.label}

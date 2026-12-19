@@ -28,6 +28,28 @@ export function GoogleAuthButton({
 
     setLoading(true);
     try {
+      // Pre-check whether Google OAuth is enabled on the Supabase project so
+      // users never land on a raw Supabase 400 JSON error page.
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+      if (supabaseUrl && supabaseAnonKey) {
+        const settingsRes = await fetch(`${supabaseUrl}/auth/v1/settings`, {
+          headers: { apikey: supabaseAnonKey },
+        }).catch(() => null);
+        if (settingsRes?.ok) {
+          const settings = (await settingsRes.json().catch(() => null)) as {
+            external?: { google?: boolean };
+          } | null;
+          if (settings?.external && settings.external.google === false) {
+            onError(
+              "Google Sign-In is not enabled in Supabase Auth yet. Enable the Google provider (with Client ID & Secret) in Supabase Dashboard → Authentication → Providers, or use Email login / Instant Judge Demo."
+            );
+            setLoading(false);
+            return;
+          }
+        }
+      }
+
       const supabase = createClient();
       if (!supabase) throw new Error("Supabase client unavailable");
       const safeNext =

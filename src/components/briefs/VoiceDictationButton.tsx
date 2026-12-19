@@ -96,7 +96,7 @@ export function VoiceDictationButton({
         try {
           const form = new FormData();
           form.append("file", new File([blob], "dictation.webm", { type: "audio/webm" }));
-          const res = await fetch("/api/briefs/ingest", {
+          const res = await fetch("/api/review", {
             method: "POST",
             body: form,
           });

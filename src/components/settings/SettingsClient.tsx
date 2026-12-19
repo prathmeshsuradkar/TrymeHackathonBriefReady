@@ -92,11 +92,7 @@ export function SettingsClient() {
 
   const loadSettingsData = React.useCallback(async () => {
     try {
-      const [profRes, tplRes, notifRes] = await Promise.all([
-        fetch("/api/profile"),
-        fetch("/api/templates"),
-        fetch("/api/notifications"),
-      ]);
+      const profRes = await fetch("/api/profile");
       const profData = await profRes.json();
       if (profData.profile) {
         setEmail(profData.profile.email || "");
@@ -104,16 +100,16 @@ export function SettingsClient() {
         setCompanyName(profData.profile.company_name || "");
         setMode(profData.mode || "local");
       }
-      if (tplRes.ok) {
-        const tplData = await tplRes.json();
-        setTemplates(tplData.templates || []);
+      if (profData.templates) {
+        setTemplates(profData.templates || []);
       }
-      if (notifRes.ok) {
-        const notifData = await notifRes.json();
-        if (notifData.prefs) setNotifPrefs(notifData.prefs);
-        setNotifLogs(notifData.logs || []);
-        setSmtpConfigured(Boolean(notifData.smtp_configured));
+      if (profData.prefs) {
+        setNotifPrefs(profData.prefs);
       }
+      if (profData.logs) {
+        setNotifLogs(profData.logs || []);
+      }
+      setSmtpConfigured(Boolean(profData.smtp_configured));
     } catch {
       setErrorMsg("Could not load profile settings.");
     } finally {
@@ -186,10 +182,11 @@ export function SettingsClient() {
     setTplStatus(null);
     setErrorMsg(null);
     try {
-      const res = await fetch("/api/templates", {
+      const res = await fetch("/api/profile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          action: "create_template",
           name: tplName.trim(),
           base_project_type: tplBaseType,
           description: tplDesc.trim(),
@@ -212,7 +209,11 @@ export function SettingsClient() {
   }
 
   async function handleDeleteTemplate(id: string) {
-    const res = await fetch(`/api/templates/${id}`, { method: "DELETE" });
+    const res = await fetch("/api/profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "delete_template", id }),
+    });
     if (res.ok) {
       setTemplates((prev) => prev.filter((t) => t.id !== id));
     }
@@ -224,10 +225,13 @@ export function SettingsClient() {
     setNotifStatus(null);
     setErrorMsg(null);
     try {
-      const res = await fetch("/api/notifications", {
+      const res = await fetch("/api/profile", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(notifPrefs),
+        body: JSON.stringify({
+          action: "update_notifications",
+          prefs: notifPrefs,
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Failed to save alerts.");
@@ -246,7 +250,11 @@ export function SettingsClient() {
     setTestingNotif(true);
     setNotifStatus(null);
     try {
-      const res = await fetch("/api/notifications/test", { method: "POST" });
+      const res = await fetch("/api/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "test_notification" }),
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Test alert failed.");
       setNotifStatus(

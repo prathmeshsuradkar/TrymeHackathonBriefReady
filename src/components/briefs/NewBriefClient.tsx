@@ -54,7 +54,7 @@ export function NewBriefClient() {
   const fileInputRef = React.useRef<HTMLInputElement | null>(null);
 
   React.useEffect(() => {
-    fetch("/api/templates")
+    fetch("/api/profile")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.templates) {
@@ -74,7 +74,7 @@ export function NewBriefClient() {
     try {
       const form = new FormData();
       form.append("file", file);
-      const res = await fetch("/api/briefs/ingest", {
+      const res = await fetch("/api/review", {
         method: "POST",
         body: form,
       });

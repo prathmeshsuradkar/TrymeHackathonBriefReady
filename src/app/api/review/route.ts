@@ -6,6 +6,7 @@ import {
   createBriefFromReview,
   getAgencyTemplateById,
 } from "@/lib/db/brief-store";
+import { extractDocumentForBrief } from "@/lib/ingest/extract-document";
 import type { ChecklistDecision } from "@/lib/pipeline/rules-engine";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 import { assertSameOrigin } from "@/lib/security/origin";
@@ -31,6 +32,43 @@ export async function POST(req: NextRequest) {
         },
         { status: 429 }
       );
+    }
+
+    const contentType = req.headers.get("content-type") || "";
+    if (contentType.includes("multipart/form-data")) {
+      const formData = await req.formData().catch(() => null);
+      const file = formData?.get("file");
+      if (!(file instanceof File)) {
+        return NextResponse.json(
+          {
+            error_code: "VALIDATION_ERROR",
+            message:
+              "Please select a .pdf, .txt, .md, or audio file to upload.",
+          },
+          { status: 400 }
+        );
+      }
+
+      try {
+        const arrayBuf = await file.arrayBuffer();
+        const extracted = await extractDocumentForBrief({
+          filename: file.name || "uploaded-brief",
+          mimeType: file.type || "",
+          buffer: Buffer.from(arrayBuf),
+        });
+        return NextResponse.json(extracted, { status: 200 });
+      } catch (ingestErr) {
+        return NextResponse.json(
+          {
+            error_code: "INGEST_ERROR",
+            message:
+              ingestErr instanceof Error
+                ? ingestErr.message
+                : "Could not extract uploaded file.",
+          },
+          { status: 400 }
+        );
+      }
     }
 
     const body = await req.json().catch(() => null);

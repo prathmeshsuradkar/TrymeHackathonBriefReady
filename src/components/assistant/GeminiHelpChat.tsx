@@ -51,10 +51,11 @@ export function GeminiHelpChat() {
     setSending(true);
 
     try {
-      const res = await fetch("/api/assistant/chat", {
+      const res = await fetch("/api/workflow/preview", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          mode: "chat",
           message: text,
           history: messages.slice(-6).map((m) => ({
             role: m.role,

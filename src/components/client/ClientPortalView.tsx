@@ -314,7 +314,7 @@ export function ClientPortalView({ code }: { code: string }) {
               Portal language
             </label>
             <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 h-8 text-xs dark:border-slate-800 dark:bg-[#0B1120]">
-              <Globe className="h-3.5 w-3.5 text-slate-500" />
+              <Globe className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
               <select
                 id="portal-lang"
                 aria-label="Portal language"
@@ -472,7 +472,7 @@ export function ClientPortalView({ code }: { code: string }) {
                 <span>UTC: {data.client_approved_at}</span>
               </div>
               {data.content_hash && (
-                <span className="font-mono text-[11px] text-slate-500">
+                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                   SHA-256: {data.content_hash.slice(0, 16)}…
                 </span>
               )}
@@ -565,7 +565,7 @@ export function ClientPortalView({ code }: { code: string }) {
                             <Badge variant="possible">
                               {ui.possibleDisclaimer}
                             </Badge>
-                            <span className="text-xs text-slate-500">
+                            <span className="text-xs text-slate-500 dark:text-slate-400">
                               {ui.tapClosestMeaning} &ldquo;{q.vague_term}
                               &rdquo;:
                             </span>
@@ -692,7 +692,7 @@ export function ClientPortalView({ code }: { code: string }) {
               >
             ).map(([secKey, lines]) => (
               <div key={secKey} className="space-y-1.5">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {secKey.replace(/_/g, " ")}
                 </h3>
                 <ul className="space-y-1.5">
@@ -736,7 +736,7 @@ export function ClientPortalView({ code }: { code: string }) {
                   <div>
                     <div className="font-semibold text-sm">{m.title}</div>
                     {m.description && (
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         {m.description}
                       </p>
                     )}

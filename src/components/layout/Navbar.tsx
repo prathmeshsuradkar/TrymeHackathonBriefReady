@@ -30,7 +30,7 @@ export function BriefReadyLogo() {
         <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
       </span>
       <span className="text-base">
-        Brief<span className="text-[#4F46E5] dark:text-[#6366F1]">Ready</span>
+        Brief<span className="text-[#4F46E5] dark:text-indigo-400">Ready</span>
       </span>
     </Link>
   );
